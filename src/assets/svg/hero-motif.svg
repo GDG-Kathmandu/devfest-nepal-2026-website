@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="amber-frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DBC025"/>
+      <stop offset="100%" stop-color="#E65F24"/>
+    </linearGradient>
+    <linearGradient id="gemini-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4285F4" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FBBC04" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#E65F24" stop-opacity="0.18"/>
+    </linearGradient>
+    <radialGradient id="navy-halo" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#1E3A6E" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0A0D12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle atmospheric halo -->
+  <ellipse cx="640" cy="340" rx="540" ry="300" fill="url(#navy-halo)"/>
+
+  <!-- Starfield dots (inspired by Banners 02-04 night-sky texture) -->
+  <g fill="#FFFFFF">
+    <circle cx="96" cy="84" r="1.6" opacity="0.55"/>
+    <circle cx="184" cy="142" r="1.1" opacity="0.35"/>
+    <circle cx="268" cy="62" r="2.0" opacity="0.65"/>
+    <circle cx="390" cy="118" r="1.2" opacity="0.30"/>
+    <circle cx="520" cy="54" r="1.5" opacity="0.45"/>
+    <circle cx="710" cy="78" r="1.8" opacity="0.60"/>
+    <circle cx="845" cy="134" r="1.2" opacity="0.35"/>
+    <circle cx="968" cy="68" r="2.2" opacity="0.70"/>
+    <circle cx="1084" cy="120" r="1.4" opacity="0.40"/>
+    <circle cx="1142" cy="212" r="1.6" opacity="0.50"/>
+    <circle cx="148" cy="312" r="1.3" opacity="0.35"/>
+    <circle cx="74" cy="468" r="1.8" opacity="0.50"/>
+    <circle cx="218" cy="594" r="1.2" opacity="0.35"/>
+    <circle cx="436" cy="642" r="1.6" opacity="0.45"/>
+    <circle cx="782" cy="634" r="1.4" opacity="0.40"/>
+    <circle cx="944" cy="568" r="2.0" opacity="0.55"/>
+    <circle cx="1116" cy="482" r="1.5" opacity="0.45"/>
+    <circle cx="1044" cy="648" r="1.2" opacity="0.35"/>
+  </g>
+
+  <!-- Notched Developer Frame (extracted geometry from Banner 02) -->
+  <path
+    d="M 650 118 H 246 C 228 118 214 132 214 150 V 350 C 214 368 228 382 246 382 C 264 382 278 396 278 414 V 440 C 278 458 264 472 246 472 C 228 472 214 486 214 504 V 572 C 214 590 228 604 246 604 H 954 C 972 604 986 590 986 572 V 302 C 986 284 972 270 954 270 H 742 C 724 270 710 256 710 238 V 150 C 710 132 696 118 678 118 Z"
+    fill="url(#gemini-glow)"
+    fill-opacity="0.28"
+    stroke="url(#amber-frame)"
+    stroke-width="3.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Left geometric circle pair (from Banner 02 Dash card) -->
+  <circle cx="122" cy="240" r="38" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.5"/>
+  <circle cx="122" cy="336" r="38" fill="#FFFFFF" fill-opacity="0.12" stroke="#527ABC" stroke-width="2"/>
+
+  <!-- 8-ray editorial asterisk star (from Banner 02) -->
+  <g transform="translate(888, 178)" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+    <line x1="-26" y1="0" x2="26" y2="0"/>
+    <line x1="0" y1="-26" x2="0" y2="26"/>
+    <line x1="-18.4" y1="-18.4" x2="18.4" y2="18.4"/>
+    <line x1="18.4" y1="-18.4" x2="-18.4" y2="18.4"/>
+  </g>
+
+  <!-- Right vertical directional arrow (from Banner 02) -->
+  <g stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+    <line x1="1062" y1="168" x2="1062" y2="492"/>
+    <path d="M 1034 452 C 1047 464 1057 478 1062 492 C 1067 478 1077 464 1090 452"/>
+  </g>
+
+  <!-- Subtle Kathmandu Himalayan/Stupa horizon wireframe accent at bottom -->
+  <path
+    d="M 160 660 L 290 618 L 380 644 L 495 596 L 600 638 L 715 602 L 820 642 L 940 614 L 1060 660"
+    stroke="#527ABC"
+    stroke-opacity="0.32"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

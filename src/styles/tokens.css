@@ -1,0 +1,114 @@
+:root {
+  color-scheme: dark;
+
+  /* Cosmic Midnight Canvas (design.md Section 2.1) */
+  --bg-cosmos-top: #0a0d12;
+  --bg-cosmos-mid: #0e1c35;
+  --bg-cosmos-core: #0f1f3c;
+  --bg-cosmos-bottom: #0e131e;
+  --bg-cosmos-gradient: linear-gradient(
+    180deg,
+    #0a0d12 0%,
+    #0c1524 17%,
+    #0e1c35 38%,
+    #0f1f3c 54%,
+    #0e1d37 70%,
+    #0e1728 90%,
+    #0e131e 100%
+  );
+
+  --surface-dark-elevated: #132445;
+  --surface-dark-card: rgba(19, 36, 69, 0.86);
+  --surface-dark-border: rgba(255, 255, 255, 0.14);
+  --surface-dark-border-hover: rgba(255, 255, 255, 0.28);
+
+  /* Light Contrast Bands & Cards */
+  --surface-light-card: #ffffff;
+  --surface-light-cool: #f2f3f3;
+  --surface-light-tint: #f8fafc;
+  --border-light-hairline: #e5e6ea;
+  --divider-muted: #58595b;
+  --border-sponsor-frame: #2b2b2b;
+
+  /* Text Hierarchy (WCAG AA guaranteed) */
+  --text-dark-primary: #f8fafc;
+  --text-dark-secondary: #cbd5e1;
+  --text-dark-muted: #94a3b8;
+  --text-light-primary: #0e1c35;
+  --text-light-secondary: #475569;
+
+  /* Google Spectrum & Brand Gradients */
+  --google-blue: #4285f4;
+  --google-blue-accessible: #1d4ed8;
+  --google-blue-accessible-hover: #1e40af;
+  --google-blue-banner: #527abc;
+  --google-blue-bright: #5495fb;
+  --google-red: #ea4335;
+  --google-red-coral: #ef5246;
+  --google-yellow: #fbbc04;
+  --google-gold-shape: #fcb614;
+  --google-green: #34a853;
+  --google-green-shape: #46b656;
+
+  --grad-buildathon: linear-gradient(135deg, #dbc025 0%, #e65f24 100%);
+  --grad-spectrum: linear-gradient(
+    90deg,
+    #cbce2c 0%,
+    #22ba5e 18%,
+    #f8b92a 35%,
+    #eb3949 52%,
+    #d4406e 68%,
+    #4285f4 84%,
+    #02a8f2 100%
+  );
+  --grad-arrow: linear-gradient(90deg, #008ba5 0%, #14a27c 45%, #67bd4c 80%, #c8cf2c 100%);
+
+  /* Semantic Audience & Build Zone Tokens */
+  --builder-dark: #fbbf24;
+  --builder-dark-bg: rgba(240, 163, 31, 0.16);
+  --builder-light: #b45309;
+  --builder-light-bg: #fef3c7;
+
+  --developer-dark: #60a5fa;
+  --developer-dark-bg: rgba(66, 133, 244, 0.18);
+  --developer-light: #1d4ed8;
+  --developer-light-bg: #dbeafe;
+
+  --zone-lt04-dark: #60a5fa;
+  --zone-lt04-dark-bg: rgba(66, 133, 244, 0.18);
+  --zone-lt04-light: #1d4ed8;
+  --zone-lt04-light-bg: #dbeafe;
+
+  --zone-lt05-dark: #fb923c;
+  --zone-lt05-dark-bg: rgba(230, 95, 36, 0.18);
+  --zone-lt05-light: #c2410c;
+  --zone-lt05-light-bg: #ffedd5;
+
+  --zone-lt06-dark: #4ade80;
+  --zone-lt06-dark-bg: rgba(52, 168, 83, 0.18);
+  --zone-lt06-light: #166534;
+  --zone-lt06-light-bg: #dcfce7;
+
+  --zone-brit-dark: #2dd4bf;
+  --zone-brit-dark-bg: rgba(20, 162, 124, 0.18);
+  --zone-brit-light: #0f766e;
+  --zone-brit-light-bg: #ccfbf1;
+
+  --zone-keynote-dark: #f87171;
+  --zone-keynote-dark-bg: rgba(239, 82, 70, 0.18);
+  --zone-keynote-light: #b91c1c;
+  --zone-keynote-light-bg: #fee2e2;
+
+  /* Typography */
+  --font-display: 'Google Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Google Sans Text', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-pill: 9999px;
+  --radius-card: 18px;
+  --radius-major: 26px;
+
+  /* Layout */
+  --container-max: 1200px;
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 76" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="devfest-spectrum" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CBCE2C"/>
+      <stop offset="18%" stop-color="#22BA5E"/>
+      <stop offset="35%" stop-color="#F8B92A"/>
+      <stop offset="52%" stop-color="#EB3949"/>
+      <stop offset="68%" stop-color="#D4406E"/>
+      <stop offset="84%" stop-color="#4285F4"/>
+      <stop offset="100%" stop-color="#02A8F2"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#devfest-spectrum)" d="M 0 0 H 1700 V 32 A 50 42 0 0 1 1600 32 A 50 42 0 0 1 1500 32 A 50 42 0 0 1 1400 32 A 50 42 0 0 1 1300 32 A 50 42 0 0 1 1200 32 A 50 42 0 0 1 1100 32 A 50 42 0 0 1 1000 32 A 50 42 0 0 1 900 32 A 50 42 0 0 1 800 32 A 50 42 0 0 1 700 32 A 50 42 0 0 1 600 32 A 50 42 0 0 1 500 32 A 50 42 0 0 1 400 32 A 50 42 0 0 1 300 32 A 50 42 0 0 1 200 32 A 50 42 0 0 1 100 32 A 50 42 0 0 1 0 32 Z"/>
+</svg>
