@@ -5,14 +5,11 @@ import flutterMark from '../assets/svg/flutter-mark.svg';
 import androidMark from '../assets/svg/android-mark.svg';
 import editorialAccents from '../assets/svg/editorial-line-accents.svg';
 import { LOCAL_STARTER_PROMPTS, VIBE_CODE_PICK } from '../data/codelabs';
-import { EVENT_ARC, ROLE_CONFIGS } from '../data/eventData';
+import { EVENT_ARC } from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
-import type { RoleId } from '../data/types';
 import type { CodelabZoneFilter } from './CodelabsView';
 
 interface OverviewViewProps {
-  activeRole: RoleId;
-  onSelectRole: (role: RoleId) => void;
   onNavigateView: (
     view: ViewId,
     subTab?: CodelabsSubTab,
@@ -27,8 +24,6 @@ interface OverviewViewProps {
 type BuildPathId = 'own-idea' | 'starter-topic' | 'guided-codelab';
 
 export function OverviewView({
-  activeRole,
-  onSelectRole,
   onNavigateView,
   savedIds,
   onToggleSave,
@@ -36,31 +31,10 @@ export function OverviewView({
   onCopy,
 }: OverviewViewProps) {
   const [selectedPath, setSelectedPath] = useState<BuildPathId>('own-idea');
-  const currentRole = ROLE_CONFIGS.find((r) => r.id === activeRole) ?? ROLE_CONFIGS[0];
   const featuredPrompt = LOCAL_STARTER_PROMPTS[0];
   const isVibeSaved = savedIds.includes(VIBE_CODE_PICK.id);
   const promptCopyKey = `overview-${featuredPrompt.id}`;
   const isPromptCopied = copiedKey === promptCopyKey;
-
-  const handleHeroPrimary = () => {
-    if (activeRole === 'builder') {
-      onNavigateView('codelabs', 'start-here');
-    } else if (activeRole === 'developer') {
-      onNavigateView('codelabs', 'all', 'all');
-    } else if (activeRole === 'speaker') {
-      onNavigateView('speakers');
-    } else {
-      onNavigateView('guide');
-    }
-  };
-
-  const handleHeroSecondary = () => {
-    if (activeRole === 'speaker') {
-      onNavigateView('guide');
-    } else {
-      onNavigateView('schedule');
-    }
-  };
 
   return (
     <>
@@ -138,42 +112,17 @@ export function OverviewView({
                 <button
                   type="button"
                   className="btn-primary-amber"
-                  onClick={handleHeroPrimary}
+                  onClick={() => onNavigateView('codelabs', 'start-here')}
                 >
-                  {currentRole.heroActionLabel}
+                  Start Building
                 </button>
                 <button
                   type="button"
                   className="btn-ghost-light"
-                  onClick={handleHeroSecondary}
+                  onClick={() => onNavigateView('schedule')}
                 >
-                  {currentRole.secondaryActionLabel}
+                  Explore Dec 5 Schedule
                 </button>
-              </div>
-
-              <div className="hero-role-wrap">
-                <div className="hero-role-inline" role="group" aria-label="Viewing as role">
-                  <span className="hero-role-label">Viewing as:</span>
-                  <div className="hero-role-list">
-                    {ROLE_CONFIGS.map((role) => {
-                      const isActive = activeRole === role.id;
-                      return (
-                        <button
-                          key={role.id}
-                          type="button"
-                          className={`inline-role-btn ${isActive ? 'is-active' : ''}`}
-                          aria-pressed={isActive}
-                          onClick={() => onSelectRole(role.id)}
-                        >
-                          {role.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-                <p className="hero-role-tip" aria-live="polite">
-                  {currentRole.heroTip}
-                </p>
               </div>
             </div>
 

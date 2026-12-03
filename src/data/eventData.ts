@@ -1,4 +1,4 @@
-import type { EventMilestone, PublicOrganizer, RoleConfig, ScheduleSlot, Speaker } from './types';
+import type { EventMilestone, PublicOrganizer, ScheduleSlot, Speaker } from './types';
 
 export const VENUE_INFO = {
   name: 'Islington College',
@@ -19,85 +19,6 @@ export const VENUE_INFO = {
   simarGuidePath: './guides/SimarPreet_Function_Calling_Participant_Guide.pdf',
 };
 
-export const ROLE_CONFIGS: RoleConfig[] = [
-  {
-    id: 'builder',
-    label: 'Builder',
-    shortDesc: 'No coding required — Plain-English prompts & AI Studio',
-    heroTip:
-      'Builder tip: Brit Cafe runs 10:30 AM – 4:45 PM with 1-on-1 prompt coaching — no coding or installs needed.',
-    heroActionLabel: 'Start Building (No Code)',
-    heroActionHref: '#starter-prompts',
-    secondaryActionLabel: 'Explore Dec 5 Schedule',
-    secondaryActionHref: '#schedule',
-    recommendationBanner:
-      'Your home base is Brit Cafe (Builder Zone, open 10:30 AM – 4:45 PM) alongside approachable builds in LT-06 & LT-05. Bring a personal @gmail.com account—no terminal or coding background required.',
-    checklistFocus: [
-      'Open Google AI Studio or Google Stitch in Chrome—zero local installs needed to ship your first prototype.',
-      'Pick a local Kathmandu starter prompt or 15-min Start Here lab to build your first demo.',
-      'Drop into Brit Cafe anytime from 10:30 AM – 4:45 PM for 1-on-1 mentors, prompt coaching, and Passport stamps.',
-    ],
-    highlightedRooms: ['Brit Cafe', 'Kumari Hall', 'LT-06'],
-  },
-  {
-    id: 'developer',
-    label: 'Developer',
-    shortDesc: 'ADK, MCP, Ollama, Cloud Run & Flutter',
-    heroTip:
-      'Developer tip: Dive into LT-04 (Agentic AI), LT-05 (Cloud & Product), and LT-06 (Mobile/Web) — pin gemini-4-* or gemini-3.8-flash.',
-    heroActionLabel: 'Explore 51 Codelabs',
-    heroActionHref: '#codelabs',
-    secondaryActionLabel: 'Dec 5 Tech Tracks',
-    secondaryActionHref: '#schedule',
-    recommendationBanner:
-      'Jump between LT-04 (Agentic AI & Developer Tooling), LT-05 (Cloud & Product Engineering), and LT-06 (Web, Mobile & Applied AI). Pin gemini-4-* or gemini-3.8-flash and never deprecated 2.5 IDs.',
-    checklistFocus: [
-      'Check session prerequisites: Flutter + Android device for Akansha Jain (LT-06); Python 3.10+ & 8–16 GB RAM for Aatiz Ghimire (LT-04); free Gemini API key for Simar Preet Singh (LT-06).',
-      'Set up Antigravity Skills in one prompt (g.dev/ai/agentskills) if using Antigravity IDE.',
-      'Pin gemini-4-* or gemini-3.8-flash in all sample repos (never deprecated gemini-2.5-pro or gemini-2.5-flash).',
-    ],
-    highlightedRooms: ['LT-04', 'LT-05', 'LT-06', 'Brit Cafe'],
-  },
-  {
-    id: 'speaker',
-    label: 'Speaker / Mentor',
-    shortDesc: 'Room specs, Passport stamps & facilitator decks',
-    heroTip:
-      'Speaker & Mentor tip: Block 1 runs 90 min (12:15–1:45 PM) and Block 2 runs 60 min (2:30–3:30 PM); Brit Cafe mentors stay open 10:30 AM – 4:45 PM.',
-    heroActionLabel: 'View Speakers & Stamps',
-    heroActionHref: '#speakers',
-    secondaryActionHref: '#guide',
-    secondaryActionLabel: 'Speaker & Format Guide',
-    recommendationBanner:
-      'Block 1 runs 90 minutes (12:15–1:45 PM) and Block 2 runs 60 minutes (2:30–3:30 PM) across LT-04, LT-05, and LT-06, with Brit Cafe mentors open continuously 10:30 AM – 4:45 PM. Open the Speaker & Format Guide (PDF) below for full room checklists.',
-    checklistFocus: [
-      'Review the 3 Official Facilitator Decks inside Codelabs → Recipes & Decks for self-paced LT-05 cloud labs.',
-      'Ensure sample code and live prompts pin gemini-4-* or gemini-3.8-flash (avoid gemini-2.5-pro / gemini-2.5-flash post-Dec 1 migration).',
-      'Verify Passport stamp outcomes for hands-on exercises and guide participants to Brit Cafe for extended debugging.',
-    ],
-    highlightedRooms: ['Kumari Hall', 'LT-04', 'LT-05', 'LT-06', 'Brit Cafe'],
-  },
-  {
-    id: 'organizer',
-    label: 'Organizer / Volunteer',
-    shortDesc: '8:00 AM huddle, check-ins & MLH closeout',
-    heroTip:
-      'Organizer tip: Team huddle starts at 8:00 AM NPT across Kumari Hall, LT-04/05/06, and Brit Cafe; keep MLH OrganizerHQ as the strict record.',
-    heroActionLabel: 'Open Organizer Checklist',
-    heroActionHref: '#guide',
-    secondaryActionLabel: 'Open Ops Timetable',
-    secondaryActionHref: '#schedule',
-    recommendationBanner:
-      'Day starts at 8:00 AM NPT with the Team Huddle across Kumari Hall, LT-04/05/06, and Brit Cafe. Keep MLH OrganizerHQ as the strict system of record for same-day Dec 5 Hack Day check-ins and 8:00 PM submissions.',
-    checklistFocus: [
-      '8:00–9:00 AM Team Huddle: prep wristbands, ID holders, Builder Passports, and 5 physical Passport stamps across zones.',
-      '9:00–10:00 AM Registration: verify attendee personal @gmail.com + Google Developer Profile readiness at check-in.',
-      '6:00–8:00 PM Submissions: ensure same-day MLH Hack Days projects submit via MLH OrganizerHQ (never substitute Devpost or a Google Form for MLH records).',
-    ],
-    highlightedRooms: ['Kumari Hall', 'LT-04', 'LT-05', 'LT-06', 'Brit Cafe'],
-  },
-];
-
 export const DEC5_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'slot-huddle',
@@ -106,7 +27,6 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     subtitle:
       'Pre-opening volunteer prep across Kumari Hall, LT-04, LT-05, LT-06, and Brit Cafe. General participants arrive at 9:00 AM.',
     kind: 'ops',
-    highlightForRoles: ['organizer'],
     britCafeActive: false,
   },
   {
@@ -116,7 +36,6 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     subtitle:
       'Arrive at Islington College for badge check-in, wristbands, Builder Passports, and personal @gmail.com verification before heading to Kumari Hall.',
     kind: 'ops',
-    highlightForRoles: ['organizer', 'builder', 'developer'],
     britCafeActive: false,
   },
   {
@@ -125,7 +44,6 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     title: 'Buildathon Introduction & Format Explanation',
     subtitle: 'Opening orientation, Builder Passport overview, and zone walkthrough',
     kind: 'keynote',
-    highlightForRoles: ['builder', 'developer', 'speaker', 'organizer'],
     britCafeActive: false,
   },
   {
@@ -134,7 +52,6 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     title: 'Ideation & Building Sprint Begins',
     subtitle: 'Pick a local prompt, a 15-min Start Here codelab, or your own project idea',
     kind: 'open-build',
-    highlightForRoles: ['builder', 'developer'],
     britCafeActive: true,
   },
   {
@@ -151,7 +68,6 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     title: 'Parallel Session Block 1 (90 min)',
     subtitle: 'Three technical sessions run concurrently while Brit Cafe stays open for hands-on help',
     kind: 'parallel-block',
-    highlightForRoles: ['developer', 'speaker', 'builder'],
     britCafeActive: true,
     sessions: [
       {
@@ -200,7 +116,6 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     title: 'Parallel Session Block 2 (60 min)',
     subtitle: 'Three afternoon build tracks while Brit Cafe continues uninterrupted',
     kind: 'parallel-block',
-    highlightForRoles: ['developer', 'speaker', 'builder'],
     britCafeActive: true,
     sessions: [
       {
@@ -241,7 +156,6 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     title: 'Builder Zone Sprint, Passport Stamps & Networking',
     subtitle: 'Polish demos, integrate features, collect Builder Passport stamps, and connect with mentors',
     kind: 'open-build',
-    highlightForRoles: ['builder', 'developer'],
     britCafeActive: true,
   },
   {
@@ -258,7 +172,6 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     title: 'Closing Wrap-Up & Teardown',
     subtitle: 'Final announcements, submission support, and official badge check-in reminders',
     kind: 'wrap',
-    highlightForRoles: ['organizer', 'speaker'],
     britCafeActive: false,
   },
   {
@@ -268,7 +181,6 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     subtitle:
       'Same-day MLH Hack Days deadline at 8:00 PM NPT (via MLH OrganizerHQ); GDG Kathmandu 10-day window opens (Dec 5–15)',
     kind: 'submissions',
-    highlightForRoles: ['builder', 'developer', 'organizer'],
     britCafeActive: false,
   },
 ];

@@ -4,7 +4,7 @@ Static React + TypeScript + Vite web application for **DevFest Nepal 2026** (*"B
 
 ## Features
 
-- **Role Switcher (`Builder` | `Developer` | `Speaker/Mentor` | `Organizer/Volunteer`)**: Persisted in `?role=...` URL parameter and `localStorage`, dynamically tailoring the hero action, pre-flight checklist emphasis, and schedule highlights.
+- **Clean 5-View Navigation (`?view=...`)**: Focused pages for `Overview`, `Schedule`, `Speakers`, `Codelabs`, and `Guide & Badges` with interactive Path Finder, Room Navigator, slide-over drawers, and `localStorage` shortlist (`My Plan`).
 - **Dual-Audience Clarity**: Equal pathways for **Builders** (plain-English prompts, Google AI Studio, Stitch, always-open `Brit Cafe` Builder Zone) and **Developers** (Antigravity 2.0, Google ADK, MCP, Ollama, Cloud Run).
 - **Dec 5 Timetable & Unbroken `Brit Cafe` Parallel Rail**: Full NPT timetable with `Kumari Hall`, `LT-04`, `LT-05`, `LT-06`, and continuous `Brit Cafe` (`10:30 AM – 4:45 PM`) parallel coverage.
 - **Start Here (15–30 min) Gateway + 51-Codelab Explorer + 3 Official Facilitator Decks**: Real-time search, Build Zone / audience / duration / cloud-credit filters, plain-English jargon micro-gloss tooltips, 6 copyable local Nepal starter prompts, and `localStorage` shortlist (`My Buildathon Plan`).

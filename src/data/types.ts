@@ -1,24 +1,8 @@
-export type RoleId = 'builder' | 'developer' | 'speaker' | 'organizer';
-
 export type BuildZoneId = 'LT-04' | 'LT-05' | 'LT-06' | 'Brit Cafe' | 'Kumari Hall';
 
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced';
 
 export type DurationBucket = 'quick' | 'medium' | 'deep' | 'unlisted';
-
-export interface RoleConfig {
-  id: RoleId;
-  label: string;
-  shortDesc: string;
-  heroTip: string;
-  heroActionLabel: string;
-  heroActionHref: string;
-  secondaryActionLabel: string;
-  secondaryActionHref: string;
-  recommendationBanner: string;
-  checklistFocus: string[];
-  highlightedRooms: BuildZoneId[];
-}
 
 export interface ScheduleSession {
   id: string;
@@ -36,7 +20,6 @@ export interface ScheduleSlot {
   title: string;
   subtitle: string;
   kind: 'ops' | 'keynote' | 'open-build' | 'breakout' | 'parallel-block' | 'lunch' | 'wrap' | 'submissions';
-  highlightForRoles?: RoleId[];
   sessions?: ScheduleSession[];
   britCafeActive: boolean;
 }

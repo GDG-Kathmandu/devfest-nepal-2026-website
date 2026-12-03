@@ -4,30 +4,41 @@ import { GLOSSARY_TERMS } from '../data/codelabs';
 import {
   MODEL_MIGRATION_DATA,
   OFFICIAL_BADGES,
-  ROLE_CONFIGS,
   VENUE_INFO,
 } from '../data/eventData';
-import type { RoleId } from '../data/types';
 
 interface GuideViewProps {
-  activeRole: RoleId;
-  onSelectRole: (role: RoleId) => void;
   copiedKey: string | null;
   onCopy: (text: string, key: string, label: string) => void;
 }
 
 const PREFLIGHT_STORAGE_KEY = 'devfest-nepal-2026-preflight';
 
-const UNIVERSAL_PREFLIGHT_STEPS = [
+const PREFLIGHT_STEPS = [
   {
-    id: 'universal-gmail',
+    id: 'step-gmail',
     label:
       'Personal @gmail.com signed into Chrome (never college or work Google Workspace, which often blocks Starter Tier and #AIBuilders).',
   },
   {
-    id: 'universal-gdp',
+    id: 'step-gdp',
     label:
       'Active Google Developer Profile (GDP) + Cloud Starter Tier ready (unlocks event badges and up to 2 Cloud Run apps with no credit card).',
+  },
+  {
+    id: 'step-tools',
+    label:
+      'No-code Builders: open Google AI Studio or Stitch in Chrome. Code tracks: check Flutter + Android phone (LT-06), Python 3.10+ & 8–16 GB RAM (LT-04), or free AI Studio Gemini API key.',
+  },
+  {
+    id: 'step-models',
+    label:
+      'For coded agents & apps, pin gemini-4-* or gemini-3.8-flash (never deprecated gemini-2.5-pro / gemini-2.5-flash).',
+  },
+  {
+    id: 'step-badges',
+    label:
+      'Claim #AIBuilders and 2026 DevFest Attendee badges below, then pick up your physical Builder Passport at Islington College check-in.',
   },
 ];
 
@@ -63,14 +74,8 @@ function getInitialCheckedMap(): Record<string, boolean> {
   return {};
 }
 
-export function GuideView({
-  activeRole,
-  onSelectRole,
-  copiedKey,
-  onCopy,
-}: GuideViewProps) {
+export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>(getInitialCheckedMap);
-  const currentRole = ROLE_CONFIGS.find((r) => r.id === activeRole) ?? ROLE_CONFIGS[0];
 
   useEffect(() => {
     try {
@@ -80,13 +85,7 @@ export function GuideView({
     }
   }, [checkedMap]);
 
-  const fiveSteps = [
-    ...UNIVERSAL_PREFLIGHT_STEPS,
-    ...currentRole.checklistFocus.map((text, idx) => ({
-      id: `${activeRole}-step-${idx}`,
-      label: text,
-    })),
-  ];
+  const fiveSteps = PREFLIGHT_STEPS;
 
   const completedCount = fiveSteps.filter((step) => Boolean(checkedMap[step.id])).length;
 
@@ -136,24 +135,6 @@ export function GuideView({
               <ArrowDown size={14} aria-hidden="true" />
             </button>
           </div>
-
-          <div className="role-tab-bar" role="group" aria-label="Role checklist focus">
-            <span className="role-filter-label">Checklist focus:</span>
-            {ROLE_CONFIGS.map((role) => {
-              const isSelected = activeRole === role.id;
-              return (
-                <button
-                  key={role.id}
-                  type="button"
-                  className={`role-tab-btn ${isSelected ? 'is-active' : ''}`}
-                  aria-pressed={isSelected}
-                  onClick={() => onSelectRole(role.id)}
-                >
-                  {role.label}
-                </button>
-              );
-            })}
-          </div>
         </div>
       </section>
 
@@ -163,9 +144,9 @@ export function GuideView({
           <div className="guide-block">
             <div className="preflight-header-row">
               <div>
-                <h2 className="guide-block-title">1. Pre-Flight Check ({currentRole.label})</h2>
+                <h2 className="guide-block-title">1. Pre-Flight Check</h2>
                 <p className="guide-block-lead" style={{ marginBottom: 0 }}>
-                  {currentRole.recommendationBanner}
+                  Verify these 5 quick setup checks before Sat, Dec 5 at Islington College. Progress saves automatically in your browser.
                 </p>
               </div>
               <div className="preflight-status-actions">

@@ -8,30 +8,11 @@ import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { SpeakersView } from './components/SpeakersView';
 import type { CodelabsSubTab, ViewId } from './data/nav';
-import type { RoleId, ScheduleSession, Speaker } from './data/types';
+import type { ScheduleSession, Speaker } from './data/types';
 
-const ROLE_STORAGE_KEY = 'devfest-nepal-2026-role';
 const PLAN_STORAGE_KEY = 'devfest-nepal-2026-plan';
 
-const VALID_ROLES: RoleId[] = ['builder', 'developer', 'speaker', 'organizer'];
 const VALID_VIEWS: ViewId[] = ['overview', 'schedule', 'speakers', 'codelabs', 'guide'];
-
-function getInitialRole(): RoleId {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const paramRole = params.get('role') as RoleId | null;
-    if (paramRole && VALID_ROLES.includes(paramRole)) {
-      return paramRole;
-    }
-    const stored = window.localStorage.getItem(ROLE_STORAGE_KEY) as RoleId | null;
-    if (stored && VALID_ROLES.includes(stored)) {
-      return stored;
-    }
-  } catch {
-    // Ignore storage access issues
-  }
-  return 'builder';
-}
 
 function getInitialView(): ViewId {
   try {
@@ -59,10 +40,7 @@ function getInitialSavedIds(): string[] {
 
 export function App() {
   const [activeView, setActiveView] = useState<ViewId>(getInitialView);
-  const [activeRole, setActiveRole] = useState<RoleId>(getInitialRole);
-  const [codelabsSubTab, setCodelabsSubTab] = useState<CodelabsSubTab>(() =>
-    getInitialRole() === 'developer' ? 'all' : 'start-here'
-  );
+  const [codelabsSubTab, setCodelabsSubTab] = useState<CodelabsSubTab>('start-here');
   const [codelabsZoneFilter, setCodelabsZoneFilter] = useState<CodelabZoneFilter>('all');
   const [savedIds, setSavedIds] = useState<string[]>(getInitialSavedIds);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -77,15 +55,14 @@ export function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(ROLE_STORAGE_KEY, activeRole);
       const url = new URL(window.location.href);
-      url.searchParams.set('role', activeRole);
+      url.searchParams.delete('role');
       url.searchParams.set('view', activeView);
       window.history.replaceState(null, '', url.toString());
     } catch {
-      // Ignore storage/history issues
+      // Ignore history issues
     }
-  }, [activeRole, activeView]);
+  }, [activeView]);
 
   useEffect(() => {
     try {
@@ -100,15 +77,6 @@ export function App() {
     const timer = window.setTimeout(() => setToastMessage(null), 2600);
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
-
-  const handleSelectRole = (role: RoleId) => {
-    setActiveRole(role);
-    if (role === 'developer') {
-      setCodelabsSubTab('all');
-    } else if (role === 'builder') {
-      setCodelabsSubTab('start-here');
-    }
-  };
 
   const handleNavigateView = useCallback(
     (view: ViewId, subTab?: CodelabsSubTab, zoneFilter?: CodelabZoneFilter) => {
@@ -175,8 +143,6 @@ export function App() {
       <main id="main-content">
         {activeView === 'overview' && (
           <OverviewView
-            activeRole={activeRole}
-            onSelectRole={handleSelectRole}
             onNavigateView={handleNavigateView}
             savedIds={savedIds}
             onToggleSave={handleToggleSave}
@@ -187,8 +153,6 @@ export function App() {
 
         {activeView === 'schedule' && (
           <ScheduleView
-            activeRole={activeRole}
-            onSelectRole={handleSelectRole}
             savedIds={savedIds}
             onToggleSave={handleToggleSave}
             onOpenSession={(session, slotTime) =>
@@ -220,12 +184,7 @@ export function App() {
         )}
 
         {activeView === 'guide' && (
-          <GuideView
-            activeRole={activeRole}
-            onSelectRole={handleSelectRole}
-            copiedKey={copiedKey}
-            onCopy={handleCopy}
-          />
+          <GuideView copiedKey={copiedKey} onCopy={handleCopy} />
         )}
       </main>
 

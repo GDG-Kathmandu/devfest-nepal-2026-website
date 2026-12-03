@@ -1,14 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Bookmark, Check } from 'lucide-react';
 import { CODELABS } from '../data/codelabs';
-import { DEC5_SCHEDULE, ROLE_CONFIGS } from '../data/eventData';
+import { DEC5_SCHEDULE } from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
-import type { BuildZoneId, RoleId, ScheduleSession } from '../data/types';
+import type { BuildZoneId, ScheduleSession } from '../data/types';
 import type { CodelabZoneFilter } from './CodelabsView';
 
 interface ScheduleViewProps {
-  activeRole: RoleId;
-  onSelectRole: (role: RoleId) => void;
   savedIds: string[];
   onToggleSave: (id: string, title: string) => void;
   onOpenSession: (session: ScheduleSession, slotTime: string) => void;
@@ -18,8 +16,6 @@ interface ScheduleViewProps {
     zoneFilter?: CodelabZoneFilter
   ) => void;
 }
-
-type ScheduleFilter = 'all' | RoleId;
 
 interface RoomGuideEntry {
   room: BuildZoneId;
@@ -71,14 +67,11 @@ const ROOM_NAVIGATOR_DATA: RoomGuideEntry[] = [
 ];
 
 export function ScheduleView({
-  activeRole,
-  onSelectRole,
   savedIds,
   onToggleSave,
   onOpenSession,
   onNavigateView,
 }: ScheduleViewProps) {
-  const [filterRole, setFilterRole] = useState<ScheduleFilter>('all');
   const [selectedRoom, setSelectedRoom] = useState<BuildZoneId>('LT-04');
 
   const zoneCounts = useMemo(() => {
@@ -105,13 +98,6 @@ export function ScheduleView({
   const activeRoomInfo =
     ROOM_NAVIGATOR_DATA.find((r) => r.room === selectedRoom) ?? ROOM_NAVIGATOR_DATA[0];
 
-  const handleFilterClick = (value: ScheduleFilter) => {
-    setFilterRole(value);
-    if (value !== 'all') {
-      onSelectRole(value);
-    }
-  };
-
   return (
     <>
       <section className="view-hero-band" aria-labelledby="schedule-heading">
@@ -123,32 +109,6 @@ export function ScheduleView({
             All times in Nepal Time (NPT). Kickoff takes place in{' '}
             <strong>Kumari Hall</strong> at <span className="tabular">10:00 AM</span>, followed by parallel Build Zones (<span className="mono">LT-04</span>, <span className="mono">LT-05</span>, <span className="mono">LT-06</span>) and the always-open <strong>Brit Cafe</strong> Builder Zone.
           </p>
-
-          <div className="role-tab-bar" role="group" aria-label="Filter timetable by role">
-            <span className="role-filter-label">Focus role:</span>
-            <button
-              type="button"
-              className={`role-tab-btn ${filterRole === 'all' ? 'is-active' : ''}`}
-              aria-pressed={filterRole === 'all'}
-              onClick={() => handleFilterClick('all')}
-            >
-              All
-            </button>
-            {ROLE_CONFIGS.map((role) => {
-              const isSelected = filterRole === role.id;
-              return (
-                <button
-                  key={role.id}
-                  type="button"
-                  className={`role-tab-btn ${isSelected ? 'is-active' : ''}`}
-                  aria-pressed={isSelected}
-                  onClick={() => handleFilterClick(role.id)}
-                >
-                  {role.label}
-                </button>
-              );
-            })}
-          </div>
         </div>
       </section>
 
@@ -294,24 +254,11 @@ export function ScheduleView({
             <div className="timetable-list">
               {DEC5_SCHEDULE.map((slot) => {
                 const isOpsHuddle = slot.id === 'slot-huddle';
-                const isHuddleTucked =
-                  isOpsHuddle &&
-                  filterRole !== 'organizer' &&
-                  !(filterRole === 'all' && activeRole === 'organizer');
-
-                const matchesFilter =
-                  filterRole === 'all' ||
-                  !slot.highlightForRoles ||
-                  slot.highlightForRoles.includes(filterRole);
-
-                const isQuiet = isHuddleTucked || !matchesFilter;
 
                 return (
                   <article
                     key={slot.id}
-                    className={`slot-row ${isQuiet ? 'is-quiet' : ''} ${
-                      isHuddleTucked ? 'is-tucked-ops' : ''
-                    }`}
+                    className={`slot-row ${isOpsHuddle ? 'is-quiet is-tucked-ops' : ''}`}
                   >
                     <div className="slot-row-head">
                       <div className="slot-time tabular">{slot.time}</div>
