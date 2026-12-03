@@ -10,6 +10,7 @@ export interface RoleConfig {
   id: RoleId;
   label: string;
   shortDesc: string;
+  heroTip: string;
   heroActionLabel: string;
   heroActionHref: string;
   secondaryActionLabel: string;
@@ -48,6 +49,7 @@ export interface SpeakerResource {
 
 export interface Speaker {
   id: string;
+  sessionId: string;
   name: string;
   affiliation?: string;
   linkedinUrl: string;

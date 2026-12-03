@@ -24,15 +24,17 @@ export const ROLE_CONFIGS: RoleConfig[] = [
     id: 'builder',
     label: 'Builder',
     shortDesc: 'No coding required — Plain-English prompts & AI Studio',
-    heroActionLabel: 'Browse 6 Nepal Starter Prompts',
+    heroTip:
+      'Builder tip: Brit Cafe runs 10:30 AM – 4:45 PM with 1-on-1 prompt coaching — no coding or installs needed.',
+    heroActionLabel: 'Start Building (No Code)',
     heroActionHref: '#starter-prompts',
-    secondaryActionLabel: 'See Brit Cafe Builder Zone',
+    secondaryActionLabel: 'Explore Dec 5 Schedule',
     secondaryActionHref: '#schedule',
     recommendationBanner:
       'Your home base is Brit Cafe (Builder Zone, open 10:30 AM – 4:45 PM) alongside approachable builds in LT-06 & LT-05. Bring a personal @gmail.com account—no terminal or coding background required.',
     checklistFocus: [
-      'Sign in with a personal @gmail.com (not college/work Workspace) so Starter Tier and #AIBuilders unlock smoothly.',
       'Open Google AI Studio or Google Stitch in Chrome—zero local installs needed to ship your first prototype.',
+      'Pick a local Kathmandu starter prompt or 15-min Start Here lab to build your first demo.',
       'Drop into Brit Cafe anytime from 10:30 AM – 4:45 PM for 1-on-1 mentors, prompt coaching, and Passport stamps.',
     ],
     highlightedRooms: ['Brit Cafe', 'Kumari Hall', 'LT-06'],
@@ -41,16 +43,18 @@ export const ROLE_CONFIGS: RoleConfig[] = [
     id: 'developer',
     label: 'Developer',
     shortDesc: 'ADK, MCP, Ollama, Cloud Run & Flutter',
-    heroActionLabel: 'Explore 51 Codelabs & ADK/MCP',
+    heroTip:
+      'Developer tip: Dive into LT-04 (Agentic AI), LT-05 (Cloud & Product), and LT-06 (Mobile/Web) — pin gemini-4-* or gemini-3.8-flash.',
+    heroActionLabel: 'Explore 51 Codelabs',
     heroActionHref: '#codelabs',
     secondaryActionLabel: 'Dec 5 Tech Tracks',
     secondaryActionHref: '#schedule',
     recommendationBanner:
       'Jump between LT-04 (Agentic AI & Developer Tooling), LT-05 (Cloud & Product Engineering), and LT-06 (Web, Mobile & Applied AI). Pin gemini-4-* or gemini-3.8-flash and never deprecated 2.5 IDs.',
     checklistFocus: [
-      'Verify Google Developer Profile (GDP) + Chrome profile with personal @gmail.com before claiming Cloud Starter Tier or credits.',
       'Check session prerequisites: Flutter + Android device for Akansha Jain (LT-06); Python 3.10+ & 8–16 GB RAM for Aatiz Ghimire (LT-04); free Gemini API key for Simar Preet Singh (LT-06).',
-      'Set up Antigravity Skills in one prompt (`g.dev/ai/agentskills`) and update any model IDs from gemini-2.5-* to gemini-4-* or gemini-3.8-flash.',
+      'Set up Antigravity Skills in one prompt (g.dev/ai/agentskills) if using Antigravity IDE.',
+      'Pin gemini-4-* or gemini-3.8-flash in all sample repos (never deprecated gemini-2.5-pro or gemini-2.5-flash).',
     ],
     highlightedRooms: ['LT-04', 'LT-05', 'LT-06', 'Brit Cafe'],
   },
@@ -58,14 +62,16 @@ export const ROLE_CONFIGS: RoleConfig[] = [
     id: 'speaker',
     label: 'Speaker / Mentor',
     shortDesc: 'Room specs, Passport stamps & facilitator decks',
-    heroActionLabel: 'Speaker & Format Guide (PDF)',
-    heroActionHref: VENUE_INFO.speakerFormatGuidePath,
-    secondaryActionHref: '#speakers',
-    secondaryActionLabel: 'View Block 1 & 2 Lineup',
+    heroTip:
+      'Speaker & Mentor tip: Block 1 runs 90 min (12:15–1:45 PM) and Block 2 runs 60 min (2:30–3:30 PM); Brit Cafe mentors stay open 10:30 AM – 4:45 PM.',
+    heroActionLabel: 'View Speakers & Stamps',
+    heroActionHref: '#speakers',
+    secondaryActionHref: '#guide',
+    secondaryActionLabel: 'Speaker & Format Guide',
     recommendationBanner:
       'Block 1 runs 90 minutes (12:15–1:45 PM) and Block 2 runs 60 minutes (2:30–3:30 PM) across LT-04, LT-05, and LT-06, with Brit Cafe mentors open continuously 10:30 AM – 4:45 PM. Open the Speaker & Format Guide (PDF) below for full room checklists.',
     checklistFocus: [
-      'Review the 3 Official Facilitator Decks inside the Codelabs & Decks section for self-paced LT-05 cloud labs.',
+      'Review the 3 Official Facilitator Decks inside Codelabs → Recipes & Decks for self-paced LT-05 cloud labs.',
       'Ensure sample code and live prompts pin gemini-4-* or gemini-3.8-flash (avoid gemini-2.5-pro / gemini-2.5-flash post-Dec 1 migration).',
       'Verify Passport stamp outcomes for hands-on exercises and guide participants to Brit Cafe for extended debugging.',
     ],
@@ -75,15 +81,17 @@ export const ROLE_CONFIGS: RoleConfig[] = [
     id: 'organizer',
     label: 'Organizer / Volunteer',
     shortDesc: '8:00 AM huddle, check-ins & MLH closeout',
-    heroActionLabel: 'Jump to Ops Timetable',
-    heroActionHref: '#schedule',
-    secondaryActionLabel: 'MLH & Submission Rules',
-    secondaryActionHref: '#submissions',
+    heroTip:
+      'Organizer tip: Team huddle starts at 8:00 AM NPT across Kumari Hall, LT-04/05/06, and Brit Cafe; keep MLH OrganizerHQ as the strict record.',
+    heroActionLabel: 'Open Organizer Checklist',
+    heroActionHref: '#guide',
+    secondaryActionLabel: 'Open Ops Timetable',
+    secondaryActionHref: '#schedule',
     recommendationBanner:
       'Day starts at 8:00 AM NPT with the Team Huddle across Kumari Hall, LT-04/05/06, and Brit Cafe. Keep MLH OrganizerHQ as the strict system of record for same-day Dec 5 Hack Day check-ins and 8:00 PM submissions.',
     checklistFocus: [
       '8:00–9:00 AM Team Huddle: prep wristbands, ID holders, Builder Passports, and 5 physical Passport stamps across zones.',
-      '9:00–10:00 AM Registration: confirm attendees have personal @gmail.com + Google Developer Profile ready for badges and Cloud Starter Tier.',
+      '9:00–10:00 AM Registration: verify attendee personal @gmail.com + Google Developer Profile readiness at check-in.',
       '6:00–8:00 PM Submissions: ensure same-day MLH Hack Days projects submit via MLH OrganizerHQ (never substitute Devpost or a Google Form for MLH records).',
     ],
     highlightedRooms: ['Kumari Hall', 'LT-04', 'LT-05', 'LT-06', 'Brit Cafe'],
@@ -268,6 +276,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
 export const CONFIRMED_SPEAKERS: Speaker[] = [
   {
     id: 'siman-giri',
+    sessionId: 'b1-lt04',
     name: 'Siman Giri',
     linkedinUrl: 'https://www.linkedin.com/in/siman-giri-24b9739a/',
     block: 'Block 1 (12:15–1:45 PM NPT)',
@@ -286,6 +295,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'vo-tu-duc',
+    sessionId: 'b1-lt05',
     name: 'Vo Tu Duc',
     affiliation: 'GDE — Intrepid, VinUni, Zoi, edga.io, contentdrive.app, AC2F',
     linkedinUrl: 'https://www.linkedin.com/in/votuduc',
@@ -331,6 +341,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'akansha-jain',
+    sessionId: 'b1-lt06',
     name: 'Akansha Jain',
     linkedinUrl: 'https://www.linkedin.com/in/akansha-jain-2001/',
     block: 'Block 1 (12:15–1:45 PM NPT)',
@@ -349,6 +360,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'aatiz-ghimire',
+    sessionId: 'b2-lt04',
     name: 'Aatiz Ghimire',
     linkedinUrl: 'https://www.linkedin.com/in/aatizghimire/',
     block: 'Block 2 (2:30–3:30 PM NPT)',
@@ -367,6 +379,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'rashika-karki',
+    sessionId: 'b2-lt05',
     name: 'Rashika Karki',
     linkedinUrl: 'https://www.linkedin.com/in/rashikakarki/',
     block: 'Block 2 (2:30–3:30 PM NPT)',
@@ -385,6 +398,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'simar-preet-singh',
+    sessionId: 'b2-lt06',
     name: 'Simar Preet Singh',
     affiliation: 'Be Programming Nerd · GDG Jalandhar',
     linkedinUrl: 'https://www.linkedin.com/in/programmersingh',

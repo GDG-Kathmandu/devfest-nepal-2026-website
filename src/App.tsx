@@ -1,17 +1,20 @@
-import { useEffect, useState } from 'react';
-import { CodelabsExplorerSection } from './components/CodelabsExplorerSection';
-import { HeaderHero } from './components/HeaderHero';
-import { PreFlightAndBadgesSection } from './components/PreFlightAndBadgesSection';
-import { ScheduleSection } from './components/ScheduleSection';
-import { SpeakersSection } from './components/SpeakersSection';
-import { SubmissionsAndArcSection } from './components/SubmissionsAndArcSection';
-import { VenueAndFooter } from './components/VenueAndFooter';
-import type { RoleId } from './data/types';
+import { useCallback, useEffect, useState } from 'react';
+import { CodelabsView, type CodelabZoneFilter } from './components/CodelabsView';
+import { PlanDrawer, SessionDrawer, SpeakerDrawer } from './components/Drawers';
+import { GuideView } from './components/GuideView';
+import { OverviewView } from './components/OverviewView';
+import { ScheduleView } from './components/ScheduleView';
+import { SiteFooter } from './components/SiteFooter';
+import { SiteHeader } from './components/SiteHeader';
+import { SpeakersView } from './components/SpeakersView';
+import type { CodelabsSubTab, ViewId } from './data/nav';
+import type { RoleId, ScheduleSession, Speaker } from './data/types';
 
 const ROLE_STORAGE_KEY = 'devfest-nepal-2026-role';
 const PLAN_STORAGE_KEY = 'devfest-nepal-2026-plan';
 
 const VALID_ROLES: RoleId[] = ['builder', 'developer', 'speaker', 'organizer'];
+const VALID_VIEWS: ViewId[] = ['overview', 'schedule', 'speakers', 'codelabs', 'guide'];
 
 function getInitialRole(): RoleId {
   try {
@@ -25,9 +28,22 @@ function getInitialRole(): RoleId {
       return stored;
     }
   } catch {
-    // Ignore storage access errors in private contexts
+    // Ignore storage access issues
   }
   return 'builder';
+}
+
+function getInitialView(): ViewId {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramView = params.get('view') as ViewId | null;
+    if (paramView && VALID_VIEWS.includes(paramView)) {
+      return paramView;
+    }
+  } catch {
+    // Ignore URL issues
+  }
+  return 'overview';
 }
 
 function getInitialSavedIds(): string[] {
@@ -42,28 +58,40 @@ function getInitialSavedIds(): string[] {
 }
 
 export function App() {
+  const [activeView, setActiveView] = useState<ViewId>(getInitialView);
   const [activeRole, setActiveRole] = useState<RoleId>(getInitialRole);
+  const [codelabsSubTab, setCodelabsSubTab] = useState<CodelabsSubTab>(() =>
+    getInitialRole() === 'developer' ? 'all' : 'start-here'
+  );
+  const [codelabsZoneFilter, setCodelabsZoneFilter] = useState<CodelabZoneFilter>('all');
   const [savedIds, setSavedIds] = useState<string[]>(getInitialSavedIds);
-  const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const [planDrawerOpen, setPlanDrawerOpen] = useState(false);
+  const [selectedSpeaker, setSelectedSpeaker] = useState<Speaker | null>(null);
+  const [selectedSession, setSelectedSession] = useState<{
+    session: ScheduleSession;
+    slotTime: string;
+  } | null>(null);
 
   useEffect(() => {
     try {
       window.localStorage.setItem(ROLE_STORAGE_KEY, activeRole);
       const url = new URL(window.location.href);
       url.searchParams.set('role', activeRole);
+      url.searchParams.set('view', activeView);
       window.history.replaceState(null, '', url.toString());
     } catch {
-      // Ignore history/storage errors
+      // Ignore storage/history issues
     }
-  }, [activeRole]);
+  }, [activeRole, activeView]);
 
   useEffect(() => {
     try {
       window.localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(savedIds));
     } catch {
-      // Ignore storage errors
+      // Ignore storage issues
     }
   }, [savedIds]);
 
@@ -73,6 +101,30 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
 
+  const handleSelectRole = (role: RoleId) => {
+    setActiveRole(role);
+    if (role === 'developer') {
+      setCodelabsSubTab('all');
+    } else if (role === 'builder') {
+      setCodelabsSubTab('start-here');
+    }
+  };
+
+  const handleNavigateView = useCallback(
+    (view: ViewId, subTab?: CodelabsSubTab, zoneFilter?: CodelabZoneFilter) => {
+      if (subTab) {
+        setCodelabsSubTab(subTab);
+      }
+      if (zoneFilter !== undefined) {
+        setCodelabsZoneFilter(zoneFilter);
+      }
+      setActiveView(view);
+      document.documentElement.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    },
+    []
+  );
+
   const handleToggleSave = (id: string, title: string) => {
     setSavedIds((prev) => {
       const exists = prev.includes(id);
@@ -80,6 +132,11 @@ export function App() {
       setToastMessage(exists ? `Removed "${title}" from My Plan` : `Saved "${title}" to My Plan`);
       return next;
     });
+  };
+
+  const handleClearPlan = () => {
+    setSavedIds([]);
+    setToastMessage('Cleared My Buildathon Plan');
   };
 
   const handleCopy = async (text: string, key: string, label: string) => {
@@ -102,56 +159,103 @@ export function App() {
     }, 2000);
   };
 
-  const handleJumpToSaved = () => {
-    setShowSavedOnly(true);
-    const el = document.getElementById('codelabs');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
-      <HeaderHero
-        activeRole={activeRole}
-        onSelectRole={setActiveRole}
+      <SiteHeader
+        activeView={activeView}
+        onSelectView={handleNavigateView}
         savedCount={savedIds.length}
-        onJumpToSaved={handleJumpToSaved}
+        onOpenPlan={() => setPlanDrawerOpen(true)}
       />
 
       <main id="main-content">
-        <ScheduleSection
-          activeRole={activeRole}
-          savedIds={savedIds}
-          onToggleSave={handleToggleSave}
-        />
+        {activeView === 'overview' && (
+          <OverviewView
+            activeRole={activeRole}
+            onSelectRole={handleSelectRole}
+            onNavigateView={handleNavigateView}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            copiedKey={copiedKey}
+            onCopy={handleCopy}
+          />
+        )}
 
-        <SpeakersSection />
+        {activeView === 'schedule' && (
+          <ScheduleView
+            activeRole={activeRole}
+            onSelectRole={handleSelectRole}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            onOpenSession={(session, slotTime) =>
+              setSelectedSession({ session, slotTime })
+            }
+            onNavigateView={handleNavigateView}
+          />
+        )}
 
-        <PreFlightAndBadgesSection
-          activeRole={activeRole}
-          copiedKey={copiedKey}
-          onCopy={handleCopy}
-        />
+        {activeView === 'speakers' && (
+          <SpeakersView
+            onSelectSpeaker={(speaker) => setSelectedSpeaker(speaker)}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+          />
+        )}
 
-        <CodelabsExplorerSection
-          activeRole={activeRole}
-          savedIds={savedIds}
-          onToggleSave={handleToggleSave}
-          showSavedOnly={showSavedOnly}
-          onSetShowSavedOnly={setShowSavedOnly}
-          copiedKey={copiedKey}
-          onCopy={handleCopy}
-        />
+        {activeView === 'codelabs' && (
+          <CodelabsView
+            subTab={codelabsSubTab}
+            onChangeSubTab={setCodelabsSubTab}
+            zoneFilter={codelabsZoneFilter}
+            onChangeZoneFilter={setCodelabsZoneFilter}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            copiedKey={copiedKey}
+            onCopy={handleCopy}
+          />
+        )}
 
-        <SubmissionsAndArcSection />
-
-        <VenueAndFooter />
+        {activeView === 'guide' && (
+          <GuideView
+            activeRole={activeRole}
+            onSelectRole={handleSelectRole}
+            copiedKey={copiedKey}
+            onCopy={handleCopy}
+          />
+        )}
       </main>
+
+      <SiteFooter />
+
+      <PlanDrawer
+        open={planDrawerOpen}
+        onClose={() => setPlanDrawerOpen(false)}
+        savedIds={savedIds}
+        onToggleSave={handleToggleSave}
+        onClearPlan={handleClearPlan}
+        onNavigateView={handleNavigateView}
+        copiedKey={copiedKey}
+        onCopy={handleCopy}
+      />
+
+      <SpeakerDrawer
+        speaker={selectedSpeaker}
+        onClose={() => setSelectedSpeaker(null)}
+        savedIds={savedIds}
+        onToggleSave={handleToggleSave}
+      />
+
+      <SessionDrawer
+        sessionInfo={selectedSession}
+        onClose={() => setSelectedSession(null)}
+        savedIds={savedIds}
+        onToggleSave={handleToggleSave}
+        onOpenSpeaker={(speaker) => setSelectedSpeaker(speaker)}
+      />
 
       <div aria-live="polite" className="sr-only">
         {toastMessage ?? ''}

@@ -95,38 +95,52 @@ Must clearly distinguish the **Dual Audience** (**Builders** + **Developers**) a
 
 ## 3. Typography Scale & Font Pairings
 
-Observed in `Banner 02–04` (`font-family: GoogleSans-Medium, 'Google Sans'`) and the Speaker Poster (`Google Sans` + geometric sans):
+Observed in `Banner 02–04` (`'Product Sans'` / `'Google Sans'`) and the Speaker Poster (`Product Sans` + geometric sans). **Never** load `Plus Jakarta Sans` or `Inter` — load the verified Google Fonts CSS2 stack directly (`HTTP 200` WOFF2 verified):
 
-- **Display & Headings:** `'Google Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif`
-  - Load `Plus Jakarta Sans` (or `Space Grotesk` / Google Fonts fallback) alongside `'Google Sans'` / `'Google Sans Text'` via Google Fonts / CSS `@import` so browsers without local `Google Sans` render an authentic geometric humanist grotesque.
-- **Body & UI:** `'Google Sans Text', 'Inter', system-ui, -apple-system, sans-serif`
-- **Code, Room Codes (`LT-04`, `LT-05`, `LT-06`), Timestamps & CLI:** `'JetBrains Mono', ui-monospace, SFMono-Regular, monospace`
+```html
+<link
+  href="https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;700&family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
+```
+
+- **Display & Headings:** `'Product Sans', 'Google Sans', system-ui, -apple-system, sans-serif` (weights `400`, `700`; `text-wrap: balance`; tracking `-0.02em` to `-0.03em`, never tighter than `-0.04em`)
+- **Body & UI:** `'Google Sans', system-ui, -apple-system, sans-serif` (weights `400`, `500`, `700`; `>= 16px` body floor; `text-wrap: pretty`; prose measure `45–75ch`)
+- **Code, Room Codes (`LT-04`, `LT-05`, `LT-06`), Timestamps & CLI:** `'JetBrains Mono', ui-monospace, SFMono-Regular, monospace` (weights `400`, `500`; `font-variant-ligatures: none`; `translate="no"`; never used for body paragraphs)
 
 | Role | Size (Desktop / Mobile) | Weight | Line Height | Tracking | Example |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Hero Display** | `clamp(2.5rem, 5.5vw, 4.25rem)` (`40–68px`) | `700` | `1.05` | `-0.025em` | `Agents of Change: Buildathon` |
 | **Section Title (H2)** | `clamp(1.875rem, 3.2vw, 2.75rem)` (`30–44px`) | `700` | `1.12` | `-0.02em` | `Dec 5 Timetable & Zones` |
-| **Card Title (H3)** | `1.25rem–1.5rem` (`20–24px`) | `600` | `1.25` | `-0.01em` | `Local Multi-Agent Systems` |
-| **Lead / Subtitle** | `1.125rem–1.25rem` (`18–20px`) | `400–500` | `1.55` | `0` | Hero subcopy & track intros |
+| **Item Title (H3)** | `1.25rem–1.5rem` (`20–24px`) | `700` | `1.25` | `-0.01em` | `Local Multi-Agent Systems` |
+| **Lead / Subtitle** | `1.125rem–1.25rem` (`18–20px`) | `400–500` | `1.55` | `0` | Hero subcopy & view intros |
 | **Body** | `1rem` (`16px`) | `400` | `1.6` | `0` | Descriptions & instructions |
-| **Meta / Mono Tag** | `0.75rem–0.875rem` (`12–14px`) | `500–600` | `1.4` | `+0.04em` | `LT-04 · 10:30–12:00 NPT` |
+| **Meta / Mono Tag** | `0.75rem–0.875rem` (`12–14px`) | `400–500` | `1.4` | `+0.02em` | `LT-04 · 12:15–13:45 NPT` |
+
+> **Light-on-Dark Compensation (`impeccable/typeset.md`):** On dark navy (`#0A0D12`–`#0F1F3C`), keep body line-height at `1.55–1.6` and avoid thin (`100–300`) display weights so reversed white text stays crisp without halation. Apply `font-variant-numeric: tabular-nums` to all times, counts, and durations.
 
 ---
 
-## 4. Shapes, Radii, Tactile Borders & Elevation
+## 4. Layout Discipline, Shapes, Surface Ladder & Elevation
 
-1. **Corner Radii (from Banners & Poster):**
-   - **Major Partner / Hero Cards:** `24px–32px` (`rounded-3xl`, scaled from `rx="86.63"` on `1728px` banner = ~`5%` of width)
-   - **Standard Content / Speaker / Track Cards:** `16px–20px` (`rounded-2xl`)
-   - **Speaker Portrait Frame (`Poster`):** `16px–20px` rounded square with offset amber-to-orange gradient backplate (`+6px` bottom-right shadow/frame)
-   - **Badges, CTAs & Year Pills:** `9999px` (`rounded-full`, matching the `"Nepal 2026"` pill `rx="48.76"` on height `97.53`)
-2. **Notched Folder / Window Cards (`Banner 02` Signature Motif):**
-   - For featured hero highlights, keynote spotlights, or track callouts, use a `2px` gradient border (`#DBC025` → `#E65F24`) or CSS `clip-path`/SVG frame echoing the notched folder silhouette in `hero-motif.svg`.
-3. **Tactile Borders & Shadows:**
-   - **Dark Mode Cards:** Avoid muddy drop shadows; use crisp `1px solid rgba(255, 255, 255, 0.14)` borders + `backdrop-filter: blur(8px)` on `#0E1C35/80` or `#132445`, hovering to `rgba(255, 255, 255, 0.28)` or `#DBC025`/`#4285F4` accent glow.
-   - **Light Mode Cards:** `1px solid #E5E6EA` + subtle elevation `0 8px 28px -8px rgba(10, 13, 18, 0.10)`.
-4. **Starfield & Texture Discipline:**
-   - Subtle CSS radial starfield dots (`opacity: 0.35–0.65`) behind hero and CTA dark sections only; keep schedule tables, speaker bios, and codelab catalogs clean so text legibility is never compromised.
+1. **Multi-View Architecture & Section Rhythm (Anti-Slop Discipline):**
+   - **No 12,000px vertical dumps:** Organize the app into 5 focused views (`Overview`, `Schedule`, `Speakers`, `Codelabs`, `Guide & Badges`) with a single-line top navigation bar (`56–72px` tall) so each screen stays calm and task-focused.
+   - **Generous Negative Space:** Use `80–112px` vertical padding between major bands on desktop (`56–72px` on mobile) and cap prose measure at `45–75ch`.
+   - **Ultra-Clean Hero:** Context line + giant `Product Sans` display headline + 1 calm sentence + max 2 CTAs. Never embed 4-role switchers, dual sub-cards, metric rows, or floating badge clusters inside the hero.
+2. **The Surface Ladder & Anti-Box-in-Box Rule:**
+   - **Step 1 — Whitespace & Alignment** (`gap` and proximity before boxes).
+   - **Step 2 — 1px Hairline Divider** (`1px solid rgba(255, 255, 255, 0.14)` or `#E5E6EA`) for editorial lists, timelines, and tables — never double `border-top` + `border-bottom` rules on every row.
+   - **Step 3 — Tinted Well** (`#132445` / `#F2F3F3` without an outer border) for grouped bands.
+   - **Step 4 — Card** (used *only* for independently interactive items, major partner lockups, or speaker frames): choose **either** a `1px` border **or** subtle elevation — never a hairline border plus a wide soft shadow on the same card, and **never nest cards inside cards** (max 1 containment level).
+   - **Pill Restraint:** Max 1–2 compact metadata tags per item; use plain mono metadata or hairline separators instead of stacked pill rows.
+3. **Corner Radii (from Banners & Poster):**
+   - **Major Partner / Hero Frames:** `20px–24px` (`rounded-3xl` only on major containers)
+   - **Standard Interactive Cards / Speaker Portrait Frames:** `12px–16px` (`rounded-xl` / `rounded-2xl`)
+   - **Buttons & Year Pills:** `9999px` (`rounded-full`, matching the `"Nepal 2026"` pill)
+4. **Notched Folder / Window Frames (`Banner 02` Signature Motif):**
+   - Reserve `2px` gradient borders (`#DBC025` → `#E65F24`) or `hero-motif.svg` notched frames for deliberate signature moments (hero visual or keynote spotlight) — never plaster onto routine list rows or every card.
+5. **Starfield & Texture Discipline:**
+   - Subtle CSS radial starfield dots (`opacity: 0.35–0.55`) behind the Hero only; keep schedule tables, speaker directories, codelab lists, and guides completely flat and clean so text legibility is never compromised.
 
 ---
 
@@ -153,5 +167,9 @@ Observed in `Banner 02–04` (`font-family: GoogleSans-Medium, 'Google Sans'`) a
 4. **WCAG AA Text Contrast:**
    - Body copy on dark navy (`#0A0D12`–`#0F1F3C`): `#F8FAFC` (primary, `> 15:1`) and `#CBD5E1` (secondary, `> 10:1`). Never use slate darker than `#94A3B8` (`~5.7:1`) on `#0F1F3C`.
    - Body copy on white/light cards (`#FFFFFF` / `#F2F3F3`): `#0E1C35` (primary, `> 15:1`) and `#475569` (secondary, `> 6.8:1`).
-5. **Interactive States:** Every link, tab, track filter, and CTA button must have visible `:focus-visible` outlines (`2px solid #5495FB` or `#FBBF24` with `2px` offset) and minimum `44×44px` touch targets on mobile.
+5. **Interactive States:** Every link, tab, track filter, and CTA button must have visible `:focus-visible` outlines (`2px` solid `#5495FB` or `#FBBF24` with `2px` offset) and minimum `44×44px` touch targets on mobile.
 6. **Clean Asset Hygiene:** Zero references to `/tmp/`, `Downloads.rar`, or any SVG larger than `50 KB`.
+7. **Typography Fidelity:** Verify `'Product Sans'` (400/700) on display/headings, `'Google Sans'` (400/500/700) on body/UI, and `'JetBrains Mono'` (400/500) on room codes/times/CLI — zero `Plus Jakarta Sans` or `Inter`.
+8. **Multi-View & Hero Restraint:** Verify 5 clean views (`Overview`, `Schedule`, `Speakers`, `Codelabs`, `Guide & Badges`) instead of a 12,000px vertical dump, and confirm the Hero contains only context line + `Product Sans` headline + 1 calm sentence + max 2 CTAs (no nested 4-role widgets or dual sub-cards).
+9. **Anti-Card-Soup & Anti-Box-in-Box:** Confirm zero nested cards inside cards, max 1–2 metadata tags per item, no `border-t`+`border-b` double row borders, no simultaneous hairline + wide shadow on the same card, and `80–112px` desktop section breathing room.
+10. **No Template Tells:** Confirm zero stacked `ALL-CAPS` eyebrow kickers above headings, zero `border-left: 4px` side-stripe cards, zero decorative pulse dots, and zero emojis used as UI icons or bullets.
