@@ -1,6 +1,4 @@
 import { ExternalLink, FileText, MapPin } from 'lucide-react';
-import devfestLogoDark from '../assets/svg/devfest-nepal-logo.svg';
-import geometricAccent from '../assets/svg/geometric-shapes-accent.svg';
 import { PUBLIC_ORGANIZERS, VENUE_INFO } from '../data/eventData';
 
 export function SiteFooter() {
@@ -84,23 +82,23 @@ export function SiteFooter() {
       </div>
 
       <div className="site-footer-dark">
-        <img
+        {/* <img
           src={geometricAccent}
           alt=""
           aria-hidden="true"
           width={1728}
           height={960}
           className="footer-shapes-accent"
-        />
+        /> */}
         <div className="container footer-dark-inner">
-          <div className="footer-dark-lockup">
+          {/* <div className="footer-dark-lockup">
             <img
               src={devfestLogoDark}
               alt="DevFest Nepal 2026"
               width={118}
               height={36}
             />
-          </div>
+          </div> */}
           <p className="footer-dark-note tabular">
             DevFest Nepal 2026 · All event times in Nepal Time (NPT · UTC+05:45)
           </p>

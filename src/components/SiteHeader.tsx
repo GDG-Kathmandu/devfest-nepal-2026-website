@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bookmark, Menu, X } from 'lucide-react';
-import scallopedRibbon from '../assets/svg/scalloped-rainbow-ribbon.svg';
 import devfestLogoDark from '../assets/svg/devfest-nepal-logo.svg';
 import { NAV_VIEWS, type ViewId } from '../data/nav';
 
@@ -39,16 +38,6 @@ export function SiteHeader({
 
   return (
     <>
-      <div className="top-ribbon" aria-hidden="true">
-        <img
-          src={scallopedRibbon}
-          alt=""
-          width={1700}
-          height={76}
-          style={{ width: '100%', height: '100%', objectFit: 'fill' }}
-        />
-      </div>
-
       <header className="site-header">
         <div className="container header-inner">
           <button
@@ -135,6 +124,15 @@ export function SiteHeader({
           </nav>
         )}
       </header>
+
+      <aside className="container cloud-credit-banner" aria-label="Event cloud credits">
+        <span><strong>$5 in Google Cloud credits</strong> for DevFest attendees, including use with Google Antigravity.</span>
+        <div className="cloud-credit-links">
+          <a href="https://g.dev/credits/gdg-kathmandu-agents-of-change-2026">Claim credits</a>
+          <a href="https://g.dev/credits/gdg-kathmandu-agents-of-change-2026-2">Alternate claim link</a>
+          <a href="https://g.dev/ai/usecloudcredits">How to use credits</a>
+        </div>
+      </aside>
     </>
   );
 }

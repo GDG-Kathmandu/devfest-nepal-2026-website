@@ -176,6 +176,33 @@ svg {
   min-height: var(--header-height);
 }
 
+.cloud-credit-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+  padding-block: 0.35rem;
+  border-top: 1px solid var(--surface-dark-border);
+  color: #f0f4ff;
+  font-size: 0.875rem;
+}
+
+.cloud-credit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.cloud-credit-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: #a8c7fa;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .brand-btn {
   display: inline-flex;
   align-items: center;
@@ -1915,6 +1942,10 @@ svg {
 /* ============================================================================
    View 4: Codelabs (Serene Light Canvas Directory)
    ============================================================================ */
+.codelabs-hero {
+  border-bottom: 0;
+}
+
 .subtab-bar {
   display: flex;
   flex-wrap: wrap;

@@ -114,7 +114,7 @@ export function CodelabsView({
   return (
     <>
       <section
-        className="view-hero-band-light surface-light view-hero-compact-mobile"
+        className="view-hero-band-light surface-light view-hero-compact-mobile codelabs-hero"
         aria-labelledby="codelabs-heading"
       >
         <div className="container">
