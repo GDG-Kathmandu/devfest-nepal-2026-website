@@ -527,9 +527,11 @@ export function CodelabsView({
                         </div>
                         <h3 className="directory-title">{prompt.title}</h3>
                         <p className="directory-desc">Goal: {prompt.targetFirstDemo}</p>
-                        <p className={`prompt-preview-text ${isExpanded ? '' : 'is-clamped'}`}>
-                          {prompt.copyPrompt}
-                        </p>
+                        <div className="prompt-preview-box">
+                          <p className={`prompt-preview-text ${isExpanded ? '' : 'is-clamped'}`}>
+                            {prompt.copyPrompt}
+                          </p>
+                        </div>
                       </div>
 
                       <div className="directory-actions directory-actions-wrap">

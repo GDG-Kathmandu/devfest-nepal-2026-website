@@ -2224,14 +2224,18 @@ svg {
 }
 
 /* Prompts & Builder Recipes */
-.prompt-preview-text {
-  font-size: 0.875rem;
-  color: var(--text-light-secondary);
+.prompt-preview-box {
   background: var(--surface-light-tint);
   padding: 0.75rem 1rem;
   border-radius: var(--radius-sm);
   margin-top: 0.35rem;
   max-width: 68ch;
+}
+
+.prompt-preview-text {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-light-secondary);
 }
 
 .prompt-preview-text.is-clamped {
