@@ -2,8 +2,12 @@ import { useEffect, useState } from 'react';
 import { ArrowDown, Check, Copy, ExternalLink, FileText, RotateCcw } from 'lucide-react';
 import { GLOSSARY_TERMS } from '../data/codelabs';
 import {
+  CHALLENGE_OVERVIEW,
+  EVALUATION_RUBRICS,
+  HANDBOOK_USE_CASES,
   MODEL_MIGRATION_DATA,
   OFFICIAL_BADGES,
+  SUBMISSION_MILESTONES,
   VENUE_INFO,
 } from '../data/eventData';
 
@@ -296,21 +300,63 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
             </div>
           </div>
 
-          {/* 4. Submission Pipelines */}
+          {/* 4. Challenge Statement, Rubrics & Submissions */}
           <div className="guide-block">
-            <h2 className="guide-block-title">4. Submission Pipelines (Dec 5 &amp; 10-Day Window)</h2>
+            <h2 className="guide-block-title">4. Challenge, Evaluation Rubrics &amp; Submissions</h2>
             <p className="guide-block-lead">
-              Agents of Change: Buildathon supports both same-day MLH check-ins and a 10-day continuation sprint. No-code Google AI Studio and Stitch builds qualify in both pipelines.
+              <em>{CHALLENGE_OVERVIEW.tagline}</em> {CHALLENGE_OVERVIEW.challengeStatement}
             </p>
 
-            <div className="guide-list-grid">
+            {/* Key Rules & Restrictions */}
+            <div className="handbook-rules-list" aria-label="Submission restrictions and Cloud credits">
+              {CHALLENGE_OVERVIEW.restrictions.map((rule) => (
+                <div key={rule} className="handbook-rule-item">
+                  {rule}
+                </div>
+              ))}
+            </div>
+
+            {/* 3-Column Hairline Evaluation Rubrics */}
+            <div className="rubrics-subsection">
+              <h3 className="guide-sub-heading">Evaluation Rubrics</h3>
+              <div className="rubrics-grid">
+                {EVALUATION_RUBRICS.map((rubric) => (
+                  <div key={rubric.id} className="rubric-col" data-tone={rubric.tone}>
+                    <div className="rubric-head">
+                      <h4 className="rubric-title">{rubric.title}</h4>
+                      <span className="rubric-weight tabular">{rubric.weight}</span>
+                    </div>
+                    <ul className="rubric-points">
+                      {rubric.points.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Official Timeline & Submission Paths */}
+            <div className="rubrics-subsection">
+              <h3 className="guide-sub-heading">Submission Timeline &amp; Portals</h3>
+              <div className="submission-timeline-list">
+                {SUBMISSION_MILESTONES.map((item) => (
+                  <div key={item.date + item.activity} className="submission-timeline-row">
+                    <div className="submission-timeline-date tabular">{item.date}</div>
+                    <div className="submission-timeline-desc">{item.activity}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="guide-list-grid" style={{ marginTop: '2rem' }}>
               <div className="guide-row-item">
                 <h3 className="guide-row-title">
-                  Path 1 · Same-Day MLH Hack Days (Dec 5, 8:00 PM NPT)
+                  Path 1 · MLH Hack Day (Dec 5, 8:00 PM NPT Sharp)
                 </h3>
                 <p className="guide-row-desc">
-                  Check in and submit same-day builds strictly via <strong>MLH OrganizerHQ</strong> by{' '}
-                  <span className="tabular">8:00 PM NPT</span> on Dec 5. Never substitute Devpost or an unofficial form for MLH records.
+                  Submit same-day Hack Day entries strictly via <strong>MLH OrganizerHQ</strong> by{' '}
+                  <span className="tabular">8:00 PM sharp</span> (Gemini API integration mandatory; 1 entry per team). Organizers share the live OrganizerHQ Challenges submission link on-site—never substitute Google Forms for MLH records.
                 </p>
                 <a
                   href={VENUE_INFO.dec5EventUrl}
@@ -325,21 +371,45 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
 
               <div className="guide-row-item">
                 <h3 className="guide-row-title">
-                  Path 2 · 10-Day GDG Continuation (Dec 5–15 → Dec 18 Showcase)
+                  Path 2 · GDG Kathmandu Submission Form (Due Dec 15)
                 </h3>
                 <p className="guide-row-desc">
-                  Keep refining your prototype through Dec 15 and share your update via the GDG Kathmandu participant channel and continuation form opened at the Dec 5 closing wrap-up (<span className="tabular">5:00–6:00 PM</span>). Qualifying artifacts include a live web URL, screen recordings or screenshots, a GitHub repo, or a no-code Google AI Studio / Google Stitch prototype. Five selected projects present live demos at the Dec 18 Doomsday Buildathon.
+                  Receive <span className="tabular">$5/day</span> in Google Cloud credits from Dec 6–15, build with AI Studio and/or Antigravity, and submit 1 entry per team (via your designated Demo Space contact) by Dec 15. Finalists are announced Dec 17 and present live Dec 18.
                 </p>
-                <a
-                  href={VENUE_INFO.dec18EventUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link-dark"
-                >
-                  <span>Official Dec 18 Doomsday Showcase Page</span>
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
+                <div className="guide-cta-row">
+                  <a
+                    href={VENUE_INFO.gdgSubmissionFormUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary-amber"
+                  >
+                    <span>Submit Project (goo.gle/gdg-buildathon-form)</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                  <a
+                    href={VENUE_INFO.dec18EventUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link-dark"
+                  >
+                    <span>Dec 18 Showcase Page</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </div>
               </div>
+            </div>
+
+            {/* 5 Official Example Use Cases */}
+            <div className="rubrics-subsection">
+              <h3 className="guide-sub-heading">Example Challenge Use Cases</h3>
+              <dl className="usecases-list">
+                {HANDBOOK_USE_CASES.map((item) => (
+                  <div key={item.title} className="usecase-row">
+                    <dt>{item.title}</dt>
+                    <dd>{item.description}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
 

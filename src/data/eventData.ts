@@ -14,6 +14,7 @@ export const VENUE_INFO = {
   dec19EventUrl:
     'https://gdg.community.dev/events/details/google-gdg-kathmandu-presents-devfest-nepal-2026/',
   dec19RegistrationUrl: 'https://forms.gle/E8pidJNnysTVJfBc8',
+  gdgSubmissionFormUrl: 'https://goo.gle/gdg-buildathon-form',
   participantHandbookPath: './guides/Dec5_Buildathon_Participant_Handbook.pdf',
   speakerFormatGuidePath: './guides/Dec5_Buildathon_Speaker_Event_Format_Guide.pdf',
   simarGuidePath: './guides/SimarPreet_Function_Calling_Participant_Guide.pdf',
@@ -179,7 +180,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     time: '6:00 – 8:00 PM',
     title: 'Post-Event Submissions & 10-Day Continuation',
     subtitle:
-      'Same-day MLH Hack Days deadline at 8:00 PM NPT (via MLH OrganizerHQ); GDG Kathmandu 10-day window opens (Dec 5–15)',
+      'MLH Hack Day submission closes at 8:00 PM NPT sharp (MLH OrganizerHQ); GDG 10-day window opens ($5/day Cloud credits Dec 6–15 → goo.gle/gdg-buildathon-form)',
     kind: 'submissions',
     britCafeActive: false,
   },
@@ -368,6 +369,83 @@ export const MODEL_MIGRATION_DATA = {
   ],
 };
 
+export const CHALLENGE_OVERVIEW = {
+  tagline: 'Solutions built by the builders, for the community.',
+  challengeStatement:
+    'Build an AI-powered tool or application solving a specific day-to-day or community pain point—created with the Gemini API, Google AI Studio, and/or Antigravity alongside Google technologies such as Gemini, Gemma, Firebase, ADK, Maps, and Workspace.',
+  restrictions: [
+    'Only 1 submission per team is allowed (have your designated team representative submit as the primary contact for Demo Space shortlisting).',
+    'Your solution must be built with Google AI Studio and/or Antigravity.',
+    'Integrating the Gemini API is mandatory for MLH Hack Day submissions and winner contenders.',
+    'Participants receive $5/day in Google Cloud credits after Dec 5 through Dec 15 (Dec 6–15).',
+  ],
+};
+
+export const EVALUATION_RUBRICS = [
+  {
+    id: 'rubric-problem',
+    title: 'Problem',
+    weight: '30%',
+    tone: 'builder' as const,
+    points: [
+      'Problem–Solution Fit: addresses a valid everyday or community issue effectively.',
+      'Impact: potential to grow into a real business or social project with a stable user group.',
+      'Scalability: clear, promising vision for scaling the solution.',
+    ],
+  },
+  {
+    id: 'rubric-solution',
+    title: 'Solution',
+    weight: '40%',
+    tone: 'developer' as const,
+    points: [
+      'Functionality: working, practical prototype that performs reliably as intended.',
+      'User Experience (UX): intuitive, clean interface with smooth flow and considerations for disabilities.',
+    ],
+  },
+  {
+    id: 'rubric-uniqueness',
+    title: 'Uniqueness',
+    weight: '30%',
+    tone: 'neutral' as const,
+    points: [
+      'Originality: out-of-the-box ideas rather than generic templates.',
+      '"Wow" Factor: creative, thoughtful use of AI tools and Google technologies.',
+    ],
+  },
+];
+
+export const HANDBOOK_USE_CASES = [
+  {
+    title: 'Chat Bot',
+    description: 'AI agent that answers day-to-day FAQs in your local language.',
+  },
+  {
+    title: 'News Bot',
+    description: 'Surveys local events nearby, sends daily updates, and highlights community trends.',
+  },
+  {
+    title: 'Smart Content Translator',
+    description: 'Summarizes and translates global blogs for local students.',
+  },
+  {
+    title: 'Vibe-Check Feedback Tool',
+    description: 'Analyzes sentiment from post-event surveys and suggests product improvements.',
+  },
+  {
+    title: 'Automated Social Media Kit',
+    description: 'Generates local-language captions and event posters from a simple prompt.',
+  },
+];
+
+export const SUBMISSION_MILESTONES = [
+  { date: 'Dec 5', activity: 'Buildathon starts at Islington College (Kumari Hall, LT-04/05/06 & Brit Cafe).' },
+  { date: 'Dec 5 · 8:00 PM Sharp', activity: 'MLH Hack Day submission deadline via MLH OrganizerHQ (Gemini API required).' },
+  { date: 'Dec 15', activity: 'GDG Kathmandu submission deadline via goo.gle/gdg-buildathon-form ($5/day Cloud credits Dec 6–15).' },
+  { date: 'Dec 17', activity: 'Announcement of shortlisted Demo Space finalists.' },
+  { date: 'Dec 18', activity: 'Finalists presentation (Doomsday Buildathon Demo Space) & winners announcement.' },
+];
+
 export const OFFICIAL_BADGES = [
   {
     id: 'badge-aibuilders',
@@ -448,12 +526,16 @@ export const EVENT_ARC: EventMilestone[] = [
     venue: 'Islington College, Kathmandu',
     scale: '300 participants · 4 parallel tracks',
     scope:
-      'Non-competitive, self-paced buildathon across LT-04, LT-05, LT-06 & always-open Brit Cafe Builder Zone with Builder Passports.',
+      'Non-competitive, self-paced buildathon across LT-04, LT-05, LT-06 & always-open Brit Cafe Builder Zone with Builder Passports, $5/day Cloud credits (Dec 6–15), and goo.gle/gdg-buildathon-form.',
     isCurrentFocus: true,
     links: [
       {
         label: 'Official Event Page',
         url: VENUE_INFO.dec5EventUrl,
+      },
+      {
+        label: 'Project Submission Form',
+        url: VENUE_INFO.gdgSubmissionFormUrl,
       },
     ],
   },
@@ -463,9 +545,9 @@ export const EVENT_ARC: EventMilestone[] = [
     time: '11:30 AM–5:00 PM NPT',
     title: 'Doomsday Buildathon: DevFest Nepal 2026',
     venue: 'Islington College, Kathmandu',
-    scale: '151 participants · 3 tracks · 5 live demos',
+    scale: '151 participants · 3 tracks · Dec 17 finalists → Dec 18 winners',
     scope:
-      'Community showcase featuring 5 selected live demos from Agents of Change, highlight reel, technical sessions (Sanket Bisne, Geeta Kakrani, Tarun R. Jain), and pizza party.',
+      'Finalists announced Dec 17 and present live Dec 18 (5 selected live demos from Agents of Change + winners announcement), highlight reel, technical sessions (Sanket Bisne, Geeta Kakrani, Tarun R. Jain), and pizza party.',
     links: [
       {
         label: 'Official Event Page',

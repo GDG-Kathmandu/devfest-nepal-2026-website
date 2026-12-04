@@ -2488,6 +2488,168 @@ svg {
   max-width: 58ch;
 }
 
+.handbook-rules-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem 2.25rem;
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 820px) {
+  .handbook-rules-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.handbook-rule-item {
+  border-top: 1px solid var(--surface-dark-border);
+  padding-top: 0.85rem;
+  font-size: 0.9375rem;
+  color: var(--text-dark-secondary);
+}
+
+.rubrics-subsection {
+  margin-top: 2.25rem;
+}
+
+.guide-sub-heading {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-dark-primary);
+  margin-bottom: 0.95rem;
+}
+
+.rubrics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem 2.25rem;
+}
+
+@media (min-width: 820px) {
+  .rubrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rubric-col {
+  border-top: 2px solid var(--zone-lt06-bar);
+  padding-top: 1rem;
+}
+
+.rubric-col[data-tone='builder'] {
+  border-top-color: var(--builder-dark);
+}
+
+.rubric-col[data-tone='developer'] {
+  border-top-color: var(--developer-dark);
+}
+
+.rubric-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.rubric-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-dark-primary);
+}
+
+.rubric-weight {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--builder-dark);
+}
+
+.rubric-col[data-tone='developer'] .rubric-weight {
+  color: var(--developer-dark);
+}
+
+.rubric-col[data-tone='neutral'] .rubric-weight {
+  color: var(--zone-lt06-dark);
+}
+
+.rubric-points {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--text-dark-secondary);
+}
+
+.submission-timeline-list {
+  border-bottom: 1px solid var(--surface-dark-border);
+}
+
+.submission-timeline-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem 2rem;
+  border-top: 1px solid var(--surface-dark-border);
+  padding-block: 0.85rem;
+}
+
+@media (min-width: 680px) {
+  .submission-timeline-row {
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.submission-timeline-date {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--builder-dark);
+}
+
+.submission-timeline-desc {
+  font-size: 0.9375rem;
+  color: var(--text-dark-secondary);
+}
+
+.guide-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.45rem;
+}
+
+.usecases-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .usecases-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.usecase-row {
+  border-top: 1px solid var(--surface-dark-border);
+  padding-block: 0.95rem;
+}
+
+.usecase-row dt {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark-primary);
+}
+
+.usecase-row dd {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-dark-secondary);
+}
+
 /* 2-Column Hairline Acronym Decoder (<dl>) */
 .glossary-dl {
   margin: 0;

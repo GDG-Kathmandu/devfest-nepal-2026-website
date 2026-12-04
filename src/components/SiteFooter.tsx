@@ -50,6 +50,15 @@ export function SiteFooter() {
                   <FileText size={15} aria-hidden="true" />
                   <span>Speaker &amp; Format Guide (PDF)</span>
                 </a>
+                <a
+                  href={VENUE_INFO.gdgSubmissionFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link-light"
+                >
+                  <span>Submit Project (goo.gle/gdg-buildathon-form)</span>
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
               </div>
             </div>
 
