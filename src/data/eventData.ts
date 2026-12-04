@@ -267,6 +267,19 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
     developerTakeaway:
       'Self-paced ~30 min core Flutter codelab combining on-device Gemma with plain Dart tool functions (save expense, look up spending, check budget).',
     prerequisites: 'Laptop with Flutter installed + an Android phone. No prior AI/ML experience required.',
+    resourcesHeading: 'Pre-session setup and workshop codelab',
+    resources: [
+      {
+        label: 'Setup Guide (Complete Before the Session)',
+        url: 'https://akanshajain.dev/codelabs/ai-agent-on-your-phone/setup/',
+        kind: 'doc',
+      },
+      {
+        label: 'Build an AI Agent That Lives on Your Phone (Codelab)',
+        url: 'https://akanshajain.dev/codelabs/ai-agent-on-your-phone/',
+        kind: 'codelab',
+      },
+    ],
     stampCriteria: [
       'Scan a real receipt photo in airplane mode, extract amount & shop, categorize it, and query weekly food spending via tool calls.',
     ],
@@ -305,6 +318,13 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
     developerTakeaway:
       'Architects agentic software workflows using Gemini with reusable instruction folders (SKILL.md), structured tool execution, and multi-agent coordination.',
     prerequisites: 'Gemini access via Google AI Studio or Antigravity; welcoming to Builders curious about agent workflows.',
+    resources: [
+      {
+        label: 'Session Slides (Canva)',
+        url: 'https://canva.link/w5sajy7zl4zaoin',
+        kind: 'slides',
+      },
+    ],
     stampCriteria: [
       'Design and verify a reusable SKILL.md instruction folder that guides Gemini from plan to shipped feature.',
     ],
@@ -326,8 +346,13 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
       'Self-paced 3-track session (Beginners–Intermediates): Track B teaches a new TypeScript skill with starter.zip (Node.js 20+ & Git); Track C runs ~500 MB offline models on-device; strict browser-only BYOK key storage (Forget key in Settings).',
     prerequisites:
       '5-min prep on home Wi-Fi: free Gemini API key (18+ at aistudio.google.com/apikey; under-18/no-account attendees pair up) + charged phone tested on hisaab.programmersingh.dev/app. Laptop (Node.js 20+ & Git) optional for Track B.',
-    resourcesHeading: 'Participant guide, live Hisaab app, codelab, and starter code',
+    resourcesHeading: 'Session slides, participant guide, live Hisaab app, codelab, and starter code',
     resources: [
+      {
+        label: 'Session Slides (PDF)',
+        url: './slides/function-calling-with-gemini.pdf',
+        kind: 'slides',
+      },
       {
         label: 'Participant Guide (PDF)',
         url: VENUE_INFO.simarGuidePath,
