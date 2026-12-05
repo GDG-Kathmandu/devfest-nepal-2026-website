@@ -5,7 +5,7 @@ import flutterMark from '../assets/svg/flutter-mark.svg';
 import androidMark from '../assets/svg/android-mark.svg';
 import editorialAccents from '../assets/svg/editorial-line-accents.svg';
 import { LOCAL_STARTER_PROMPTS, VIBE_CODE_PICK } from '../data/codelabs';
-import { EVENT_ARC } from '../data/eventData';
+import { EVENT_ARC, SPONSORS_AND_PARTNERS } from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
 import type { CodelabZoneFilter } from './CodelabsView';
 
@@ -533,6 +533,65 @@ export function OverviewView({
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Band 5: Sponsors & Partners */}
+      <section className="band-alabaster surface-light" aria-labelledby="sponsors-heading">
+        <div className="container">
+          <div className="section-header-row">
+            <div>
+              <h2 id="sponsors-heading" className="section-title">
+                Sponsors &amp; Partners
+              </h2>
+              <p className="section-lead">
+                Thank you to the partners powering DevFest Nepal 2026 and Agents of Change: Buildathon.
+              </p>
+            </div>
+          </div>
+
+          <div className="sponsors-grid">
+            {SPONSORS_AND_PARTNERS.map((tier) => {
+              const isPrimary =
+                tier.id === 'powered-by' || tier.id === 'in-association-with';
+              return (
+                <div
+                  key={tier.id}
+                  className={`sponsor-tier-card ${isPrimary ? 'is-primary' : ''}`}
+                  data-accent={tier.accent}
+                >
+                  <div className="sponsor-tier-header">
+                    <span className="sponsor-tier-label">{tier.tierLabel}</span>
+                    {tier.scopeNote && (
+                      <span className="sponsor-scope-pill">{tier.scopeNote}</span>
+                    )}
+                  </div>
+
+                  <div className="sponsor-names-row">
+                    {tier.partners.map((partner) => (
+                      <div key={partner.name} className="sponsor-wordmark-chip">
+                        <div className="sponsor-wordmark-main">
+                          {partner.showGeminiMark && (
+                            <img
+                              src={geminiSparkle}
+                              alt=""
+                              aria-hidden="true"
+                              width={20}
+                              height={20}
+                            />
+                          )}
+                          <span className="sponsor-wordmark-name">{partner.name}</span>
+                        </div>
+                        {partner.subtitle && (
+                          <span className="sponsor-wordmark-sub">{partner.subtitle}</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

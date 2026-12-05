@@ -1,4 +1,10 @@
-import type { EventMilestone, PublicOrganizer, ScheduleSlot, Speaker } from './types';
+import type {
+  EventMilestone,
+  PublicOrganizer,
+  ScheduleSlot,
+  Speaker,
+  SponsorTierGroup,
+} from './types';
 
 export const VENUE_INFO = {
   name: 'Islington College',
@@ -18,6 +24,12 @@ export const VENUE_INFO = {
   participantHandbookPath: './guides/Dec5_Buildathon_Participant_Handbook.pdf',
   speakerFormatGuidePath: './guides/Dec5_Buildathon_Speaker_Event_Format_Guide.pdf',
   simarGuidePath: './guides/SimarPreet_Function_Calling_Participant_Guide.pdf',
+  aatizSlidesPath: './guides/AatizGhimire_MultiAgent_ADK_Ollama_Deck.pdf',
+  cloudCreditsVideoPath: './guides/Claim_Cloud_Credits_and_Link_Antigravity.mp4',
+  cloudCreditsPosterPath: './guides/cloud-credits-walkthrough-poster.jpg',
+  cloudCreditsPrimaryUrl: 'https://g.dev/credits/gdg-kathmandu-agents-of-change-2026',
+  cloudCreditsBackupUrl: 'https://g.dev/credits/gdg-kathmandu-agents-of-change-2026-2',
+  cloudCreditsGuideUrl: 'https://g.dev/ai/usecloudcredits',
 };
 
 export const DEC5_SCHEDULE: ScheduleSlot[] = [
@@ -124,10 +136,10 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
         room: 'LT-04',
         zoneName: 'Agentic AI & Developer Tooling',
         speaker: 'Aatiz Ghimire',
-        title: 'Local Multi-Agent Systems with Google ADK & Ollama',
+        title: 'Multi-Agent Systems with Google ADK & Ollama: Theory and Practice',
         audienceTag: 'Developer',
         summary:
-          'Run multi-agent ADK workflows offline on your CPU using LiteLLM + Ollama (Qwen 2.5, Llama 3.1)—zero cloud credits needed.',
+          'Understand what turns an LLM into an agent (Model + Tools + Loop), compare Ollama, vLLM, and hosted APIs, and build cooperating Google ADK agents with Gemma, Llama 3, or Qwen 3.',
       },
       {
         id: 'b2-lt05',
@@ -288,19 +300,34 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
     id: 'aatiz-ghimire',
     sessionId: 'b2-lt04',
     name: 'Aatiz Ghimire',
+    affiliation: 'Faculty, Presidential Graduate School · Westcliff University',
     linkedinUrl: 'https://www.linkedin.com/in/aatizghimire/',
     block: 'Block 2 (2:30–3:30 PM NPT)',
     room: 'LT-04',
     zoneName: 'Agentic AI & Developer Tooling',
-    topic: 'Local Multi-Agent Systems with Google ADK & Ollama',
+    topic: 'Multi-Agent Systems with Google ADK & Ollama: Theory and Practice',
     audienceFit: 'Developer-focused',
     plainEnglishSummary:
-      'Run multiple collaborating AI agents directly on your laptop CPU using open-weight models—no paid API keys, GPU, or cloud billing required.',
+      'Understand what turns an LLM into a real agent (Model + Tools + Loop), how multiple agents cooperate over MCP and A2A, and build single & multi-agent workflows with Google ADK using Ollama or Google Colab—grounded in real Nepal citizen-service scenarios.',
     developerTakeaway:
-      'Detaches Google ADK from cloud endpoints using LiteLLM + Ollama (Qwen 2.5, Llama 3.1) with CPU optimization (single-model sharing, KV-cache sizing, quantization), ready to scale to GPUs.',
-    prerequisites: 'Laptop with 16 GB RAM (8 GB minimum) and Python 3.10+. No GPU or cloud credits required.',
+      'Covers agent foundations (ReAct, ADK Session/State & Memory Service, MCP vs A2A), comparing Ollama, vLLM, and hosted APIs across Gemma, Llama 3, and Qwen 3, plus production judgment on Code vs LLM ("if it must always be right, put it in code").',
+    prerequisites:
+      'Laptop with Python 3.10+ (16 GB RAM recommended, 8 GB min for local Ollama) — or follow along via Google Colab / hosted API. No local GPU required.',
+    resourcesHeading: 'Session slides (29 slides) and GitHub code repository',
+    resources: [
+      {
+        label: 'Session Slides (PDF · 29 Slides)',
+        url: VENUE_INFO.aatizSlidesPath,
+        kind: 'slides',
+      },
+      {
+        label: 'Slides & Code Repo (GitHub)',
+        url: 'https://github.com/aatizghimire/gdg-kathmandu-bulidathon-2026',
+        kind: 'codelab',
+      },
+    ],
     stampCriteria: [
-      'Execute a local multi-agent Google ADK workflow backed by Ollama on CPU without external cloud calls.',
+      'Build and run a single or multi-agent Google ADK workflow (locally via Ollama or via Colab/API) demonstrating tool calling and agent delegation.',
     ],
   },
   {
@@ -626,4 +653,39 @@ export const PUBLIC_ORGANIZERS: PublicOrganizer[] = [
   { name: 'Raj Kumar Nepal', role: 'Tech Member' },
   { name: 'Shashi Baralwan', role: 'Editor' },
   { name: 'Alex Maharjan', role: 'Video Editor' },
+];
+
+export const SPONSORS_AND_PARTNERS: SponsorTierGroup[] = [
+  {
+    id: 'powered-by',
+    tierLabel: 'Powered By',
+    accent: 'amber',
+    partners: [{ name: 'Niural AI' }, { name: 'Red Bull' }],
+  },
+  {
+    id: 'in-association-with',
+    tierLabel: 'In Association with',
+    accent: 'blue',
+    partners: [{ name: 'UBA Solutions' }],
+  },
+  {
+    id: 'hack-days-partner',
+    tierLabel: 'Hack Days Partner',
+    scopeNote: 'Agents of Change: Buildathon',
+    accent: 'red',
+    partners: [{ name: 'Major League Hacking (MLH)' }],
+  },
+  {
+    id: 'supported-by',
+    tierLabel: 'Supported By',
+    scopeNote: 'Agents of Change: Buildathon',
+    accent: 'green',
+    partners: [{ name: 'Google Gemini', showGeminiMark: true }],
+  },
+  {
+    id: 'venue-partner',
+    tierLabel: 'Venue Partner',
+    accent: 'blue',
+    partners: [{ name: 'Islington College', subtitle: 'Kamal Margha, Kathmandu' }],
+  },
 ];

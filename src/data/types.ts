@@ -113,3 +113,17 @@ export interface PublicOrganizer {
   name: string;
   role: string;
 }
+
+export interface SponsorPartner {
+  name: string;
+  subtitle?: string;
+  showGeminiMark?: boolean;
+}
+
+export interface SponsorTierGroup {
+  id: string;
+  tierLabel: string;
+  scopeNote?: string;
+  accent: 'amber' | 'blue' | 'red' | 'green';
+  partners: SponsorPartner[];
+}

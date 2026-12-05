@@ -93,6 +93,16 @@ export function App() {
     []
   );
 
+  const handleOpenCreditsVideo = useCallback(() => {
+    setActiveView('guide');
+    window.setTimeout(() => {
+      const target = document.getElementById('cloud-credits-video');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 60);
+  }, []);
+
   const handleToggleSave = (id: string, title: string) => {
     setSavedIds((prev) => {
       const exists = prev.includes(id);
@@ -138,6 +148,7 @@ export function App() {
         onSelectView={handleNavigateView}
         savedCount={savedIds.length}
         onOpenPlan={() => setPlanDrawerOpen(true)}
+        onOpenCreditsVideo={handleOpenCreditsVideo}
       />
 
       <main id="main-content">

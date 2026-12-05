@@ -8,6 +8,7 @@ interface SiteHeaderProps {
   onSelectView: (view: ViewId) => void;
   savedCount: number;
   onOpenPlan: () => void;
+  onOpenCreditsVideo: () => void;
 }
 
 export function SiteHeader({
@@ -15,6 +16,7 @@ export function SiteHeader({
   onSelectView,
   savedCount,
   onOpenPlan,
+  onOpenCreditsVideo,
 }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileBtnRef = useRef<HTMLButtonElement>(null);
@@ -131,6 +133,13 @@ export function SiteHeader({
           <a href="https://g.dev/credits/gdg-kathmandu-agents-of-change-2026">Claim credits</a>
           <a href="https://g.dev/credits/gdg-kathmandu-agents-of-change-2026-2">Alternate claim link</a>
           <a href="https://g.dev/ai/usecloudcredits">How to use credits</a>
+          <button
+            type="button"
+            className="cloud-credit-video-btn"
+            onClick={onOpenCreditsVideo}
+          >
+            Watch video guide
+          </button>
         </div>
       </aside>
     </>

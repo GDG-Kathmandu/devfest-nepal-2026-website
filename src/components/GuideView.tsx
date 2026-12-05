@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, Check, Copy, ExternalLink, FileText, RotateCcw } from 'lucide-react';
+import { ArrowDown, Check, Copy, Download, ExternalLink, FileText, PlayCircle, RotateCcw } from 'lucide-react';
 import { GLOSSARY_TERMS } from '../data/codelabs';
 import {
   CHALLENGE_OVERVIEW,
@@ -110,8 +110,8 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
     });
   };
 
-  const jumpToAcronyms = () => {
-    const el = document.getElementById('acronym-decoder');
+  const jumpToSection = (id: string) => {
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -127,17 +127,27 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
                 Pre-Flight Guide, Badges &amp; Submissions
               </h1>
               <p className="view-subtitle">
-                Account requirements before entering Kumari Hall, the Dec 1 Gemini model migration alert, downloadable PDF handbooks, submission rules, and plain-English acronym definitions.
+                Account requirements before entering Kumari Hall, the Cloud Credits &amp; Antigravity video guide, the Dec 1 Gemini model migration alert, downloadable PDF handbooks, submission rules, and plain-English acronym definitions.
               </p>
             </div>
-            <button
-              type="button"
-              className="btn-subtle-dark"
-              onClick={jumpToAcronyms}
-            >
-              <span>Acronym guide</span>
-              <ArrowDown size={14} aria-hidden="true" />
-            </button>
+            <div className="guide-hero-actions">
+              <button
+                type="button"
+                className="btn-subtle-dark"
+                onClick={() => jumpToSection('cloud-credits-video')}
+              >
+                <PlayCircle size={14} aria-hidden="true" />
+                <span>Credits video</span>
+              </button>
+              <button
+                type="button"
+                className="btn-subtle-dark"
+                onClick={() => jumpToSection('acronym-decoder')}
+              >
+                <span>Acronym guide</span>
+                <ArrowDown size={14} aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -197,10 +207,72 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
             </ul>
           </div>
 
-          {/* 2. Dec 1, 2026 Gemini Model Migration Alert */}
+          {/* 2. Video Walkthrough: Claim $5/Day Cloud Credits & Link Antigravity */}
+          <div id="cloud-credits-video" className="guide-block">
+            <h2 className="guide-block-title">
+              2. Claim $5/Day Cloud Credits &amp; Link Antigravity (Video Walkthrough)
+            </h2>
+            <p className="guide-block-lead">
+              A 74-second annotated step-by-step walkthrough showing how to claim your event credits with a personal <span className="mono" translate="no">@gmail.com</span>, link a GCP project billing account, connect Google Antigravity (Business Account → Pay As You Go), and enable Gemini Platform APIs.
+            </p>
+
+            <div className="credits-video-shell">
+              <video
+                className="credits-video-player"
+                controls
+                playsInline
+                preload="metadata"
+                poster={VENUE_INFO.cloudCreditsPosterPath}
+              >
+                <source src={VENUE_INFO.cloudCreditsVideoPath} type="video/mp4" />
+                Your browser does not support embedded MP4 playback.{' '}
+                <a href={VENUE_INFO.cloudCreditsVideoPath}>Download the video guide (MP4)</a>.
+              </video>
+            </div>
+
+            <div className="credits-video-actions">
+              <a
+                href={VENUE_INFO.cloudCreditsPrimaryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary-amber"
+              >
+                <span>Claim Credits (Primary)</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+              <a
+                href={VENUE_INFO.cloudCreditsBackupUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-subtle-dark"
+              >
+                <span>Alternate Link (-2)</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+              <a
+                href={VENUE_INFO.cloudCreditsGuideUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link-dark"
+              >
+                <span>Redemption Guide</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+              <a
+                href={VENUE_INFO.cloudCreditsVideoPath}
+                download="Claim_Cloud_Credits_and_Link_Antigravity.mp4"
+                className="text-link-dark"
+              >
+                <Download size={14} aria-hidden="true" />
+                <span>Download MP4</span>
+              </a>
+            </div>
+          </div>
+
+          {/* 3. Dec 1, 2026 Gemini Model Migration Alert */}
           <div className="guide-block">
             <h2 className="guide-block-title">
-              2. Gemini Model Migration Alert ({MODEL_MIGRATION_DATA.effectiveDate})
+              3. Gemini Model Migration Alert ({MODEL_MIGRATION_DATA.effectiveDate})
             </h2>
             <p className="guide-block-lead">
               For Developers writing code or configuring ADK/Vertex AI: note the Dec 1 model ID updates. If you are a Builder using Google AI Studio in Chrome without code, AI Studio handles defaults automatically.
@@ -248,9 +320,9 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
             </div>
           </div>
 
-          {/* 3. Official Badges & Downloadable PDF Handbooks */}
+          {/* 4. Official Badges & Downloadable PDF Handbooks */}
           <div className="guide-block">
-            <h2 className="guide-block-title">3. Official Badges &amp; PDF Guides</h2>
+            <h2 className="guide-block-title">4. Official Badges &amp; PDF Guides</h2>
             <p className="guide-block-lead">
               Sign into your Google Developer Profile with a personal @gmail.com account to claim badges, and download the event handbooks for offline reference.
             </p>
@@ -300,9 +372,9 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
             </div>
           </div>
 
-          {/* 4. Challenge Statement, Rubrics & Submissions */}
+          {/* 5. Challenge Statement, Rubrics & Submissions */}
           <div className="guide-block">
-            <h2 className="guide-block-title">4. Challenge, Evaluation Rubrics &amp; Submissions</h2>
+            <h2 className="guide-block-title">5. Challenge, Evaluation Rubrics &amp; Submissions</h2>
             <p className="guide-block-lead">
               <em>{CHALLENGE_OVERVIEW.tagline}</em> {CHALLENGE_OVERVIEW.challengeStatement}
             </p>
@@ -413,9 +485,9 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
             </div>
           </div>
 
-          {/* 5. Plain-English Acronym Decoder */}
+          {/* 6. Plain-English Acronym Decoder */}
           <div id="acronym-decoder" className="guide-block">
-            <h2 className="guide-block-title">5. Plain-English Acronym Decoder</h2>
+            <h2 className="guide-block-title">6. Plain-English Acronym Decoder</h2>
             <p className="guide-block-lead">
               Every technical abbreviation used in Dec 5 sessions, codelabs, and checklists explained plainly.
             </p>

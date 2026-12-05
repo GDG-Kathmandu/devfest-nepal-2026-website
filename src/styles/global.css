@@ -203,6 +203,25 @@ svg {
   text-underline-offset: 0.15em;
 }
 
+.cloud-credit-video-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--builder-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.cloud-credit-video-btn:hover {
+  color: #fde68a;
+}
+
 .brand-btn {
   display: inline-flex;
   align-items: center;
@@ -1051,6 +1070,128 @@ svg {
 .text-link-dark:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Sponsors & Partners Grid (Band 5) */
+.sponsors-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 600px) {
+  .sponsors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 860px) {
+  .sponsors-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .sponsor-tier-card {
+    grid-column: span 2;
+  }
+
+  .sponsor-tier-card.is-primary {
+    grid-column: span 3;
+  }
+}
+
+.sponsor-tier-card {
+  background: var(--surface-light-card);
+  border: 1px solid var(--border-light-hairline);
+  border-top: 2px solid var(--border-light-strong);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sponsor-tier-card[data-accent='amber'] {
+  border-top-color: var(--zone-lt05-bar);
+}
+
+.sponsor-tier-card[data-accent='blue'] {
+  border-top-color: var(--google-blue);
+}
+
+.sponsor-tier-card[data-accent='red'] {
+  border-top-color: var(--google-red);
+}
+
+.sponsor-tier-card[data-accent='green'] {
+  border-top-color: var(--google-green);
+}
+
+.sponsor-tier-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.65rem;
+}
+
+.sponsor-tier-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-light-secondary);
+}
+
+.sponsor-scope-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-light-secondary);
+  background: var(--surface-light-cool);
+  border: 1px solid var(--border-light-hairline);
+  border-radius: var(--radius-pill);
+  padding: 0.2rem 0.6rem;
+}
+
+.sponsor-names-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.sponsor-wordmark-chip {
+  flex: 1 1 auto;
+  min-width: 140px;
+  background: var(--surface-light-tint);
+  border: 1px solid var(--border-light-hairline);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.sponsor-wordmark-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sponsor-wordmark-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-light-primary);
+}
+
+.sponsor-wordmark-sub {
+  font-size: 0.8125rem;
+  color: var(--text-light-secondary);
 }
 
 /* ============================================================================
@@ -2400,6 +2541,36 @@ svg {
   color: var(--text-dark-muted);
   text-decoration: line-through;
   text-decoration-color: rgba(148, 163, 184, 0.55);
+}
+
+.guide-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.credits-video-shell {
+  border: 1px solid var(--surface-dark-border-strong);
+  border-radius: var(--radius-md);
+  background: #0a0f1c;
+  padding: 0.5rem;
+  max-width: 920px;
+}
+
+.credits-video-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius-md) - 4px);
+  background: #0a0f1c;
+}
+
+.credits-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
 }
 
 /* Restrained Model Migration Callout (left border 2px accent) */
