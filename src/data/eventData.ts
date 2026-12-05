@@ -20,7 +20,6 @@ export const VENUE_INFO = {
   dec19EventUrl:
     'https://gdg.community.dev/events/details/google-gdg-kathmandu-presents-devfest-nepal-2026/',
   dec19RegistrationUrl: 'https://forms.gle/E8pidJNnysTVJfBc8',
-  gdgSubmissionFormUrl: 'https://goo.gle/gdg-buildathon-form',
   mlhSubmissionUrl: 'https://www.mlh.com/events/agent-of-change-buildathon-nepal?tab=challenges',
   mlhEventUrl: 'https://events.mlh.com/events/15954-agent-of-change-buildathon-nepal',
   participantHandbookPath: './guides/Dec5_Buildathon_Participant_Handbook.pdf',
@@ -194,7 +193,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     time: '6:00 – 8:00 PM',
     title: 'Post-Event Submissions & 10-Day Continuation',
     subtitle:
-      'MLH Hack Day submission closes at 8:00 PM NPT sharp (MLH OrganizerHQ); GDG 10-day window opens ($5/day Cloud credits Dec 6–15 → goo.gle/gdg-buildathon-form)',
+      'MLH Hack Day submission closes at 8:00 PM NPT sharp (MLH OrganizerHQ); GDG 10-day window opens ($5/day Cloud credits Dec 6–15)',
     kind: 'submissions',
     britCafeActive: false,
   },
@@ -495,7 +494,7 @@ export const HANDBOOK_USE_CASES = [
 export const SUBMISSION_MILESTONES = [
   { date: 'Dec 5', activity: 'Buildathon starts at Islington College (Kumari Hall, LT-04/05/06 & Brit Cafe).' },
   { date: 'Dec 5 · 8:00 PM Sharp', activity: 'MLH Hack Day submission deadline via MLH OrganizerHQ (Gemini API required).' },
-  { date: 'Dec 15', activity: 'GDG Kathmandu submission deadline via goo.gle/gdg-buildathon-form ($5/day Cloud credits Dec 6–15).' },
+  { date: 'Dec 15', activity: 'GDG Kathmandu submission deadline ($5/day Cloud credits Dec 6–15).' },
   { date: 'Dec 17', activity: 'Announcement of shortlisted Demo Space finalists.' },
   { date: 'Dec 18', activity: 'Finalists presentation (Doomsday Buildathon Demo Space) & winners announcement.' },
 ];
@@ -580,16 +579,12 @@ export const EVENT_ARC: EventMilestone[] = [
     venue: 'Islington College, Kathmandu',
     scale: '300 participants · 4 parallel tracks',
     scope:
-      'Non-competitive, self-paced buildathon across LT-04, LT-05, SR-07 & always-open Brit Cafe Builder Zone with Builder Passports, $5/day Cloud credits (Dec 6–15), and goo.gle/gdg-buildathon-form.',
+      'Non-competitive, self-paced buildathon across LT-04, LT-05, SR-07 & always-open Brit Cafe Builder Zone with Builder Passports and $5/day Cloud credits (Dec 6–15).',
     isCurrentFocus: true,
     links: [
       {
         label: 'Official Event Page',
         url: VENUE_INFO.dec5EventUrl,
-      },
-      {
-        label: 'Project Submission Form',
-        url: VENUE_INFO.gdgSubmissionFormUrl,
       },
     ],
   },

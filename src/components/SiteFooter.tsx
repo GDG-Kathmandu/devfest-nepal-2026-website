@@ -32,15 +32,7 @@ export function SiteFooter() {
                   <span>GDG Kathmandu Chapter</span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
-                <a
-                  href={VENUE_INFO.gdgSubmissionFormUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link-light"
-                >
-                  <span>Submit Project (goo.gle/gdg-buildathon-form)</span>
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
+                <span>Submissions opening soon</span>
               </div>
             </div>
 

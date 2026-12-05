@@ -459,15 +459,7 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
                   Receive <span className="tabular">$5/day</span> in Google Cloud credits from Dec 6–15, build with AI Studio and/or Antigravity, and submit 1 entry per team (via your designated Demo Space contact) by Dec 15. Finalists are announced Dec 17 and present live Dec 18.
                 </p>
                 <div className="guide-cta-row">
-                  <a
-                    href={VENUE_INFO.gdgSubmissionFormUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary-amber"
-                  >
-                    <span>Submit Project (goo.gle/gdg-buildathon-form)</span>
-                    <ExternalLink size={14} aria-hidden="true" />
-                  </a>
+                  <span>Submissions opening soon</span>
                   <a
                     href={VENUE_INFO.dec18EventUrl}
                     target="_blank"
