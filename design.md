@@ -85,7 +85,7 @@ Must clearly distinguish the **Dual Audience** (**Builders** + **Developers**) a
 | **Developers** *(Code / Infra / ADK)* | `#60A5FA` (Google Sky Blue, `6.8:1`) | `#1D4ED8` (`6.7:1`) | `rgba(66,133,244,0.18)` / `#DBEAFE` |
 | **Track 1 — Agentic AI & Dev Tooling (`LT-04`)** | `#60A5FA` (Blue) | `#1D4ED8` | `rgba(66,133,244,0.18)` / `#DBEAFE` |
 | **Track 2 — AI on Cloud & Product Eng (`LT-05`)** | `#FB923C` (Amber-Orange, `7.6:1`) | `#C2410C` (`5.2:1`) | `rgba(230,95,36,0.18)` / `#FFEDD5` |
-| **Track 3 — Web, Mobile & Applied AI (`LT-06`)** | `#4ADE80` (Emerald Green, `9.5:1`) | `#15803D` (`5.1:1`) | `rgba(52,168,83,0.18)` / `#DCFCE7` |
+| **Track 3 — Web, Mobile & Applied AI (`SR-07`)** | `#4ADE80` (Emerald Green, `9.5:1`) | `#15803D` (`5.1:1`) | `rgba(52,168,83,0.18)` / `#DCFCE7` |
 | **Track 4 — Always-Open Builder Zone (`Brit Cafe`)** | `#2DD4BF` (Teal, `9.8:1`) | `#0F766E` (`5.4:1`) | `rgba(20,162,124,0.18)` / `#CCFBF1` |
 | **Main Festival / Keynote (`Kumari Hall`, Dec 19)** | `#F87171` (Coral, `5.9:1`) | `#B91C1C` (`6.4:1`) | `rgba(239,82,70,0.18)` / `#FEE2E2` |
 
@@ -106,7 +106,7 @@ Observed in `Banner 02–04` (`'Product Sans'` / `'Google Sans'`) and the Speake
 
 - **Display & Headings:** `'Product Sans', 'Google Sans', system-ui, -apple-system, sans-serif` (weights `400`, `700`; `text-wrap: balance`; tracking `-0.02em` to `-0.03em`, never tighter than `-0.04em`)
 - **Body & UI:** `'Google Sans', system-ui, -apple-system, sans-serif` (weights `400`, `500`, `700`; `>= 16px` body floor; `text-wrap: pretty`; prose measure `45–75ch`)
-- **Code, Room Codes (`LT-04`, `LT-05`, `LT-06`), Timestamps & CLI:** `'JetBrains Mono', ui-monospace, SFMono-Regular, monospace` (weights `400`, `500`; `font-variant-ligatures: none`; `translate="no"`; never used for body paragraphs)
+- **Code, Room Codes (`LT-04`, `LT-05`, `SR-07`), Timestamps & CLI:** `'JetBrains Mono', ui-monospace, SFMono-Regular, monospace` (weights `400`, `500`; `font-variant-ligatures: none`; `translate="no"`; never used for body paragraphs)
 
 | Role | Size (Desktop / Mobile) | Weight | Line Height | Tracking | Example |
 | :--- | :--- | :--- | :--- | :--- | :--- |

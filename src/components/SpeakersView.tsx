@@ -11,7 +11,7 @@ interface SpeakersViewProps {
 const TRACK_COLUMNS: { room: Speaker['room']; title: string }[] = [
   { room: 'LT-04', title: 'Agentic AI & Developer Tooling' },
   { room: 'LT-05', title: 'AI on Cloud & Product Engineering' },
-  { room: 'LT-06', title: 'Web, Mobile & Applied AI' },
+  { room: 'SR-07', title: 'Web, Mobile & Applied AI' },
 ];
 
 const SESSION_BLOCKS: {
@@ -61,7 +61,7 @@ export function SpeakersView({
                 6 Confirmed Mentors &amp; Parallel Tracks
               </h1>
               <p className="view-subtitle">
-                Sessions run concurrently across three lecture theatres — <span className="mono">LT-04</span>, <span className="mono">LT-05</span>, and <span className="mono">LT-06</span> — during Block 1 (<span className="tabular">12:15–1:45 PM</span>) and Block 2 (<span className="tabular">2:30–3:30 PM</span>), while <strong>Track 4: Brit Cafe Builder Zone</strong> stays open continuously (<span className="tabular">10:30 AM–4:45 PM</span>).
+                Sessions run concurrently across three rooms — <span className="mono">LT-04</span>, <span className="mono">LT-05</span>, and <span className="mono">SR-07</span> — during Block 1 (<span className="tabular">12:15–1:45 PM</span>) and Block 2 (<span className="tabular">2:30–3:30 PM</span>), while <strong>Track 4: Brit Cafe Builder Zone</strong> stays open continuously (<span className="tabular">10:30 AM–4:45 PM</span>).
               </p>
             </div>
             <a

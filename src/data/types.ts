@@ -1,4 +1,4 @@
-export type BuildZoneId = 'LT-04' | 'LT-05' | 'LT-06' | 'Brit Cafe' | 'Kumari Hall';
+export type BuildZoneId = 'LT-04' | 'LT-05' | 'SR-07' | 'Brit Cafe' | 'Kumari Hall';
 
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced';
 
@@ -37,7 +37,7 @@ export interface Speaker {
   affiliation?: string;
   linkedinUrl: string;
   block: 'Block 1 (12:15–1:45 PM NPT)' | 'Block 2 (2:30–3:30 PM NPT)';
-  room: 'LT-04' | 'LT-05' | 'LT-06';
+  room: 'LT-04' | 'LT-05' | 'SR-07';
   zoneName: string;
   topic: string;
   plainEnglishSummary: string;
@@ -54,7 +54,7 @@ export interface Codelab {
   title: string;
   description: string;
   url: string;
-  zone: 'LT-04' | 'LT-05' | 'LT-06';
+  zone: 'LT-04' | 'LT-05' | 'SR-07';
   zoneLabel: string;
   category: string;
   difficulty: Difficulty;
@@ -70,7 +70,7 @@ export interface FacilitatorDeck {
   id: string;
   title: string;
   pairedLab: string;
-  zone: 'LT-04' | 'LT-05' | 'LT-06';
+  zone: 'LT-04' | 'LT-05' | 'SR-07';
   difficulty: Difficulty;
   durationDisplay: string;
   url: string;

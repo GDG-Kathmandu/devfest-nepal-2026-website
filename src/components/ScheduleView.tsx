@@ -22,7 +22,7 @@ interface RoomGuideEntry {
   title: string;
   purpose: string;
   hours: string;
-  codelabZone?: 'LT-04' | 'LT-05' | 'LT-06';
+  codelabZone?: 'LT-04' | 'LT-05' | 'SR-07';
 }
 
 const ROOM_NAVIGATOR_DATA: RoomGuideEntry[] = [
@@ -50,12 +50,12 @@ const ROOM_NAVIGATOR_DATA: RoomGuideEntry[] = [
     codelabZone: 'LT-05',
   },
   {
-    room: 'LT-06',
+    room: 'SR-07',
     title: 'Web, Mobile & Applied AI',
     purpose:
       'On-device Gemma mobile agents in Flutter, Gemini function calling on your phone (Hisaab), and browser-first AI Studio builds.',
     hours: 'Block 1 (12:15–1:45 PM) · Block 2 (2:30–3:30 PM)',
-    codelabZone: 'LT-06',
+    codelabZone: 'SR-07',
   },
   {
     room: 'Brit Cafe',
@@ -78,7 +78,7 @@ export function ScheduleView({
     return {
       'LT-04': CODELABS.filter((l) => l.zone === 'LT-04').length,
       'LT-05': CODELABS.filter((l) => l.zone === 'LT-05').length,
-      'LT-06': CODELABS.filter((l) => l.zone === 'LT-06').length,
+      'SR-07': CODELABS.filter((l) => l.zone === 'SR-07').length,
     };
   }, []);
 
@@ -107,7 +107,7 @@ export function ScheduleView({
           </h1>
           <p className="view-subtitle">
             All times in Nepal Time (NPT). Kickoff takes place in{' '}
-            <strong>Kumari Hall</strong> at <span className="tabular">10:00 AM</span>, followed by parallel Build Zones (<span className="mono">LT-04</span>, <span className="mono">LT-05</span>, <span className="mono">LT-06</span>) and the always-open <strong>Brit Cafe</strong> Builder Zone.
+            <strong>Kumari Hall</strong> at <span className="tabular">10:00 AM</span>, followed by parallel Build Zones (<span className="mono">LT-04</span>, <span className="mono">LT-05</span>, <span className="mono">SR-07</span>) and the always-open <strong>Brit Cafe</strong> Builder Zone.
           </p>
         </div>
       </section>
@@ -245,7 +245,7 @@ export function ScheduleView({
                 Brit Cafe — Always Open (<span className="brit-hours-nowrap tabular">10:30 AM – 4:45 PM</span>)
               </p>
               <p className="mobile-brit-sub">
-                Builder Zone runs continuously alongside lunch &amp; all lecture theatre blocks.
+                Builder Zone runs continuously alongside lunch &amp; all parallel session blocks.
               </p>
             </div>
           </div>

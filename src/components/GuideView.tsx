@@ -32,7 +32,7 @@ const PREFLIGHT_STEPS = [
   {
     id: 'step-tools',
     label:
-      'No-code Builders: open Google AI Studio or Stitch in Chrome. Code tracks: check Flutter + Android phone (LT-06), Python 3.10+ & 8–16 GB RAM (LT-04), or free AI Studio Gemini API key.',
+      'No-code Builders: open Google AI Studio or Stitch in Chrome. Code tracks: check Flutter + Android phone (SR-07), Python 3.10+ & 8–16 GB RAM (LT-04), or free AI Studio Gemini API key.',
   },
   {
     id: 'step-models',

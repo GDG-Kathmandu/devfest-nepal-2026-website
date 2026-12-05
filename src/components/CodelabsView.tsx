@@ -10,7 +10,7 @@ import {
 } from '../data/codelabs';
 import type { CodelabsSubTab } from '../data/nav';
 
-export type CodelabZoneFilter = 'all' | 'LT-04' | 'LT-05' | 'LT-06';
+export type CodelabZoneFilter = 'all' | 'LT-04' | 'LT-05' | 'SR-07';
 type AudienceFilter = 'all' | 'builder' | 'developer';
 type DurationFilter = 'all' | 'quick' | 'medium' | 'deep';
 
@@ -55,7 +55,7 @@ export function CodelabsView({
       all: CODELABS.length,
       'LT-04': CODELABS.filter((lab) => lab.zone === 'LT-04').length,
       'LT-05': CODELABS.filter((lab) => lab.zone === 'LT-05').length,
-      'LT-06': CODELABS.filter((lab) => lab.zone === 'LT-06').length,
+      'SR-07': CODELABS.filter((lab) => lab.zone === 'SR-07').length,
     }),
     []
   );
@@ -122,7 +122,7 @@ export function CodelabsView({
             Codelabs, Starter Prompts &amp; Facilitator Decks
           </h1>
           <p className="view-subtitle">
-            Bring your own idea, pick a topic, or follow a lab. Start with a 15-minute no-code browser prototype or search all 51 official Google labs across <span className="mono">LT-04</span>, <span className="mono">LT-05</span>, and <span className="mono">LT-06</span>.
+            Bring your own idea, pick a topic, or follow a lab. Start with a 15-minute no-code browser prototype or search all 51 official Google labs across <span className="mono">LT-04</span>, <span className="mono">LT-05</span>, and <span className="mono">SR-07</span>.
           </p>
 
           <div className="subtab-bar" role="tablist" aria-label="Codelab workspace sections">
@@ -295,7 +295,7 @@ export function CodelabsView({
 
                 <div className="filter-controls-row">
                   <div className="zone-underline-tabs" role="group" aria-label="Filter by Build Zone">
-                    {(['all', 'LT-04', 'LT-05', 'LT-06'] as CodelabZoneFilter[]).map((zone) => {
+                    {(['all', 'LT-04', 'LT-05', 'SR-07'] as CodelabZoneFilter[]).map((zone) => {
                       const isActive = zoneFilter === zone;
                       return (
                         <button
@@ -520,7 +520,7 @@ export function CodelabsView({
                     <article key={prompt.id} className="directory-row">
                       <div className="directory-row-main">
                         <div className="directory-zone-line">
-                          <span className="directory-zone-code" data-zone="LT-06">
+                          <span className="directory-zone-code" data-zone="SR-07">
                             Starter Prompt
                           </span>
                           {prompt.recommended && <span>· Recommended first demo</span>}

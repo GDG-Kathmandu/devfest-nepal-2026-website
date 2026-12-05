@@ -38,7 +38,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     time: '8:00 – 9:00 AM',
     title: 'Team Huddle & Venue Prep',
     subtitle:
-      'Pre-opening volunteer prep across Kumari Hall, LT-04, LT-05, LT-06, and Brit Cafe. General participants arrive at 9:00 AM.',
+      'Pre-opening volunteer prep across Kumari Hall, LT-04, LT-05, SR-07, and Brit Cafe. General participants arrive at 9:00 AM.',
     kind: 'ops',
     britCafeActive: false,
   },
@@ -71,7 +71,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     id: 'slot-breakout',
     time: '12:00 – 12:15 PM',
     title: 'Breakout to Build Zones',
-    subtitle: 'Move into LT-04, LT-05, LT-06, or stay in Brit Cafe Builder Zone',
+    subtitle: 'Move into LT-04, LT-05, SR-07, or stay in Brit Cafe Builder Zone',
     kind: 'breakout',
     britCafeActive: true,
   },
@@ -105,7 +105,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
       },
       {
         id: 'b1-lt06',
-        room: 'LT-06',
+        room: 'SR-07',
         zoneName: 'Web, Mobile & Applied AI',
         speaker: 'Akansha Jain',
         title: 'Build an AI Agent That Lives on Your Phone',
@@ -153,7 +153,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
       },
       {
         id: 'b2-lt06',
-        room: 'LT-06',
+        room: 'SR-07',
         zoneName: 'Web, Mobile & Applied AI',
         speaker: 'Simar Preet Singh',
         title: "Function Calling with Gemini: Let Your App's Features Become Tools",
@@ -270,7 +270,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
     name: 'Akansha Jain',
     linkedinUrl: 'https://www.linkedin.com/in/akansha-jain-2001/',
     block: 'Block 1 (12:15–1:45 PM NPT)',
-    room: 'LT-06',
+    room: 'SR-07',
     zoneName: 'Web, Mobile & Applied AI',
     topic: 'Build an AI Agent That Lives on Your Phone',
     audienceFit: 'Developer-focused',
@@ -363,7 +363,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
     affiliation: 'Be Programming Nerd · GDG Jalandhar',
     linkedinUrl: 'https://www.linkedin.com/in/programmersingh',
     block: 'Block 2 (2:30–3:30 PM NPT)',
-    room: 'LT-06',
+    room: 'SR-07',
     zoneName: 'Web, Mobile & Applied AI',
     topic: "Function Calling with Gemini: Let Your App's Features Become Tools",
     audienceFit: 'Builder-friendly + Developer',
@@ -578,7 +578,7 @@ export const EVENT_ARC: EventMilestone[] = [
     venue: 'Islington College, Kathmandu',
     scale: '300 participants · 4 parallel tracks',
     scope:
-      'Non-competitive, self-paced buildathon across LT-04, LT-05, LT-06 & always-open Brit Cafe Builder Zone with Builder Passports, $5/day Cloud credits (Dec 6–15), and goo.gle/gdg-buildathon-form.',
+      'Non-competitive, self-paced buildathon across LT-04, LT-05, SR-07 & always-open Brit Cafe Builder Zone with Builder Passports, $5/day Cloud credits (Dec 6–15), and goo.gle/gdg-buildathon-form.',
     isCurrentFocus: true,
     links: [
       {

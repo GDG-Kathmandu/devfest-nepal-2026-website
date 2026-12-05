@@ -459,7 +459,7 @@ export function OverviewView({
                 Dive into ADK (agent builder kit), MCP (tool connectors), Ollama (local offline models), Flutter &amp; Cloud Run
               </h3>
               <p className="audience-copy">
-                Join 90-minute Block 1 and 60-minute Block 2 workshops across LT-04, LT-05, and LT-06, or work through 51 hands-on Google labs with facilitator decks.
+                Join 90-minute Block 1 and 60-minute Block 2 workshops across LT-04, LT-05, and SR-07, or work through 51 hands-on Google labs with facilitator decks.
               </p>
               <div className="audience-visual-row">
                 <div className="brand-marks-row" aria-hidden="true">
@@ -470,7 +470,7 @@ export function OverviewView({
                 <p className="audience-meta-note">
                   <strong>Build Zones:</strong> <span className="mono">LT-04</span> Agentic AI ·{' '}
                   <span className="mono">LT-05</span> Cloud &amp; Product ·{' '}
-                  <span className="mono">LT-06</span> Web &amp; Mobile.
+                  <span className="mono">SR-07</span> Web &amp; Mobile.
                 </p>
               </div>
               <button
