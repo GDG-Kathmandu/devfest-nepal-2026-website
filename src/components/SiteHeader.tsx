@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bookmark, Menu, X } from 'lucide-react';
 import devfestLogoDark from '../assets/svg/devfest-nepal-logo.svg';
+import { VENUE_INFO } from '../data/eventData';
 import { NAV_VIEWS, type ViewId } from '../data/nav';
 
 interface SiteHeaderProps {
@@ -74,6 +75,14 @@ export function SiteHeader({
           </nav>
 
           <div className="header-actions">
+            <a
+              className="plan-trigger-btn header-submit-link"
+              href={VENUE_INFO.mlhSubmissionUrl}
+              aria-label="Submit project to MLH"
+            >
+              Submit
+            </a>
+
             <button
               type="button"
               className="plan-trigger-btn"
@@ -81,7 +90,7 @@ export function SiteHeader({
               aria-label={`Open My Plan shortlist (${savedCount} saved items)`}
             >
               <Bookmark size={16} aria-hidden="true" />
-              <span>My Plan</span>
+              <span className="plan-trigger-label">My Plan</span>
               <span className="plan-count-num tabular" aria-live="polite">
                 {savedCount}
               </span>

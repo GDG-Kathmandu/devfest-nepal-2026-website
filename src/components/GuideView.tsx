@@ -430,8 +430,16 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
                 </h3>
                 <p className="guide-row-desc">
                   Submit same-day Hack Day entries strictly via <strong>MLH OrganizerHQ</strong> by{' '}
-                  <span className="tabular">8:00 PM sharp</span> (Gemini API integration mandatory; 1 entry per team). Organizers share the live OrganizerHQ Challenges submission link on-site—never substitute Google Forms for MLH records.
+                  <span className="tabular">8:00 PM sharp</span> (Gemini API integration mandatory; 1 entry per team).
                 </p>
+                <a className="text-link-dark" href={VENUE_INFO.mlhSubmissionUrl}>
+                  Submit to MLH
+                </a>
+                {' · '}
+                <a className="text-link-dark" href={VENUE_INFO.mlhEventUrl}>
+                  MLH Event Page
+                </a>
+                {' · '}
                 <a
                   href={VENUE_INFO.dec5EventUrl}
                   target="_blank"

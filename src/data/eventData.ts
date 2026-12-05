@@ -21,6 +21,8 @@ export const VENUE_INFO = {
     'https://gdg.community.dev/events/details/google-gdg-kathmandu-presents-devfest-nepal-2026/',
   dec19RegistrationUrl: 'https://forms.gle/E8pidJNnysTVJfBc8',
   gdgSubmissionFormUrl: 'https://goo.gle/gdg-buildathon-form',
+  mlhSubmissionUrl: 'https://www.mlh.com/events/agent-of-change-buildathon-nepal?tab=challenges',
+  mlhEventUrl: 'https://events.mlh.com/events/15954-agent-of-change-buildathon-nepal',
   participantHandbookPath: './guides/Dec5_Buildathon_Participant_Handbook.pdf',
   speakerFormatGuidePath: './guides/Dec5_Buildathon_Speaker_Event_Format_Guide.pdf',
   simarGuidePath: './guides/SimarPreet_Function_Calling_Participant_Guide.pdf',
