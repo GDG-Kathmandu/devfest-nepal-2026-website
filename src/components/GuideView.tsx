@@ -154,6 +154,34 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
 
       <section className="band-dark" aria-label="Guide sections">
         <div className="container">
+          {/* Event Handbooks & Downloadable PDF Guides */}
+          <div id="event-handbooks" className="guide-block">
+            <h2 className="guide-block-title">Event Handbooks &amp; PDF Guides</h2>
+            <p className="guide-block-lead">
+              Official downloadable PDFs for participants, speakers, and facilitator-led sessions.
+            </p>
+
+            <div className="handbooks-top-grid">
+              {PDF_GUIDES.map((pdf) => (
+                <article key={pdf.url} className="handbook-download-card">
+                  <div>
+                    <h3 className="handbook-download-title">{pdf.title}</h3>
+                    <p className="handbook-download-desc">{pdf.desc}</p>
+                  </div>
+                  <a
+                    href={pdf.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-subtle-dark"
+                  >
+                    <FileText size={14} aria-hidden="true" />
+                    <span>Open PDF</span>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+
           {/* 1. Interactive 5-Step Pre-Flight Checklist */}
           <div className="guide-block">
             <div className="preflight-header-row">
@@ -320,55 +348,29 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
             </div>
           </div>
 
-          {/* 4. Official Badges & Downloadable PDF Handbooks */}
+          {/* 4. Official Badges & Check-Ins */}
           <div className="guide-block">
-            <h2 className="guide-block-title">4. Official Badges &amp; PDF Guides</h2>
+            <h2 className="guide-block-title">4. Official Badges &amp; Check-Ins</h2>
             <p className="guide-block-lead">
-              Sign into your Google Developer Profile with a personal @gmail.com account to claim badges, and download the event handbooks for offline reference.
+              Sign into your Google Developer Profile with a personal @gmail.com account to claim your DevFest 2026 attendee and #AIBuilders badges.
             </p>
 
             <div className="guide-list-grid">
-              <div>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '0.75rem' }}>
-                  Google Developer Profile Check-Ins
-                </h3>
-                {OFFICIAL_BADGES.map((badge) => (
-                  <div key={badge.id} className="guide-row-item">
-                    <h4 className="guide-row-title">{badge.title}</h4>
-                    <p className="guide-row-desc">{badge.description}</p>
-                    <a
-                      href={badge.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-link-dark"
-                    >
-                      <span>{badge.cta}</span>
-                      <ExternalLink size={14} aria-hidden="true" />
-                    </a>
-                  </div>
-                ))}
-              </div>
-
-              <div>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '0.75rem' }}>
-                  Downloadable PDF Handbooks
-                </h3>
-                {PDF_GUIDES.map((pdf) => (
-                  <div key={pdf.url} className="guide-row-item">
-                    <h4 className="guide-row-title">{pdf.title}</h4>
-                    <p className="guide-row-desc">{pdf.desc}</p>
-                    <a
-                      href={pdf.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-link-dark"
-                    >
-                      <FileText size={14} aria-hidden="true" />
-                      <span>Open PDF</span>
-                    </a>
-                  </div>
-                ))}
-              </div>
+              {OFFICIAL_BADGES.map((badge) => (
+                <div key={badge.id} className="guide-row-item">
+                  <h3 className="guide-row-title">{badge.title}</h3>
+                  <p className="guide-row-desc">{badge.description}</p>
+                  <a
+                    href={badge.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link-dark"
+                  >
+                    <span>{badge.cta}</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
 

@@ -1,5 +1,5 @@
-import { Bookmark, Check, ExternalLink } from 'lucide-react';
-import { CONFIRMED_SPEAKERS } from '../data/eventData';
+import { Bookmark, Check, ExternalLink, FileText } from 'lucide-react';
+import { CONFIRMED_SPEAKERS, VENUE_INFO } from '../data/eventData';
 import type { Speaker } from '../data/types';
 
 interface SpeakersViewProps {
@@ -55,12 +55,25 @@ export function SpeakersView({
     <>
       <section className="view-hero-band" aria-labelledby="speakers-heading">
         <div className="container">
-          <h1 id="speakers-heading" className="view-title">
-            6 Confirmed Mentors &amp; Parallel Tracks
-          </h1>
-          <p className="view-subtitle">
-            Sessions run concurrently across three lecture theatres — <span className="mono">LT-04</span>, <span className="mono">LT-05</span>, and <span className="mono">LT-06</span> — during Block 1 (<span className="tabular">12:15–1:45 PM</span>) and Block 2 (<span className="tabular">2:30–3:30 PM</span>), while <strong>Track 4: Brit Cafe Builder Zone</strong> stays open continuously (<span className="tabular">10:30 AM–4:45 PM</span>).
-          </p>
+          <div className="guide-hero-top">
+            <div>
+              <h1 id="speakers-heading" className="view-title">
+                6 Confirmed Mentors &amp; Parallel Tracks
+              </h1>
+              <p className="view-subtitle">
+                Sessions run concurrently across three lecture theatres — <span className="mono">LT-04</span>, <span className="mono">LT-05</span>, and <span className="mono">LT-06</span> — during Block 1 (<span className="tabular">12:15–1:45 PM</span>) and Block 2 (<span className="tabular">2:30–3:30 PM</span>), while <strong>Track 4: Brit Cafe Builder Zone</strong> stays open continuously (<span className="tabular">10:30 AM–4:45 PM</span>).
+              </p>
+            </div>
+            <a
+              href={VENUE_INFO.speakerFormatGuidePath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-subtle-dark"
+            >
+              <FileText size={15} aria-hidden="true" />
+              <span>Speaker &amp; Format Guide (PDF)</span>
+            </a>
+          </div>
         </div>
       </section>
 

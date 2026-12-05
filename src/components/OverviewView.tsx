@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Bookmark, Check, Copy, ExternalLink } from 'lucide-react';
+import { Bookmark, Check, Copy, ExternalLink, FileText } from 'lucide-react';
 import geminiSparkle from '../assets/svg/gemini-sparkle.svg';
 import flutterMark from '../assets/svg/flutter-mark.svg';
 import androidMark from '../assets/svg/android-mark.svg';
 import editorialAccents from '../assets/svg/editorial-line-accents.svg';
 import { LOCAL_STARTER_PROMPTS, VIBE_CODE_PICK } from '../data/codelabs';
-import { EVENT_ARC, SPONSORS_AND_PARTNERS } from '../data/eventData';
+import { EVENT_ARC, SPONSORS_AND_PARTNERS, VENUE_INFO } from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
 import type { CodelabZoneFilter } from './CodelabsView';
 
@@ -123,6 +123,15 @@ export function OverviewView({
                 >
                   Explore Dec 5 Schedule
                 </button>
+                <a
+                  href={VENUE_INFO.participantHandbookPath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost-light"
+                >
+                  <FileText size={15} aria-hidden="true" />
+                  <span>Participant Handbook (PDF)</span>
+                </a>
               </div>
             </div>
 
@@ -195,11 +204,6 @@ export function OverviewView({
                 Dec 5 is self-paced and non-competitive. Choose the starting line that matches your comfort level and switch paths anytime.
               </p>
             </div>
-            <div className="brand-marks-row" aria-hidden="true">
-              <img src={geminiSparkle} alt="" width={24} height={24} />
-              <img src={flutterMark} alt="" width={24} height={24} />
-              <img src={androidMark} alt="" width={24} height={24} />
-            </div>
           </div>
 
           <div className="ways-grid">
@@ -209,7 +213,6 @@ export function OverviewView({
             >
               <div className="way-step-row">
                 <span className="way-step tabular">01</span>
-                <img src={geminiSparkle} alt="" aria-hidden="true" width={18} height={18} />
               </div>
               <h3 className="way-title">Bring Your Own Idea</h3>
               <p className="way-desc">
@@ -231,7 +234,6 @@ export function OverviewView({
             >
               <div className="way-step-row">
                 <span className="way-step tabular">02</span>
-                <img src={flutterMark} alt="" aria-hidden="true" width={18} height={18} />
               </div>
               <h3 className="way-title">Pick a Starter Topic</h3>
               <p className="way-desc">
@@ -253,7 +255,6 @@ export function OverviewView({
             >
               <div className="way-step-row">
                 <span className="way-step tabular">03</span>
-                <img src={androidMark} alt="" aria-hidden="true" width={18} height={18} />
               </div>
               <h3 className="way-title">Follow Any Codelab</h3>
               <p className="way-desc">

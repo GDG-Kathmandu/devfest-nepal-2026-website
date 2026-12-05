@@ -1,4 +1,4 @@
-import { ExternalLink, FileText, MapPin } from 'lucide-react';
+import { ExternalLink, MapPin } from 'lucide-react';
 import { PUBLIC_ORGANIZERS, VENUE_INFO } from '../data/eventData';
 
 export function SiteFooter() {
@@ -31,24 +31,6 @@ export function SiteFooter() {
                 >
                   <span>GDG Kathmandu Chapter</span>
                   <ExternalLink size={14} aria-hidden="true" />
-                </a>
-                <a
-                  href={VENUE_INFO.participantHandbookPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link-light"
-                >
-                  <FileText size={15} aria-hidden="true" />
-                  <span>Participant Handbook (PDF)</span>
-                </a>
-                <a
-                  href={VENUE_INFO.speakerFormatGuidePath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link-light"
-                >
-                  <FileText size={15} aria-hidden="true" />
-                  <span>Speaker &amp; Format Guide (PDF)</span>
                 </a>
                 <a
                   href={VENUE_INFO.gdgSubmissionFormUrl}

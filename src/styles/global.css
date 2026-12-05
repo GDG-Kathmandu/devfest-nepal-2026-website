@@ -1744,6 +1744,7 @@ svg {
   color: var(--text-dark-primary);
   font-size: 0.8125rem;
   font-weight: 600;
+  text-decoration: none;
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
@@ -2571,6 +2572,44 @@ svg {
   align-items: center;
   gap: 0.75rem 1.25rem;
   margin-top: 1.25rem;
+}
+
+.handbooks-top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 820px) {
+  .handbooks-top-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.handbook-download-card {
+  border: 1px solid var(--surface-dark-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-dark-well);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.handbook-download-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-dark-primary);
+  margin-bottom: 0.4rem;
+}
+
+.handbook-download-desc {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-dark-secondary);
 }
 
 /* Restrained Model Migration Callout (left border 2px accent) */
