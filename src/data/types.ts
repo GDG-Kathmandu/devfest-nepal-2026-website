@@ -117,6 +117,8 @@ export interface PublicOrganizer {
 export interface SponsorPartner {
   name: string;
   subtitle?: string;
+  logoSrc?: string;
+  logoTall?: boolean;
   showGeminiMark?: boolean;
 }
 

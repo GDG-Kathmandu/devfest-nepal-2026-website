@@ -570,25 +570,39 @@ export function OverviewView({
                   </div>
 
                   <div className="sponsor-names-row">
-                    {tier.partners.map((partner) => (
-                      <div key={partner.name} className="sponsor-wordmark-chip">
-                        <div className="sponsor-wordmark-main">
-                          {partner.showGeminiMark && (
-                            <img
-                              src={geminiSparkle}
-                              alt=""
-                              aria-hidden="true"
-                              width={20}
-                              height={20}
-                            />
+                    {tier.partners.map((partner) =>
+                      partner.logoSrc ? (
+                        <div key={partner.name} className="sponsor-logo-tile">
+                          <img
+                            src={partner.logoSrc}
+                            alt={partner.name}
+                            className={`sponsor-logo-img ${partner.logoTall ? 'is-tall' : ''}`}
+                            loading="lazy"
+                          />
+                          {partner.subtitle && (
+                            <span className="sponsor-wordmark-sub">{partner.subtitle}</span>
                           )}
-                          <span className="sponsor-wordmark-name">{partner.name}</span>
                         </div>
-                        {partner.subtitle && (
-                          <span className="sponsor-wordmark-sub">{partner.subtitle}</span>
-                        )}
-                      </div>
-                    ))}
+                      ) : (
+                        <div key={partner.name} className="sponsor-wordmark-chip">
+                          <div className="sponsor-wordmark-main">
+                            {partner.showGeminiMark && (
+                              <img
+                                src={geminiSparkle}
+                                alt=""
+                                aria-hidden="true"
+                                width={20}
+                                height={20}
+                              />
+                            )}
+                            <span className="sponsor-wordmark-name">{partner.name}</span>
+                          </div>
+                          {partner.subtitle && (
+                            <span className="sponsor-wordmark-sub">{partner.subtitle}</span>
+                          )}
+                        </div>
+                      )
+                    )}
                   </div>
                 </div>
               );

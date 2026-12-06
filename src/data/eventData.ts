@@ -657,32 +657,60 @@ export const SPONSORS_AND_PARTNERS: SponsorTierGroup[] = [
     id: 'powered-by',
     tierLabel: 'Powered By',
     accent: 'amber',
-    partners: [{ name: 'Niural AI' }, { name: 'Red Bull' }],
+    partners: [
+      { name: 'Niural AI', logoSrc: './assets/partners/niural-ai.png' },
+      { name: 'Red Bull', logoSrc: './assets/partners/red-bull.png' },
+    ],
   },
   {
     id: 'in-association-with',
     tierLabel: 'In Association with',
     accent: 'blue',
-    partners: [{ name: 'UBA Solutions' }],
+    partners: [
+      {
+        name: 'UBA Solutions — A Monotype Partner Company',
+        logoSrc: './assets/partners/uba-solutions.png',
+      },
+    ],
   },
   {
     id: 'hack-days-partner',
     tierLabel: 'Hack Days Partner',
     scopeNote: 'Agents of Change: Buildathon',
     accent: 'red',
-    partners: [{ name: 'Major League Hacking (MLH)' }],
+    partners: [
+      {
+        name: 'Major League Hacking (MLH)',
+        logoSrc: './assets/partners/mlh.png',
+      },
+    ],
   },
   {
     id: 'supported-by',
     tierLabel: 'Supported By',
     scopeNote: 'Agents of Change: Buildathon',
     accent: 'green',
-    partners: [{ name: 'Google Gemini', showGeminiMark: true }],
+    partners: [
+      {
+        name: 'Google Gemini',
+        logoSrc: './assets/partners/google-gemini.png',
+      },
+    ],
   },
   {
     id: 'venue-partner',
-    tierLabel: 'Venue Partner',
+    tierLabel: 'Venue Partners',
     accent: 'blue',
-    partners: [{ name: 'Islington College', subtitle: 'Kamal Margha, Kathmandu' }],
+    partners: [
+      {
+        name: 'Islington College',
+        logoSrc: './assets/partners/islington-college.png',
+        logoTall: true,
+      },
+      {
+        name: 'ING',
+        logoSrc: './assets/partners/ing.png',
+      },
+    ],
   },
 ];
