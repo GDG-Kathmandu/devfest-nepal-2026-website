@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bookmark, Menu, X } from 'lucide-react';
 import devfestLogoDark from '../assets/svg/devfest-nepal-logo.svg';
+import { getActiveCreditSlot, getNextCreditSlot } from '../data/credits';
 import { VENUE_INFO } from '../data/eventData';
 import { NAV_VIEWS, type ViewId } from '../data/nav';
 
@@ -9,6 +10,7 @@ interface SiteHeaderProps {
   onSelectView: (view: ViewId) => void;
   savedCount: number;
   onOpenPlan: () => void;
+  onOpenCreditsTab: () => void;
   onOpenCreditsVideo: () => void;
 }
 
@@ -17,8 +19,12 @@ export function SiteHeader({
   onSelectView,
   savedCount,
   onOpenPlan,
+  onOpenCreditsTab,
   onOpenCreditsVideo,
 }: SiteHeaderProps) {
+  const nowMs = Date.now();
+  const activeSlot = getActiveCreditSlot(nowMs);
+  const featuredSlot = activeSlot ?? getNextCreditSlot(nowMs);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -137,11 +143,31 @@ export function SiteHeader({
       </header>
 
       <aside className="container cloud-credit-banner" aria-label="Event cloud credits">
-        <span><strong>$5 in Google Cloud credits</strong> for DevFest attendees, including use with Google Antigravity.</span>
+        <span>
+          <strong>$5 in Google Cloud credits</strong> ({activeSlot ? `Active now: ${activeSlot.dateLabel} · ${activeSlot.shortWindowLabel}` : 'Dec 7–15, 12 AM / 12 PM NPT'}), including Google Antigravity.
+        </span>
         <div className="cloud-credit-links">
-          <a href="https://g.dev/credits/gdg-kathmandu-agents-of-change-2026">Claim credits</a>
-          <a href="https://g.dev/credits/gdg-kathmandu-agents-of-change-2026-2">Alternate claim link</a>
-          <a href="https://g.dev/ai/usecloudcredits">How to use credits</a>
+          <a
+            href={featuredSlot?.url ?? VENUE_INFO.cloudCreditsPrimaryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {activeSlot ? `Claim now (Link #${activeSlot.number})` : 'Claim credits'}
+          </a>
+          <button
+            type="button"
+            className="cloud-credit-video-btn"
+            onClick={onOpenCreditsTab}
+          >
+            All daily links (Dec 7–15)
+          </button>
+          <a
+            href={VENUE_INFO.cloudCreditsGuideUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            How to use credits
+          </a>
           <button
             type="button"
             className="cloud-credit-video-btn"

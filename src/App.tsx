@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CodelabsView, type CodelabZoneFilter } from './components/CodelabsView';
+import { CreditsView } from './components/CreditsView';
 import { PlanDrawer, SessionDrawer, SpeakerDrawer } from './components/Drawers';
 import { GuideView } from './components/GuideView';
 import { OverviewView } from './components/OverviewView';
@@ -12,7 +13,7 @@ import type { ScheduleSession, Speaker } from './data/types';
 
 const PLAN_STORAGE_KEY = 'devfest-nepal-2026-plan';
 
-const VALID_VIEWS: ViewId[] = ['overview', 'schedule', 'speakers', 'codelabs', 'guide'];
+const VALID_VIEWS: ViewId[] = ['overview', 'schedule', 'speakers', 'codelabs', 'credits', 'guide'];
 
 function getInitialView(): ViewId {
   try {
@@ -148,6 +149,7 @@ export function App() {
         onSelectView={handleNavigateView}
         savedCount={savedIds.length}
         onOpenPlan={() => setPlanDrawerOpen(true)}
+        onOpenCreditsTab={() => handleNavigateView('credits')}
         onOpenCreditsVideo={handleOpenCreditsVideo}
       />
 
@@ -194,8 +196,20 @@ export function App() {
           />
         )}
 
+        {activeView === 'credits' && (
+          <CreditsView
+            copiedKey={copiedKey}
+            onCopy={handleCopy}
+            onOpenCreditsVideo={handleOpenCreditsVideo}
+          />
+        )}
+
         {activeView === 'guide' && (
-          <GuideView copiedKey={copiedKey} onCopy={handleCopy} />
+          <GuideView
+            copiedKey={copiedKey}
+            onCopy={handleCopy}
+            onOpenCreditsTab={() => handleNavigateView('credits')}
+          />
         )}
       </main>
 

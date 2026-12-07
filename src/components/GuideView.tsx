@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, Check, Copy, Download, ExternalLink, FileText, PlayCircle, RotateCcw } from 'lucide-react';
 import { GLOSSARY_TERMS } from '../data/codelabs';
+import { getActiveCreditSlot, getNextCreditSlot } from '../data/credits';
 import {
   CHALLENGE_OVERVIEW,
   EVALUATION_RUBRICS,
@@ -14,6 +15,7 @@ import {
 interface GuideViewProps {
   copiedKey: string | null;
   onCopy: (text: string, key: string, label: string) => void;
+  onOpenCreditsTab: () => void;
 }
 
 const PREFLIGHT_STORAGE_KEY = 'devfest-nepal-2026-preflight';
@@ -78,8 +80,11 @@ function getInitialCheckedMap(): Record<string, boolean> {
   return {};
 }
 
-export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
+export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProps) {
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>(getInitialCheckedMap);
+  const nowMs = Date.now();
+  const activeSlot = getActiveCreditSlot(nowMs);
+  const featuredSlot = activeSlot ?? getNextCreditSlot(nowMs);
 
   useEffect(() => {
     try {
@@ -260,23 +265,25 @@ export function GuideView({ copiedKey, onCopy }: GuideViewProps) {
 
             <div className="credits-video-actions">
               <a
-                href={VENUE_INFO.cloudCreditsPrimaryUrl}
+                href={featuredSlot?.url ?? VENUE_INFO.cloudCreditsPrimaryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary-amber"
               >
-                <span>Claim Credits (Primary)</span>
+                <span>
+                  {activeSlot
+                    ? `Claim Active Credits (Link #${activeSlot.number})`
+                    : 'Claim Credits'}
+                </span>
                 <ExternalLink size={14} aria-hidden="true" />
               </a>
-              <a
-                href={VENUE_INFO.cloudCreditsBackupUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
                 className="btn-subtle-dark"
+                onClick={onOpenCreditsTab}
               >
-                <span>Alternate Link (-2)</span>
-                <ExternalLink size={14} aria-hidden="true" />
-              </a>
+                <span>All Daily Links (Dec 7–15)</span>
+              </button>
               <a
                 href={VENUE_INFO.cloudCreditsGuideUrl}
                 target="_blank"
