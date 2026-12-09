@@ -129,10 +129,10 @@ export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProp
           <div className="guide-hero-top">
             <div>
               <h1 id="guide-heading" className="view-title">
-                Pre-Flight Guide, Badges &amp; Submissions
+                Setup Guide, Credits Video &amp; Dec 15 Submission
               </h1>
               <p className="view-subtitle">
-                Account requirements before entering Kumari Hall, the Cloud Credits &amp; Antigravity video guide, the Dec 1 Gemini model migration alert, downloadable PDF handbooks, submission rules, and plain-English acronym definitions.
+                Official GDG Kathmandu project submission form (due Dec 15), Cloud Credits &amp; Antigravity video guide, Gemini model migration alert, downloadable PDF handbooks, and plain-English acronym definitions.
               </p>
             </div>
             <div className="guide-hero-actions">
@@ -191,9 +191,9 @@ export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProp
           <div className="guide-block">
             <div className="preflight-header-row">
               <div>
-                <h2 className="guide-block-title">1. Pre-Flight Check</h2>
+                <h2 className="guide-block-title">1. Setup &amp; Submission Check</h2>
                 <p className="guide-block-lead" style={{ marginBottom: 0 }}>
-                  Verify these 5 quick setup checks before Sat, Dec 5 at Islington College. Progress saves automatically in your browser.
+                  Verify these 5 quick setup checks as you finish and deploy your Buildathon project for Dec 15. Progress saves automatically in your browser.
                 </p>
               </div>
               <div className="preflight-status-actions">
@@ -433,40 +433,21 @@ export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProp
             <div className="guide-list-grid" style={{ marginTop: '2rem' }}>
               <div className="guide-row-item">
                 <h3 className="guide-row-title">
-                  Path 1 · MLH Hack Day (Dec 5, 8:00 PM NPT Sharp)
+                  Open Now · GDG Kathmandu Submission Form (Due Dec 15)
                 </h3>
                 <p className="guide-row-desc">
-                  Submit same-day Hack Day entries strictly via <strong>MLH OrganizerHQ</strong> by{' '}
-                  <span className="tabular">8:00 PM sharp</span> (Gemini API integration mandatory; 1 entry per team).
-                </p>
-                <a className="text-link-dark" href={VENUE_INFO.mlhSubmissionUrl}>
-                  Submit to MLH
-                </a>
-                {' · '}
-                <a className="text-link-dark" href={VENUE_INFO.mlhEventUrl}>
-                  MLH Event Page
-                </a>
-                {' · '}
-                <a
-                  href={VENUE_INFO.dec5EventUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link-dark"
-                >
-                  <span>Official Dec 5 Buildathon Page</span>
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
-              </div>
-
-              <div className="guide-row-item">
-                <h3 className="guide-row-title">
-                  Path 2 · GDG Kathmandu Submission Form (Due Dec 15)
-                </h3>
-                <p className="guide-row-desc">
-                  Receive <span className="tabular">$5/day</span> in Google Cloud credits from Dec 6–15, build with AI Studio and/or Antigravity, and submit 1 entry per team (via your designated Demo Space contact) by Dec 15. Finalists are announced Dec 17 and present live Dec 18.
+                  Receive <span className="tabular">$5/day</span> in Google Cloud credits through Dec 15, build with AI Studio and/or Antigravity, and submit 1 entry per team (AI Studio or deployed app link, problem/solution/uniqueness summary, and team contacts) by <strong>Dec 15</strong>. Finalists are announced Dec 17 and present live Dec 18.
                 </p>
                 <div className="guide-cta-row">
-                  <span>Submissions opening soon</span>
+                  <a
+                    href={VENUE_INFO.gdgSubmissionFormUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary-amber"
+                  >
+                    <span>Submit Project (Due Dec 15)</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
                   <a
                     href={VENUE_INFO.dec18EventUrl}
                     target="_blank"
@@ -474,6 +455,36 @@ export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProp
                     className="text-link-dark"
                   >
                     <span>Dec 18 Showcase Page</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="guide-row-item">
+                <h3 className="guide-row-title">
+                  Closed · MLH Hack Day (Dec 5, 8:00 PM NPT)
+                </h3>
+                <p className="guide-row-desc">
+                  Same-day MLH Hack Day submissions via <strong>MLH OrganizerHQ</strong> closed on Dec 5 at{' '}
+                  <span className="tabular">8:00 PM NPT</span>. Use the Dec 15 GDG Kathmandu form above for the ongoing Buildathon challenge.
+                </p>
+                <div className="guide-cta-row">
+                  <a
+                    href={VENUE_INFO.mlhEventUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link-dark"
+                  >
+                    <span>MLH Event Archive</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                  <a
+                    href={VENUE_INFO.dec5EventUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link-dark"
+                  >
+                    <span>Dec 5 Buildathon Page</span>
                     <ExternalLink size={14} aria-hidden="true" />
                   </a>
                 </div>

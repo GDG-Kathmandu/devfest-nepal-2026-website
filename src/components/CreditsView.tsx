@@ -105,6 +105,15 @@ export function CreditsView({
               </p>
             </div>
             <div className="guide-hero-actions">
+              <a
+                href={VENUE_INFO.gdgSubmissionFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-subtle-dark"
+              >
+                <span>Submit Project (Dec 15)</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
               <button
                 type="button"
                 className="btn-subtle-dark"

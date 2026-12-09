@@ -96,7 +96,7 @@ export function OverviewView({
           <div className="hero-grid">
             <div>
               <p className="hero-context-line tabular">
-                Saturday, Dec 5, 2026 · Islington College, Kathmandu
+                Dec 5 Buildathon Wrapped · Project Submissions Open Until Dec 15
               </p>
 
               <h1 id="hero-heading" className="hero-title">
@@ -105,23 +105,32 @@ export function OverviewView({
               </h1>
 
               <p className="hero-lead">
-                A non-competitive build day by GDG Kathmandu for both Builders (no coding needed) and Developers. Bring your own idea, pick one of our starter topics, or follow any codelab at your own pace.
+                Our Sat, Dec 5 build day at Islington College has wrapped — thank you to all Builders (no coding needed) and Developers! Keep building online with daily <span className="tabular">$5</span> Google Cloud credits through <strong>Dec 15</strong>, and submit your project for the Dec 18 Doomsday Buildathon live showcase.
               </p>
 
               <div className="hero-ctas">
+                <a
+                  href={VENUE_INFO.gdgSubmissionFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary-amber"
+                >
+                  <span>Submit Project (Due Dec 15)</span>
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
                 <button
                   type="button"
-                  className="btn-primary-amber"
-                  onClick={() => onNavigateView('codelabs', 'start-here')}
+                  className="btn-ghost-light"
+                  onClick={() => onNavigateView('credits')}
                 >
-                  Start Building
+                  Claim Daily $5 Credits
                 </button>
                 <button
                   type="button"
                   className="btn-ghost-light"
-                  onClick={() => onNavigateView('schedule')}
+                  onClick={() => onNavigateView('codelabs', 'start-here')}
                 >
-                  Explore Dec 5 Schedule
+                  Browse Codelabs &amp; Prompts
                 </button>
                 <a
                   href={VENUE_INFO.participantHandbookPath}
@@ -180,14 +189,14 @@ export function OverviewView({
             </div>
           </div>
 
-          <div className="hero-telemetry-bar tabular" aria-label="Dec 5 Buildathon highlights">
-            <span>4 Build Zones</span>
+          <div className="hero-telemetry-bar tabular" aria-label="Dec 15 submission timeline highlights">
+            <span>Submissions Due Dec 15</span>
             <span className="hero-telemetry-dot" aria-hidden="true">·</span>
-            <span>51 Codelabs</span>
+            <span>Daily $5 Credits (Dec 7–15)</span>
             <span className="hero-telemetry-dot" aria-hidden="true">·</span>
-            <span>Non-Competitive</span>
+            <span>Finalists Dec 17</span>
             <span className="hero-telemetry-dot" aria-hidden="true">·</span>
-            <span>Personal <span className="mono" translate="no">@gmail.com</span></span>
+            <span>Showcase Dec 18</span>
           </div>
         </div>
       </section>
@@ -201,7 +210,7 @@ export function OverviewView({
                 No rules on how you start — three open paths
               </h2>
               <p className="section-lead">
-                Dec 5 is self-paced and non-competitive. Choose the starting line that matches your comfort level and switch paths anytime.
+                Keep building or polishing your project online before the Dec 15 submission deadline — pick any starting line below.
               </p>
             </div>
           </div>
@@ -276,12 +285,12 @@ export function OverviewView({
             {selectedPath === 'own-idea' && (
               <div className="path-panel-inner">
                 <div>
-                  <p className="path-panel-kicker">Path 01 · Brit Cafe Builder Zone</p>
+                  <p className="path-panel-kicker">Path 01 · Own Idea Continuation</p>
                   <h3 className="path-panel-title">
-                    Open 10:30 AM – 4:45 PM with 1-on-1 mentors
+                    Finish &amp; submit your prototype by Dec 15
                   </h3>
                   <p className="path-panel-copy">
-                    Sign into Chrome with a personal <span className="mono" translate="no">@gmail.com</span> (required for Starter Tier &amp; Google AI Studio) and bring your idea straight to Brit Cafe for prompt coaching and Passport stamps.
+                    Sign into Chrome with a personal <span className="mono" translate="no">@gmail.com</span>, claim your daily <span className="tabular">$5</span> Google Cloud credits, and submit your AI Studio or deployed app link before <span className="tabular">Dec 15</span> for the Dec 18 Doomsday showcase.
                   </p>
                 </div>
                 <div className="path-panel-actions">
@@ -294,12 +303,23 @@ export function OverviewView({
                     <span>Open Google AI Studio</span>
                     <ExternalLink size={14} aria-hidden="true" />
                   </a>
+                  <a
+                    href={VENUE_INFO.gdgSubmissionFormUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-save-light"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <span>Submit Project (Dec 15)</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
                   <button
                     type="button"
-                    className="btn-save-light"
-                    onClick={() => onNavigateView('schedule')}
+                    className="inline-text-action"
+                    style={{ marginTop: 0 }}
+                    onClick={() => onNavigateView('credits')}
                   >
-                    See Brit Cafe Hours
+                    Claim daily credits
                   </button>
                 </div>
               </div>
@@ -424,22 +444,21 @@ export function OverviewView({
                 Builders · No Coding Required
               </span>
               <h3 className="audience-heading">
-                Build with plain English inside Brit Cafe
+                Build with plain English using AI Studio &amp; Stitch
               </h3>
               <p className="audience-copy">
-                Prototype directly in Chrome using Google AI Studio and Google Stitch. No local installs, terminals, or prior coding background required.
+                Prototype directly in Chrome using Google AI Studio and Google Stitch — no local installs, terminals, or prior coding background required.
               </p>
               <div className="audience-visual-row">
                 <img
                   src="./assets/mascot-flutter-dash.png"
-                  alt="Flutter Dash holding a coffee mug for Brit Cafe Builder Zone"
+                  alt="Flutter Dash holding a coffee mug from Brit Cafe Builder Zone"
                   width={640}
                   height={504}
                   className="dash-mascot-img"
                 />
                 <p className="audience-meta-note">
-                  <strong>Brit Cafe Builder Zone:</strong> Always open in parallel from{' '}
-                  <span className="tabular">10:30 AM – 4:45 PM NPT</span> with 1-on-1 prompt coaching and Passport stamps.
+                  <strong>Dec 5 → Dec 15 Continuation:</strong> Started in Brit Cafe Builder Zone on Dec 5? Polish your prototype with daily Cloud credits and submit by <strong>Dec 15</strong>.
                 </p>
               </div>
               <button
@@ -459,7 +478,7 @@ export function OverviewView({
                 Dive into ADK (agent builder kit), MCP (tool connectors), Ollama (local offline models), Flutter &amp; Cloud Run
               </h3>
               <p className="audience-copy">
-                Join 90-minute Block 1 and 60-minute Block 2 workshops across LT-04, LT-05, and SR-07, or work through 51 hands-on Google labs with facilitator decks.
+                Explore the 51 hands-on Google labs and mentor slide decks from Dec 5&apos;s LT-04, LT-05, and SR-07 sessions, and ship your project by Dec 15.
               </p>
               <div className="audience-visual-row">
                 <div className="brand-marks-row" aria-hidden="true">
@@ -494,7 +513,7 @@ export function OverviewView({
                 Nov 2026 – Jan 2027 Season Arc
               </h2>
               <p className="section-lead">
-                From online Road to DevFest workshops to Dec 5 Buildathon, Dec 18 Doomsday live demos, and Dec 19 Main Festival.
+                Completed Road to DevFest &amp; Dec 5 Buildathon → open project submissions until Dec 15 → Dec 18 Doomsday showcase &amp; Dec 19 Main Festival.
               </p>
             </div>
           </div>

@@ -83,10 +83,12 @@ export function SiteHeader({
           <div className="header-actions">
             <a
               className="plan-trigger-btn header-submit-link"
-              href={VENUE_INFO.mlhSubmissionUrl}
-              aria-label="Submit project to MLH"
+              href={VENUE_INFO.gdgSubmissionFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Submit Buildathon project by Dec 15"
             >
-              Submit
+              Submit (Dec 15)
             </a>
 
             <button

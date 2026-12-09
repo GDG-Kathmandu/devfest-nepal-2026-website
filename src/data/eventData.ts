@@ -20,6 +20,7 @@ export const VENUE_INFO = {
   dec19EventUrl:
     'https://gdg.community.dev/events/details/google-gdg-kathmandu-presents-devfest-nepal-2026/',
   dec19RegistrationUrl: 'https://forms.gle/E8pidJNnysTVJfBc8',
+  gdgSubmissionFormUrl: 'https://forms.gle/WFrJ8Xg5AsxaCte56',
   mlhSubmissionUrl: 'https://www.mlh.com/events/agent-of-change-buildathon-nepal?tab=challenges',
   mlhEventUrl: 'https://events.mlh.com/events/15954-agent-of-change-buildathon-nepal',
   participantHandbookPath: './guides/Dec5_Buildathon_Participant_Handbook.pdf',
@@ -492,11 +493,11 @@ export const HANDBOOK_USE_CASES = [
 ];
 
 export const SUBMISSION_MILESTONES = [
-  { date: 'Dec 5', activity: 'Buildathon starts at Islington College (Kumari Hall, LT-04/05/06 & Brit Cafe).' },
-  { date: 'Dec 5 · 8:00 PM Sharp', activity: 'MLH Hack Day submission deadline via MLH OrganizerHQ (Gemini API required).' },
-  { date: 'Dec 15', activity: 'GDG Kathmandu submission deadline ($5/day Cloud credits Dec 6–15).' },
-  { date: 'Dec 17', activity: 'Announcement of shortlisted Demo Space finalists.' },
-  { date: 'Dec 18', activity: 'Finalists presentation (Doomsday Buildathon Demo Space) & winners announcement.' },
+  { date: 'Dec 5 · Completed', activity: 'In-person Buildathon wrapped at Islington College (Kumari Hall, LT-04/05/SR-07 & Brit Cafe).' },
+  { date: 'Dec 5 · 8:00 PM (Closed)', activity: 'MLH Hack Day same-day submission window closed via MLH OrganizerHQ.' },
+  { date: 'Dec 15 · Open Now', activity: 'GDG Kathmandu Project Submission Deadline — submit 1 entry per team (AI Studio or deployed link) while using daily $5 Cloud credits.' },
+  { date: 'Dec 17', activity: 'Announcement of shortlisted Doomsday Buildathon finalists.' },
+  { date: 'Dec 18', activity: 'Finalists live presentation (Doomsday Buildathon) & winners announcement.' },
 ];
 
 export const OFFICIAL_BADGES = [
@@ -574,14 +575,18 @@ export const EVENT_ARC: EventMilestone[] = [
   {
     step: 3,
     date: 'Sat, Dec 5, 2026',
-    time: '10:00 AM–6:00 PM NPT (8:00 PM MLH cutoff)',
+    time: 'Completed · In-person day wrapped',
     title: 'Agents of Change: Buildathon',
     venue: 'Islington College, Kathmandu',
     scale: '300 participants · 4 parallel tracks',
     scope:
-      'Non-competitive, self-paced buildathon across LT-04, LT-05, SR-07 & always-open Brit Cafe Builder Zone with Builder Passports and $5/day Cloud credits (Dec 6–15).',
-    isCurrentFocus: true,
+      'In-person build day wrapped across LT-04, LT-05, SR-07 & Brit Cafe. Online building continues with daily $5 Cloud credits (Dec 7–15) — project submissions stay open through Dec 15.',
+    isCurrentFocus: false,
     links: [
+      {
+        label: 'Submit Project (Due Dec 15)',
+        url: VENUE_INFO.gdgSubmissionFormUrl,
+      },
       {
         label: 'Official Event Page',
         url: VENUE_INFO.dec5EventUrl,
@@ -596,8 +601,13 @@ export const EVENT_ARC: EventMilestone[] = [
     venue: 'Islington College, Kathmandu',
     scale: '151 participants · 3 tracks · Dec 17 finalists → Dec 18 winners',
     scope:
-      'Finalists announced Dec 17 and present live Dec 18 (5 selected live demos from Agents of Change + winners announcement), highlight reel, technical sessions (Sanket Bisne, Geeta Kakrani, Tarun R. Jain), and pizza party.',
+      'Next milestone: submit your Buildathon project by Dec 15. Finalists announced Dec 17 and present live Dec 18 (5 selected live demos + winners announcement), technical sessions, and pizza party.',
+    isCurrentFocus: true,
     links: [
+      {
+        label: 'Submit Project (Due Dec 15)',
+        url: VENUE_INFO.gdgSubmissionFormUrl,
+      },
       {
         label: 'Official Event Page',
         url: VENUE_INFO.dec18EventUrl,

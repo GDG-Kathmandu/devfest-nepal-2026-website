@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Bookmark, Check } from 'lucide-react';
+import { Bookmark, Check, ExternalLink } from 'lucide-react';
 import { CODELABS } from '../data/codelabs';
-import { DEC5_SCHEDULE } from '../data/eventData';
+import { DEC5_SCHEDULE, VENUE_INFO } from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
 import type { BuildZoneId, ScheduleSession } from '../data/types';
 import type { CodelabZoneFilter } from './CodelabsView';
@@ -102,13 +102,34 @@ export function ScheduleView({
     <>
       <section className="view-hero-band" aria-labelledby="schedule-heading">
         <div className="container">
-          <h1 id="schedule-heading" className="view-title">
-            Sat, Dec 5 · Islington College Timetable
-          </h1>
-          <p className="view-subtitle">
-            All times in Nepal Time (NPT). Kickoff takes place in{' '}
-            <strong>Kumari Hall</strong> at <span className="tabular">10:00 AM</span>, followed by parallel Build Zones (<span className="mono">LT-04</span>, <span className="mono">LT-05</span>, <span className="mono">SR-07</span>) and the always-open <strong>Brit Cafe</strong> Builder Zone.
-          </p>
+          <div className="guide-hero-top">
+            <div>
+              <h1 id="schedule-heading" className="view-title">
+                Dec 5 Buildathon · Schedule Archive
+              </h1>
+              <p className="view-subtitle">
+                The Sat, Dec 5 in-person build day at Islington College has wrapped. Review rooms and sessions (<span className="mono">Kumari Hall</span>, <span className="mono">LT-04</span>, <span className="mono">LT-05</span>, <span className="mono">SR-07</span>, <strong>Brit Cafe</strong>) below — 10-day building &amp; project submissions stay open until <strong>Dec 15</strong>.
+              </p>
+            </div>
+            <div className="guide-hero-actions">
+              <a
+                href={VENUE_INFO.gdgSubmissionFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary-amber"
+              >
+                <span>Submit Project (Due Dec 15)</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+              <button
+                type="button"
+                className="btn-subtle-dark"
+                onClick={() => onNavigateView('credits')}
+              >
+                Daily $5 Credits (Dec 7–15)
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 

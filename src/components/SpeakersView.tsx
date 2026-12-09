@@ -58,10 +58,10 @@ export function SpeakersView({
           <div className="guide-hero-top">
             <div>
               <h1 id="speakers-heading" className="view-title">
-                6 Confirmed Mentors &amp; Parallel Tracks
+                Dec 5 Mentors, Slides &amp; Resources
               </h1>
               <p className="view-subtitle">
-                Sessions run concurrently across three rooms — <span className="mono">LT-04</span>, <span className="mono">LT-05</span>, and <span className="mono">SR-07</span> — during Block 1 (<span className="tabular">12:15–1:45 PM</span>) and Block 2 (<span className="tabular">2:30–3:30 PM</span>), while <strong>Track 4: Brit Cafe Builder Zone</strong> stays open continuously (<span className="tabular">10:30 AM–4:45 PM</span>).
+                Revisit slides, starter repos, live demos, and codelabs from all 6 Sat, Dec 5 Buildathon sessions across <span className="mono">LT-04</span>, <span className="mono">LT-05</span>, and <span className="mono">SR-07</span> as you finish your project for Dec 15.
               </p>
             </div>
             <a
