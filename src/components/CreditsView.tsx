@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
 import { Check, Clock, Copy, ExternalLink, PlayCircle } from 'lucide-react';
 import {
   ALL_CREDIT_SLOTS,
   DAILY_CREDIT_DAYS,
   formatNptTimeNow,
+  formatRemainingDuration,
   getActiveCreditSlot,
   getNextCreditSlot,
   getNptDateKey,
   getSlotStatus,
+  type CreditDay,
   type CreditSlot,
 } from '../data/credits';
 import { VENUE_INFO } from '../data/eventData';
@@ -16,6 +17,7 @@ interface CreditsViewProps {
   copiedKey: string | null;
   onCopy: (text: string, key: string, label: string) => void;
   onOpenCreditsVideo: () => void;
+  nowMs: number;
 }
 
 const STATUS_LABEL = {
@@ -28,26 +30,40 @@ export function CreditsView({
   copiedKey,
   onCopy,
   onOpenCreditsVideo,
+  nowMs,
 }: CreditsViewProps) {
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setNowMs(Date.now());
-    }, 30_000);
-    return () => window.clearInterval(timer);
-  }, []);
-
   const activeSlot = getActiveCreditSlot(nowMs);
   const nextSlot = getNextCreditSlot(nowMs);
   const nptToday = getNptDateKey(nowMs);
   const nptClock = formatNptTimeNow(nowMs);
   const isLiveCopied = activeSlot ? copiedKey === `spotlight-${activeSlot.id}` : false;
 
+  const activeCountdown = activeSlot
+    ? `Ends in ${formatRemainingDuration(activeSlot.endEpochMs - nowMs)}`
+    : nextSlot
+      ? `Starts in ${formatRemainingDuration(nextSlot.startEpochMs - nowMs)}`
+      : null;
+
+  const upcomingOrTodayDays: CreditDay[] = [];
+  const pastDays: CreditDay[] = [];
+
+  for (const day of DAILY_CREDIT_DAYS) {
+    const amStatus = getSlotStatus(day.am, nowMs);
+    const pmStatus = getSlotStatus(day.pm, nowMs);
+    if (day.dateKey === nptToday || amStatus !== 'ended' || pmStatus !== 'ended') {
+      upcomingOrTodayDays.push(day);
+    } else {
+      pastDays.push(day);
+    }
+  }
+
+  const todayInWindow = upcomingOrTodayDays.some((day) => day.dateKey === nptToday);
+
   const renderSlotCell = (slot: CreditSlot) => {
     const status = getSlotStatus(slot, nowMs);
     const copyId = `credit-copy-${slot.id}`;
     const isCopied = copiedKey === copyId;
+    const isEnded = status === 'ended';
 
     return (
       <div
@@ -63,30 +79,64 @@ export function CreditsView({
         </div>
 
         <div className="credits-slot-actions">
-          <a
-            href={slot.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={status === 'live' ? 'btn-primary-amber credits-slot-btn' : 'credits-slot-link'}
-          >
-            <span>{status === 'live' ? `Claim Link #${slot.number}` : `Open Link #${slot.number}`}</span>
-            <ExternalLink size={14} aria-hidden="true" />
-          </a>
+          {isEnded ? (
+            <span className="credits-slot-link is-disabled" aria-disabled="true">
+              Window Ended (#{slot.number})
+            </span>
+          ) : (
+            <a
+              href={slot.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={status === 'live' ? 'btn-primary-amber credits-slot-btn' : 'credits-slot-link'}
+            >
+              <span>{status === 'live' ? `Claim Link #${slot.number}` : `Open Link #${slot.number}`}</span>
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          )}
 
-          <button
-            type="button"
-            className="credits-copy-btn"
-            onClick={() => onCopy(slot.url, copyId, `${slot.dateLabel} (${slot.shortWindowLabel})`)}
-            aria-label={`Copy Link #${slot.number} for ${slot.dateLabel} ${slot.shortWindowLabel}`}
-          >
-            {isCopied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-            <span>{isCopied ? 'Copied' : 'Copy'}</span>
-          </button>
+          {!isEnded && (
+            <button
+              type="button"
+              className="credits-copy-btn"
+              onClick={() => onCopy(slot.url, copyId, `${slot.dateLabel} (${slot.shortWindowLabel})`)}
+              aria-label={`Copy Link #${slot.number} for ${slot.dateLabel} ${slot.shortWindowLabel}`}
+            >
+              {isCopied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+              <span>{isCopied ? 'Copied' : 'Copy'}</span>
+            </button>
+          )}
         </div>
 
         <code className="credits-slot-slug" translate="no">
           g.dev/credits/...-2026-{slot.number}
         </code>
+      </div>
+    );
+  };
+
+  const renderDayRow = (day: CreditDay) => {
+    const isToday = day.dateKey === nptToday;
+    return (
+      <div
+        key={day.dateKey}
+        id={isToday ? 'credits-today-row' : undefined}
+        className={`credits-day-row ${isToday ? 'is-today' : ''}`}
+      >
+        <div className="credits-day-cell">
+          <div className="credits-day-title-row">
+            <span className="credits-day-date tabular">
+              {day.dayName}, {day.dateShort}
+            </span>
+            {isToday && <span className="credits-today-pill">Today</span>}
+          </div>
+          <span className="credits-day-sub tabular">
+            Links #{day.am.number} &amp; #{day.pm.number}
+          </span>
+        </div>
+
+        {renderSlotCell(day.am)}
+        {renderSlotCell(day.pm)}
       </div>
     );
   };
@@ -152,6 +202,11 @@ export function CreditsView({
                     <span>{nextSlot ? 'NEXT WINDOW' : 'WINDOW CLOSED'}</span>
                   </span>
                 )}
+                {activeCountdown && (
+                  <span className="credits-countdown-pill tabular">
+                    {activeCountdown}
+                  </span>
+                )}
                 <span className="credits-npt-clock tabular">
                   <Clock size={14} aria-hidden="true" />
                   <span>{nptClock}</span>
@@ -193,6 +248,10 @@ export function CreditsView({
                   </p>
                 </>
               )}
+
+              <p className="credits-spotlight-reminder">
+                <strong>Required:</strong> Use a personal <span className="mono" translate="no">@gmail.com</span> Chrome profile and generate Gemini/Antigravity API or lab activity within <span className="tabular">1 hour</span> of claiming.
+              </p>
             </div>
 
             {(activeSlot ?? nextSlot) && (
@@ -234,50 +293,60 @@ export function CreditsView({
             )}
           </div>
 
-          {/* Dec 7–15 Daily Schedule */}
+          {/* Dec 7–15 Daily Schedule (Today & Upcoming first) */}
           <div className="credits-section-head">
             <div>
               <h2 className="guide-block-title" style={{ marginBottom: '0.25rem' }}>
-                All 18 Daily Claim Windows (Dec 7 – Dec 15)
+                {upcomingOrTodayDays.length > 0
+                  ? 'Today & Upcoming Claim Windows (Dec 7 – Dec 15)'
+                  : 'All 18 Daily Claim Windows (Dec 7 – Dec 15)'}
               </h2>
               <p className="guide-block-lead" style={{ marginBottom: 0 }}>
                 Links activate automatically during their 12-hour <span className="tabular">NPT</span> slot (<span className="tabular">Links #3 – #20</span>).
               </p>
             </div>
+            {todayInWindow && (
+              <a href="#credits-today-row" className="btn-subtle-dark">
+                Jump to Today
+              </a>
+            )}
           </div>
 
-          <div className="credits-schedule-wrap" role="region" aria-label="Dec 7 to Dec 15 Cloud credit schedule">
-            <div className="credits-schedule-header" aria-hidden="true">
-              <div>Date (NPT)</div>
-              <div>Morning Window (12:00 AM – 12:00 PM)</div>
-              <div>Afternoon / Night Window (12:00 PM – 12:00 AM)</div>
+          {upcomingOrTodayDays.length > 0 && (
+            <div className="credits-schedule-wrap" role="region" aria-label="Today and upcoming Cloud credit schedule">
+              <div className="credits-schedule-header" aria-hidden="true">
+                <div>Date (NPT)</div>
+                <div>Morning Window (12:00 AM – 12:00 PM)</div>
+                <div>Afternoon / Night Window (12:00 PM – 12:00 AM)</div>
+              </div>
+              {upcomingOrTodayDays.map(renderDayRow)}
             </div>
+          )}
 
-            {DAILY_CREDIT_DAYS.map((day) => {
-              const isToday = day.dateKey === nptToday;
-              return (
-                <div
-                  key={day.dateKey}
-                  className={`credits-day-row ${isToday ? 'is-today' : ''}`}
-                >
-                  <div className="credits-day-cell">
-                    <div className="credits-day-title-row">
-                      <span className="credits-day-date tabular">
-                        {day.dayName}, {day.dateShort}
-                      </span>
-                      {isToday && <span className="credits-today-pill">Today</span>}
-                    </div>
-                    <span className="credits-day-sub tabular">
-                      Links #{day.am.number} &amp; #{day.pm.number}
-                    </span>
-                  </div>
-
-                  {renderSlotCell(day.am)}
-                  {renderSlotCell(day.pm)}
+          {pastDays.length > 0 && (
+            <details className="credits-past-details" open={upcomingOrTodayDays.length === 0}>
+              <summary className="credits-past-summary">
+                <span>
+                  {upcomingOrTodayDays.length === 0
+                    ? `All ${pastDays.length} days (18 ended windows)`
+                    : `Show ${pastDays.length} past ${pastDays.length === 1 ? 'day' : 'days'} (${pastDays.length * 2} ended windows)`}
+                </span>
+              </summary>
+              <div
+                className="credits-schedule-wrap"
+                style={{ marginTop: '0.85rem' }}
+                role="region"
+                aria-label="Past ended Cloud credit windows"
+              >
+                <div className="credits-schedule-header" aria-hidden="true">
+                  <div>Date (NPT)</div>
+                  <div>Morning Window (12:00 AM – 12:00 PM)</div>
+                  <div>Afternoon / Night Window (12:00 PM – 12:00 AM)</div>
                 </div>
-              );
-            })}
-          </div>
+                {pastDays.map(renderDayRow)}
+              </div>
+            </details>
+          )}
 
           {/* Important Redemption Notes */}
           <div className="credits-rules-grid" aria-label="Important Google Cloud credit rules">

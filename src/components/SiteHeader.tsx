@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bookmark, Menu, X } from 'lucide-react';
+import { Bookmark, ExternalLink, Menu, X } from 'lucide-react';
 import devfestLogoDark from '../assets/svg/devfest-nepal-logo.svg';
-import { getActiveCreditSlot, getNextCreditSlot } from '../data/credits';
+import {
+  formatRemainingDuration,
+  getActiveCreditSlot,
+  getNextCreditSlot,
+} from '../data/credits';
 import { VENUE_INFO } from '../data/eventData';
 import { NAV_VIEWS, type ViewId } from '../data/nav';
 
@@ -12,6 +16,7 @@ interface SiteHeaderProps {
   onOpenPlan: () => void;
   onOpenCreditsTab: () => void;
   onOpenCreditsVideo: () => void;
+  nowMs: number;
 }
 
 export function SiteHeader({
@@ -21,10 +26,17 @@ export function SiteHeader({
   onOpenPlan,
   onOpenCreditsTab,
   onOpenCreditsVideo,
+  nowMs,
 }: SiteHeaderProps) {
-  const nowMs = Date.now();
   const activeSlot = getActiveCreditSlot(nowMs);
-  const featuredSlot = activeSlot ?? getNextCreditSlot(nowMs);
+  const nextSlot = getNextCreditSlot(nowMs);
+  const featuredSlot = activeSlot ?? nextSlot;
+  const remainingText = activeSlot
+    ? `Ends in ${formatRemainingDuration(activeSlot.endEpochMs - nowMs)}`
+    : nextSlot
+      ? `Starts in ${formatRemainingDuration(nextSlot.startEpochMs - nowMs)}`
+      : null;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -99,9 +111,7 @@ export function SiteHeader({
             >
               <Bookmark size={16} aria-hidden="true" />
               <span className="plan-trigger-label">My Plan</span>
-              <span className="plan-count-num tabular" aria-live="polite">
-                {savedCount}
-              </span>
+              <span className="plan-count-num tabular">{savedCount}</span>
             </button>
 
             <button
@@ -140,22 +150,94 @@ export function SiteHeader({
                 );
               })}
             </div>
+
+            <div className="mobile-nav-actions">
+              <a
+                href={VENUE_INFO.gdgSubmissionFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary-amber"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span>Submit Project (Due Dec 15)</span>
+                <ExternalLink size={15} aria-hidden="true" />
+              </a>
+
+              <div className="mobile-nav-secondary-row">
+                {activeSlot ? (
+                  <a
+                    href={activeSlot.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-subtle-dark"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    <span>Claim $5 Credits (#{activeSlot.number})</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn-subtle-dark"
+                    onClick={() => handleNavClick('credits')}
+                  >
+                    Daily $5 Credits
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  className="btn-subtle-dark"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenPlan();
+                  }}
+                >
+                  <Bookmark size={14} aria-hidden="true" />
+                  <span>My Plan ({savedCount})</span>
+                </button>
+              </div>
+            </div>
           </nav>
         )}
       </header>
 
       <aside className="container cloud-credit-banner" aria-label="Event cloud credits">
         <span>
-          <strong>$5 in Google Cloud credits</strong> ({activeSlot ? `Active now: ${activeSlot.dateLabel} · ${activeSlot.shortWindowLabel}` : 'Dec 7–15, 12 AM / 12 PM NPT'}), including Google Antigravity.
+          {activeSlot ? (
+            <>
+              <strong>$5 Google Cloud credits</strong> (Link #{activeSlot.number} · {activeSlot.dateLabel} · {activeSlot.shortWindowLabel} NPT · <span className="tabular">{remainingText}</span>), including Google Antigravity.
+            </>
+          ) : nextSlot ? (
+            <>
+              <strong>$5 Google Cloud credits</strong> (Next: Link #{nextSlot.number} · {nextSlot.dateLabel} · {nextSlot.shortWindowLabel} NPT · <span className="tabular">{remainingText}</span>).
+            </>
+          ) : (
+            <>
+              <strong>Google Cloud credits (Dec 7–15):</strong> All 18 daily claim windows have ended.
+            </>
+          )}
         </span>
         <div className="cloud-credit-links">
-          <a
-            href={featuredSlot?.url ?? VENUE_INFO.cloudCreditsPrimaryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {activeSlot ? `Claim now (Link #${activeSlot.number})` : 'Claim credits'}
-          </a>
+          {featuredSlot ? (
+            <a
+              href={featuredSlot.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {activeSlot
+                ? `Claim now (Link #${activeSlot.number})`
+                : `Next window (Link #${featuredSlot.number})`}
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="cloud-credit-video-btn"
+              onClick={onOpenCreditsTab}
+            >
+              Credits archive
+            </button>
+          )}
           <button
             type="button"
             className="cloud-credit-video-btn"

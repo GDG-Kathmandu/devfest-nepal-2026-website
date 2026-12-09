@@ -16,6 +16,7 @@ interface GuideViewProps {
   copiedKey: string | null;
   onCopy: (text: string, key: string, label: string) => void;
   onOpenCreditsTab: () => void;
+  nowMs: number;
 }
 
 const PREFLIGHT_STORAGE_KEY = 'devfest-nepal-2026-preflight';
@@ -44,7 +45,7 @@ const PREFLIGHT_STEPS = [
   {
     id: 'step-badges',
     label:
-      'Claim #AIBuilders and 2026 DevFest Attendee badges below, then pick up your physical Builder Passport at Islington College check-in.',
+      'Claim #AIBuilders and 2026 DevFest Attendee badges on your personal Google Developer Profile below before submitting your Dec 15 project (Dec 5 in-person Passport check-in completed).',
   },
 ];
 
@@ -80,11 +81,11 @@ function getInitialCheckedMap(): Record<string, boolean> {
   return {};
 }
 
-export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProps) {
+export function GuideView({ copiedKey, onCopy, onOpenCreditsTab, nowMs }: GuideViewProps) {
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>(getInitialCheckedMap);
-  const nowMs = Date.now();
   const activeSlot = getActiveCreditSlot(nowMs);
-  const featuredSlot = activeSlot ?? getNextCreditSlot(nowMs);
+  const nextSlot = getNextCreditSlot(nowMs);
+  const featuredSlot = activeSlot ?? nextSlot;
 
   useEffect(() => {
     try {
@@ -119,6 +120,7 @@ export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProp
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
+      el.focus({ preventScroll: true });
     }
   };
 
@@ -241,7 +243,7 @@ export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProp
           </div>
 
           {/* 2. Video Walkthrough: Claim $5/Day Cloud Credits & Link Antigravity */}
-          <div id="cloud-credits-video" className="guide-block">
+          <div id="cloud-credits-video" tabIndex={-1} className="guide-block">
             <h2 className="guide-block-title">
               2. Claim $5/Day Cloud Credits &amp; Link Antigravity (Video Walkthrough)
             </h2>
@@ -258,25 +260,41 @@ export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProp
                 poster={VENUE_INFO.cloudCreditsPosterPath}
               >
                 <source src={VENUE_INFO.cloudCreditsVideoPath} type="video/mp4" />
+                <track
+                  kind="captions"
+                  src="./guides/credits-walkthrough.vtt"
+                  srcLang="en"
+                  label="English captions"
+                />
                 Your browser does not support embedded MP4 playback.{' '}
                 <a href={VENUE_INFO.cloudCreditsVideoPath}>Download the video guide (MP4)</a>.
               </video>
             </div>
 
             <div className="credits-video-actions">
-              <a
-                href={featuredSlot?.url ?? VENUE_INFO.cloudCreditsPrimaryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary-amber"
-              >
-                <span>
-                  {activeSlot
-                    ? `Claim Active Credits (Link #${activeSlot.number})`
-                    : 'Claim Credits'}
-                </span>
-                <ExternalLink size={14} aria-hidden="true" />
-              </a>
+              {featuredSlot ? (
+                <a
+                  href={featuredSlot.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary-amber"
+                >
+                  <span>
+                    {activeSlot
+                      ? `Claim Active Credits (Link #${activeSlot.number})`
+                      : `Next Window (Link #${featuredSlot.number})`}
+                  </span>
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="btn-primary-amber"
+                  onClick={onOpenCreditsTab}
+                >
+                  <span>View Credits Archive (Ended)</span>
+                </button>
+              )}
               <button
                 type="button"
                 className="btn-subtle-dark"
@@ -315,7 +333,7 @@ export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProp
 
             <div className="migration-callout">
               <p className="migration-callout-title">
-                Never pin gemini-2.5-pro or gemini-2.5-flash
+                Never pin {MODEL_MIGRATION_DATA.deprecatedIds.join(' or ')}
               </p>
               <p className="migration-callout-copy">{MODEL_MIGRATION_DATA.warning}</p>
             </div>
@@ -506,7 +524,7 @@ export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProp
           </div>
 
           {/* 6. Plain-English Acronym Decoder */}
-          <div id="acronym-decoder" className="guide-block">
+          <div id="acronym-decoder" tabIndex={-1} className="guide-block">
             <h2 className="guide-block-title">6. Plain-English Acronym Decoder</h2>
             <p className="guide-block-lead">
               Every technical abbreviation used in Dec 5 sessions, codelabs, and checklists explained plainly.

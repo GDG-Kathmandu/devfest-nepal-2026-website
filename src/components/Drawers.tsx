@@ -1,10 +1,86 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { Bookmark, Check, Copy, ExternalLink, Trash2, X } from 'lucide-react';
 import { CODELABS, VIBE_CODE_PICK } from '../data/codelabs';
-import { CONFIRMED_SPEAKERS, DEC5_SCHEDULE } from '../data/eventData';
+import { CONFIRMED_SPEAKERS, DEC5_SCHEDULE, VENUE_INFO } from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
 import type { ScheduleSession, Speaker } from '../data/types';
 import type { CodelabZoneFilter } from './CodelabsView';
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function getBackgroundRegions(): HTMLElement[] {
+  const selectors = ['.site-header', '.cloud-credit-banner', '#main-content', 'footer'];
+  return selectors
+    .map((sel) => document.querySelector<HTMLElement>(sel))
+    .filter((el): el is HTMLElement => Boolean(el));
+}
+
+function useModalDrawer(
+  isOpen: boolean,
+  onClose: () => void,
+  panelRef: RefObject<HTMLDivElement | null>,
+  closeBtnRef: RefObject<HTMLButtonElement | null>
+) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const triggerEl = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const bgRegions = getBackgroundRegions();
+    for (const region of bgRegions) {
+      region.inert = true;
+    }
+
+    closeBtnRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+
+      if (e.key === 'Tab' && panelRef.current) {
+        const focusable = Array.from(
+          panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      for (const region of bgRegions) {
+        region.inert = false;
+      }
+      window.requestAnimationFrame(() => {
+        if (!document.querySelector('[role="dialog"]')) {
+          triggerEl?.focus();
+        }
+      });
+    };
+  }, [isOpen, panelRef, closeBtnRef]);
+}
 
 interface PlanDrawerProps {
   open: boolean;
@@ -31,22 +107,10 @@ export function PlanDrawer({
   copiedKey,
   onCopy,
 }: PlanDrawerProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    triggerRef.current = document.activeElement as HTMLElement | null;
-    closeBtnRef.current?.focus();
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => {
-      window.removeEventListener('keydown', handleKey);
-      triggerRef.current?.focus();
-    };
-  }, [open, onClose]);
+  useModalDrawer(open, onClose, panelRef, closeBtnRef);
 
   if (!open) return null;
 
@@ -69,12 +133,12 @@ export function PlanDrawer({
 
   const buildPlainTextItinerary = () => {
     const lines: string[] = [
-      'DevFest Nepal 2026 — My Dec 5 Buildathon Plan (Islington College, Kathmandu)',
+      'DevFest Nepal 2026 — My Buildathon Shortlist (Dec 5 Sessions & Dec 7–15 Codelabs)',
       'All times in NPT (UTC+05:45)',
       '',
     ];
     if (savedSessions.length > 0) {
-      lines.push('SAVED SESSIONS:');
+      lines.push('SAVED SESSIONS (DEC 5 ARCHIVE):');
       for (const s of savedSessions) {
         lines.push(`- [${s.room} · ${s.slotTime}] ${s.title} (${s.speaker ?? 'GDG Kathmandu'})`);
       }
@@ -87,7 +151,7 @@ export function PlanDrawer({
       }
       lines.push('');
     }
-    lines.push('Brit Cafe Builder Zone: Always open 10:30 AM – 4:45 PM NPT');
+    lines.push(`Submit Project (Due Dec 15): ${VENUE_INFO.gdgSubmissionFormUrl}`);
     return lines.join('\n');
   };
 
@@ -103,6 +167,7 @@ export function PlanDrawer({
       }}
     >
       <div
+        ref={panelRef}
         className="drawer-panel"
         role="dialog"
         aria-modal="true"
@@ -114,7 +179,7 @@ export function PlanDrawer({
               My Buildathon Plan ({savedIds.length})
             </h2>
             <p className="drawer-copy" style={{ marginTop: '0.25rem' }}>
-              Saved locally in this browser across Schedule and Codelabs.
+              Saved locally in this browser across Schedule, Speakers, and Codelabs.
             </p>
           </div>
           <button
@@ -132,7 +197,7 @@ export function PlanDrawer({
           {savedIds.length === 0 ? (
             <div className="drawer-section">
               <p className="drawer-copy" style={{ marginBottom: '1.25rem' }}>
-                Nothing saved yet. Tap <strong>Save</strong> on any parallel session, speaker, or codelab to build your Dec 5 itinerary.
+                Nothing saved yet. Tap <strong>Save</strong> on any Dec 5 session, speaker, or codelab to keep a personal Buildathon shortlist for your Dec 15 submission.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <button
@@ -150,11 +215,20 @@ export function PlanDrawer({
                   className="btn-ghost-light"
                   onClick={() => {
                     onClose();
-                    onNavigateView('schedule');
+                    onNavigateView('speakers');
                   }}
                 >
-                  View Timetable
+                  Speaker Slides &amp; Repos
                 </button>
+                <a
+                  href={VENUE_INFO.gdgSubmissionFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost-light"
+                >
+                  <span>Submit (Dec 15)</span>
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
               </div>
             </div>
           ) : (
@@ -162,27 +236,48 @@ export function PlanDrawer({
               {savedSessions.length > 0 && (
                 <div className="drawer-section">
                   <p className="drawer-label">Saved Sessions ({savedSessions.length})</p>
-                  {savedSessions.map((session) => (
-                    <div key={session.id} className="drawer-saved-row">
-                      <div>
-                        <p className="mono" style={{ fontSize: '0.8125rem', color: 'var(--builder-dark)' }}>
-                          {session.room} · {session.slotTime}
-                        </p>
-                        <p style={{ fontWeight: 700, marginTop: '0.2rem' }}>{session.title}</p>
-                        <p className="drawer-copy" style={{ fontSize: '0.875rem' }}>
-                          {session.speaker}
-                        </p>
+                  {savedSessions.map((session) => {
+                    const matchedSpeaker = CONFIRMED_SPEAKERS.find(
+                      (s) => s.sessionId === session.id || (s.name === session.speaker && s.room === session.room)
+                    );
+                    return (
+                      <div key={session.id} className="drawer-saved-row">
+                        <div>
+                          <p className="mono" style={{ fontSize: '0.8125rem', color: 'var(--builder-dark)' }}>
+                            {session.room} · {session.slotTime}
+                          </p>
+                          <p style={{ fontWeight: 700, marginTop: '0.2rem' }}>{session.title}</p>
+                          <p className="drawer-copy" style={{ fontSize: '0.875rem' }}>
+                            {session.speaker}
+                          </p>
+                          {matchedSpeaker?.resources && matchedSpeaker.resources.length > 0 && (
+                            <div className="drawer-resource-links">
+                              {matchedSpeaker.resources.map((res) => (
+                                <a
+                                  key={res.url}
+                                  href={res.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-link-dark"
+                                >
+                                  <span>{res.label}</span>
+                                  <ExternalLink size={13} aria-hidden="true" />
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          className="drawer-close-btn"
+                          aria-label={`Remove ${session.title}`}
+                          onClick={() => onToggleSave(session.id, session.title)}
+                        >
+                          <Trash2 size={16} aria-hidden="true" />
+                        </button>
                       </div>
-                      <button
-                        type="button"
-                        className="drawer-close-btn"
-                        aria-label={`Remove ${session.title}`}
-                        onClick={() => onToggleSave(session.id, session.title)}
-                      >
-                        <Trash2 size={16} aria-hidden="true" />
-                      </button>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
 
@@ -227,22 +322,41 @@ export function PlanDrawer({
                   type="button"
                   className="btn-primary-amber"
                   onClick={() =>
-                    onCopy(buildPlainTextItinerary(), itineraryCopyKey, 'Dec 5 Itinerary')
+                    onCopy(buildPlainTextItinerary(), itineraryCopyKey, 'Buildathon Shortlist')
                   }
                 >
                   {isItineraryCopied ? (
                     <>
                       <Check size={16} aria-hidden="true" />
-                      <span>Copied Itinerary</span>
+                      <span>Copied Shortlist</span>
                     </>
                   ) : (
                     <>
                       <Copy size={16} aria-hidden="true" />
-                      <span>Copy Itinerary</span>
+                      <span>Copy Shortlist</span>
                     </>
                   )}
                 </button>
-                <button type="button" className="btn-ghost-light" onClick={onClearPlan}>
+                <a
+                  href={VENUE_INFO.gdgSubmissionFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost-light"
+                >
+                  <span>Submit Project (Dec 15)</span>
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  className="btn-ghost-light"
+                  onClick={() => {
+                    onClose();
+                    onNavigateView('credits');
+                  }}
+                >
+                  Claim $5 Credits
+                </button>
+                <button type="button" className="btn-subtle-dark" onClick={onClearPlan}>
                   Clear saved plan
                 </button>
               </div>
@@ -267,22 +381,10 @@ export function SpeakerDrawer({
   savedIds,
   onToggleSave,
 }: SpeakerDrawerProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
-    if (!speaker) return;
-    triggerRef.current = document.activeElement as HTMLElement | null;
-    closeBtnRef.current?.focus();
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => {
-      window.removeEventListener('keydown', handleKey);
-      triggerRef.current?.focus();
-    };
-  }, [speaker, onClose]);
+  useModalDrawer(Boolean(speaker), onClose, panelRef, closeBtnRef);
 
   if (!speaker) return null;
 
@@ -297,6 +399,7 @@ export function SpeakerDrawer({
       }}
     >
       <div
+        ref={panelRef}
         className="drawer-panel"
         role="dialog"
         aria-modal="true"
@@ -441,22 +544,10 @@ export function SessionDrawer({
   onToggleSave,
   onOpenSpeaker,
 }: SessionDrawerProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
-    if (!sessionInfo) return;
-    triggerRef.current = document.activeElement as HTMLElement | null;
-    closeBtnRef.current?.focus();
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => {
-      window.removeEventListener('keydown', handleKey);
-      triggerRef.current?.focus();
-    };
-  }, [sessionInfo, onClose]);
+  useModalDrawer(Boolean(sessionInfo), onClose, panelRef, closeBtnRef);
 
   if (!sessionInfo) return null;
 
@@ -475,6 +566,7 @@ export function SessionDrawer({
       }}
     >
       <div
+        ref={panelRef}
         className="drawer-panel"
         role="dialog"
         aria-modal="true"
@@ -546,9 +638,20 @@ export function SessionDrawer({
             <button
               type="button"
               className="btn-primary-amber"
+              aria-pressed={isSaved}
               onClick={() => onToggleSave(session.id, session.title)}
             >
-              {isSaved ? 'Saved in My Plan' : 'Save to My Plan'}
+              {isSaved ? (
+                <>
+                  <Check size={16} aria-hidden="true" />
+                  <span>Saved in My Plan</span>
+                </>
+              ) : (
+                <>
+                  <Bookmark size={16} aria-hidden="true" />
+                  <span>Save to My Plan</span>
+                </>
+              )}
             </button>
 
             {matchedSpeaker && (

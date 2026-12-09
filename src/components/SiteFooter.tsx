@@ -1,7 +1,12 @@
 import { ExternalLink, MapPin } from 'lucide-react';
 import { PUBLIC_ORGANIZERS, VENUE_INFO } from '../data/eventData';
+import type { CodelabsSubTab, ViewId } from '../data/nav';
 
-export function SiteFooter() {
+interface SiteFooterProps {
+  onNavigateView: (view: ViewId, subTab?: CodelabsSubTab) => void;
+}
+
+export function SiteFooter({ onNavigateView }: SiteFooterProps) {
   return (
     <footer aria-label="Venue and GDG Kathmandu community directory">
       <div className="site-footer-light">
@@ -42,6 +47,45 @@ export function SiteFooter() {
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </div>
+
+              <nav className="footer-quick-nav" aria-label="Footer quick links">
+                <span className="footer-quick-label">Quick Links</span>
+                <button
+                  type="button"
+                  className="inline-text-action"
+                  onClick={() => onNavigateView('credits')}
+                >
+                  Daily $5 Credits
+                </button>
+                <button
+                  type="button"
+                  className="inline-text-action"
+                  onClick={() => onNavigateView('speakers')}
+                >
+                  Speaker Slides &amp; Repos
+                </button>
+                <button
+                  type="button"
+                  className="inline-text-action"
+                  onClick={() => onNavigateView('codelabs', 'start-here')}
+                >
+                  51 Codelabs &amp; Prompts
+                </button>
+                <button
+                  type="button"
+                  className="inline-text-action"
+                  onClick={() => onNavigateView('schedule')}
+                >
+                  Dec 5 Schedule Archive
+                </button>
+                <button
+                  type="button"
+                  className="inline-text-action"
+                  onClick={() => onNavigateView('guide')}
+                >
+                  Guide, Video &amp; Badges
+                </button>
+              </nav>
             </div>
 
             <div className="footer-chapter-lockup">
@@ -73,23 +117,7 @@ export function SiteFooter() {
       </div>
 
       <div className="site-footer-dark">
-        {/* <img
-          src={geometricAccent}
-          alt=""
-          aria-hidden="true"
-          width={1728}
-          height={960}
-          className="footer-shapes-accent"
-        /> */}
         <div className="container footer-dark-inner">
-          {/* <div className="footer-dark-lockup">
-            <img
-              src={devfestLogoDark}
-              alt="DevFest Nepal 2026"
-              width={118}
-              height={36}
-            />
-          </div> */}
           <p className="footer-dark-note tabular">
             DevFest Nepal 2026 · All event times in Nepal Time (NPT · UTC+05:45)
           </p>

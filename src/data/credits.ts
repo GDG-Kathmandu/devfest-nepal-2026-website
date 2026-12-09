@@ -115,6 +115,23 @@ export function getNptDateKey(nowMs: number): string {
   return `${y}-${m}-${d}`;
 }
 
+export const DEC15_SUBMISSION_DEADLINE_MS = Date.parse('2026-12-16T00:00:00+05:45');
+
+export function formatRemainingDuration(diffMs: number): string {
+  if (diffMs <= 0) return '0m';
+  const totalMinutes = Math.floor(diffMs / 60_000);
+  const days = Math.floor(totalMinutes / (24 * 60));
+  const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
+  const minutes = totalMinutes % 60;
+  if (days > 0) {
+    return hours > 0 ? `${days}d ${hours}h` : `${days}d`;
+  }
+  if (hours > 0) {
+    return minutes > 0 ? `${hours}h ${minutes}m` : `${hours}h`;
+  }
+  return `${Math.max(1, minutes)}m`;
+}
+
 export function formatNptTimeNow(nowMs: number): string {
   const npt = new Date(nowMs + NPT_OFFSET_MS);
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

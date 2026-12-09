@@ -5,6 +5,7 @@ import flutterMark from '../assets/svg/flutter-mark.svg';
 import androidMark from '../assets/svg/android-mark.svg';
 import editorialAccents from '../assets/svg/editorial-line-accents.svg';
 import { LOCAL_STARTER_PROMPTS, VIBE_CODE_PICK } from '../data/codelabs';
+import { DEC15_SUBMISSION_DEADLINE_MS, formatRemainingDuration } from '../data/credits';
 import { EVENT_ARC, SPONSORS_AND_PARTNERS, VENUE_INFO } from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
 import type { CodelabZoneFilter } from './CodelabsView';
@@ -19,6 +20,7 @@ interface OverviewViewProps {
   onToggleSave: (id: string, title: string) => void;
   copiedKey: string | null;
   onCopy: (text: string, key: string, label: string) => void;
+  nowMs: number;
 }
 
 type BuildPathId = 'own-idea' | 'starter-topic' | 'guided-codelab';
@@ -29,12 +31,18 @@ export function OverviewView({
   onToggleSave,
   copiedKey,
   onCopy,
+  nowMs,
 }: OverviewViewProps) {
   const [selectedPath, setSelectedPath] = useState<BuildPathId>('own-idea');
   const featuredPrompt = LOCAL_STARTER_PROMPTS[0];
   const isVibeSaved = savedIds.includes(VIBE_CODE_PICK.id);
   const promptCopyKey = `overview-${featuredPrompt.id}`;
   const isPromptCopied = copiedKey === promptCopyKey;
+  const remainingToDeadline = DEC15_SUBMISSION_DEADLINE_MS - nowMs;
+  const deadlineLabel =
+    remainingToDeadline > 0
+      ? `Submissions Due Dec 15 (${formatRemainingDuration(remainingToDeadline)} left)`
+      : 'Submissions Closed Dec 15';
 
   return (
     <>
@@ -132,13 +140,23 @@ export function OverviewView({
                 >
                   Browse Codelabs &amp; Prompts
                 </button>
+              </div>
+
+              <div className="hero-secondary-links">
+                <button
+                  type="button"
+                  className="hero-inline-link"
+                  onClick={() => onNavigateView('speakers')}
+                >
+                  Speaker Slides &amp; Repos
+                </button>
                 <a
                   href={VENUE_INFO.participantHandbookPath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost-light"
+                  className="text-link-dark"
                 >
-                  <FileText size={15} aria-hidden="true" />
+                  <FileText size={14} aria-hidden="true" />
                   <span>Participant Handbook (PDF)</span>
                 </a>
               </div>
@@ -190,7 +208,7 @@ export function OverviewView({
           </div>
 
           <div className="hero-telemetry-bar tabular" aria-label="Dec 15 submission timeline highlights">
-            <span>Submissions Due Dec 15</span>
+            <span>{deadlineLabel}</span>
             <span className="hero-telemetry-dot" aria-hidden="true">·</span>
             <span>Daily $5 Credits (Dec 7–15)</span>
             <span className="hero-telemetry-dot" aria-hidden="true">·</span>
@@ -201,7 +219,7 @@ export function OverviewView({
         </div>
       </section>
 
-      {/* Band 2: How Dec 5 Works — 3 Ways to Build (Interactive 10-Second Path Finder) */}
+      {/* Band 2: Three Open Paths — Interactive 10-Second Path Finder */}
       <section className="band-light surface-light" aria-labelledby="ways-heading">
         <div className="container">
           <div className="section-header-row">
@@ -225,7 +243,7 @@ export function OverviewView({
               </div>
               <h3 className="way-title">Bring Your Own Idea</h3>
               <p className="way-desc">
-                Got a campus tool, startup concept, or community workflow in mind? Come build it from scratch with mentors on hand in Brit Cafe.
+                Got a campus tool, startup concept, or community workflow started on Dec 5 (or starting fresh online)? Build and polish it with daily $5 Cloud credits before Dec 15.
               </p>
               <button
                 type="button"
@@ -316,7 +334,6 @@ export function OverviewView({
                   <button
                     type="button"
                     className="inline-text-action"
-                    style={{ marginTop: 0 }}
                     onClick={() => onNavigateView('credits')}
                   >
                     Claim daily credits
@@ -370,7 +387,6 @@ export function OverviewView({
                   <button
                     type="button"
                     className="inline-text-action"
-                    style={{ marginTop: 0 }}
                     onClick={() => onNavigateView('codelabs', 'prompts')}
                   >
                     See all 6 prompts
@@ -419,7 +435,6 @@ export function OverviewView({
                   <button
                     type="button"
                     className="inline-text-action"
-                    style={{ marginTop: 0 }}
                     onClick={() => onNavigateView('codelabs', 'all', 'all')}
                   >
                     Browse all 51 codelabs
@@ -492,13 +507,22 @@ export function OverviewView({
                   <span className="mono">SR-07</span> Web &amp; Mobile.
                 </p>
               </div>
-              <button
-                type="button"
-                className="inline-text-action"
-                onClick={() => onNavigateView('codelabs', 'all', 'all')}
-              >
-                Browse All 51 Codelabs
-              </button>
+              <div className="audience-actions-row">
+                <button
+                  type="button"
+                  className="inline-text-action"
+                  onClick={() => onNavigateView('codelabs', 'all', 'all')}
+                >
+                  Browse All 51 Codelabs
+                </button>
+                <button
+                  type="button"
+                  className="inline-text-action"
+                  onClick={() => onNavigateView('speakers')}
+                >
+                  Speaker Slides &amp; Repos
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -591,17 +615,42 @@ export function OverviewView({
                   <div className="sponsor-names-row">
                     {tier.partners.map((partner) =>
                       partner.logoSrc ? (
-                        <div key={partner.name} className="sponsor-logo-tile">
-                          <img
-                            src={partner.logoSrc}
-                            alt={partner.name}
-                            className={`sponsor-logo-img ${partner.logoTall ? 'is-tall' : ''}`}
-                            loading="lazy"
-                          />
-                          {partner.subtitle && (
-                            <span className="sponsor-wordmark-sub">{partner.subtitle}</span>
-                          )}
-                        </div>
+                        partner.url ? (
+                          <a
+                            key={partner.name}
+                            href={partner.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="sponsor-logo-tile sponsor-logo-link"
+                            aria-label={`${partner.name} (opens in new tab)`}
+                          >
+                            <img
+                              src={partner.logoSrc}
+                              alt={partner.name}
+                              width={partner.logoWidth}
+                              height={partner.logoHeight}
+                              className={`sponsor-logo-img ${partner.logoTall ? 'is-tall' : ''}`}
+                              loading="lazy"
+                            />
+                            {partner.subtitle && (
+                              <span className="sponsor-wordmark-sub">{partner.subtitle}</span>
+                            )}
+                          </a>
+                        ) : (
+                          <div key={partner.name} className="sponsor-logo-tile">
+                            <img
+                              src={partner.logoSrc}
+                              alt={partner.name}
+                              width={partner.logoWidth}
+                              height={partner.logoHeight}
+                              className={`sponsor-logo-img ${partner.logoTall ? 'is-tall' : ''}`}
+                              loading="lazy"
+                            />
+                            {partner.subtitle && (
+                              <span className="sponsor-wordmark-sub">{partner.subtitle}</span>
+                            )}
+                          </div>
+                        )
                       ) : (
                         <div key={partner.name} className="sponsor-wordmark-chip">
                           <div className="sponsor-wordmark-main">
@@ -626,6 +675,46 @@ export function OverviewView({
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Band 6: Closing Dec 15 Submission & Credits CTA Strip */}
+      <section className="band-dark closing-cta-band" aria-labelledby="closing-cta-heading">
+        <div className="container closing-cta-inner">
+          <div>
+            <p className="closing-cta-kicker tabular">Dec 7–15 Online Build Window</p>
+            <h2 id="closing-cta-heading" className="closing-cta-title">
+              Ready to ship your Buildathon project?
+            </h2>
+            <p className="closing-cta-copy">
+              Claim today&apos;s <span className="tabular">$5</span> Google Cloud credits, review mentor slides, and submit 1 entry per team by <strong>Dec 15</strong> for the Dec 18 Doomsday live showcase.
+            </p>
+          </div>
+          <div className="closing-cta-actions">
+            <a
+              href={VENUE_INFO.gdgSubmissionFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary-amber"
+            >
+              <span>Submit Project (Due Dec 15)</span>
+              <ExternalLink size={15} aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              className="btn-ghost-light"
+              onClick={() => onNavigateView('credits')}
+            >
+              Claim Daily $5 Credits
+            </button>
+            <button
+              type="button"
+              className="btn-subtle-dark"
+              onClick={() => onNavigateView('speakers')}
+            >
+              Speaker Slides &amp; Repos
+            </button>
           </div>
         </div>
       </section>

@@ -55,7 +55,7 @@ export const VIBE_CODE_PICK = {
 };
 
 export const START_HERE_IDS = [
-  'lt06-portfolio-ai',
+  'sr07-portfolio-ai',
   'lt04-dev-knowledge-mcp',
   'lt05-cloud-sql-web-app',
 ] as const;
@@ -356,7 +356,7 @@ export const CODELABS: Codelab[] = [
   // 2. Web, Mobile & Applied AI (SR-07) — 19 Codelabs
   // =========================================================================
   {
-    id: 'lt06-portfolio-ai',
+    id: 'sr07-portfolio-ai',
     title: 'Launch your portfolio website with AI',
     description: 'Build a portfolio site directly in Google AI Studio.',
     url: 'https://codelabs.developers.google.com/codelabs/cloud-run/launch-your-portfolio-website-with-ai#0',
@@ -372,7 +372,7 @@ export const CODELABS: Codelab[] = [
     quickStartPick: true,
   },
   {
-    id: 'lt06-todo-ai',
+    id: 'sr07-todo-ai',
     title: 'Launch your to-do web app with AI',
     description: 'Build a collaborative app with Firestore and sign-in.',
     url: 'https://codelabs.developers.google.com/codelabs/cloud-run/launch-your-to-do-web-app-with-ai#0',
@@ -387,7 +387,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: true,
   },
   {
-    id: 'lt06-video-game-ai',
+    id: 'sr07-video-game-ai',
     title: 'Launch your web-based video game with AI',
     description: 'Build a turn-based game with match history.',
     url: 'https://codelabs.developers.google.com/codelabs/cloud-run/launch-your-web-based-video-game-with-ai#0',
@@ -402,7 +402,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: true,
   },
   {
-    id: 'lt06-android-ai-studio',
+    id: 'sr07-android-ai-studio',
     title: 'Build and publish your first Android app with AI Studio',
     description: 'Build and run a native Android app.',
     url: 'https://codelabs.developers.google.com/build-with-ai/build-and-publish-android-app-with-ai-studio#0',
@@ -417,7 +417,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: true,
   },
   {
-    id: 'lt06-google-ecosystem-stitch',
+    id: 'sr07-google-ecosystem-stitch',
     title: 'Building AI Apps with the Google Ecosystem',
     description: 'Go from design in Stitch to an AI app with Firebase and Cloud Run.',
     url: 'https://codelabs.developers.google.com/building-ai-apps-google-ecosystem#0',
@@ -432,7 +432,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: true,
   },
   {
-    id: 'lt06-android-gemini-summarize',
+    id: 'sr07-android-gemini-summarize',
     title: 'Add Gemini capabilities to your Android app',
     description: 'Add Gemini summarization to a Jetpack Compose app.',
     url: 'https://developer.android.com/codelabs/gemini-summarize#0',
@@ -447,7 +447,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: false,
   },
   {
-    id: 'lt06-firebase-pnv-android',
+    id: 'sr07-firebase-pnv-android',
     title: 'Add Firebase Phone Number Verification to your Android app',
     description: 'Verify a user before confirming a reservation.',
     url: 'https://firebase.google.com/codelabs/firebase-pnv-android#0',
@@ -462,7 +462,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: false,
   },
   {
-    id: 'lt06-firestore-pipelines-web',
+    id: 'sr07-firestore-pipelines-web',
     title: 'Firestore Pipeline Queries on Web',
     description: 'Build recipe search, filtering, and sorting on the web.',
     url: 'https://firebase.google.com/codelabs/firestore-pipeline-queries-web#0',
@@ -477,7 +477,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: false,
   },
   {
-    id: 'lt06-firestore-pipelines-ios',
+    id: 'sr07-firestore-pipelines-ios',
     title: 'Firestore Pipeline Queries on iOS',
     description: 'Build the Friendly Meals iOS app.',
     url: 'https://firebase.google.com/codelabs/firestore-pipelines-query-ios#0',
@@ -492,7 +492,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: false,
   },
   {
-    id: 'lt06-firestore-pipelines-android',
+    id: 'sr07-firestore-pipelines-android',
     title: 'Firestore Pipeline Queries on Android',
     description: 'Build the Friendly Meals Android app.',
     url: 'https://codelabs.developers.google.com/firestore-pipeline-queries-android#0',
@@ -507,7 +507,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: false,
   },
   {
-    id: 'lt06-firebase-ai-logic-support',
+    id: 'sr07-firebase-ai-logic-support',
     title: 'Build an AI-powered customer support agent with Firebase AI Logic',
     description: 'Ground an ecommerce chat widget in a product catalog.',
     url: 'https://firebase.google.com/codelabs/firebase-ai-logic-server-side-prompting#0',
@@ -522,7 +522,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: false,
   },
   {
-    id: 'lt06-flutter-gemini-colorist',
+    id: 'sr07-flutter-gemini-colorist',
     title: 'Build a Gemini-powered Flutter app',
     description: 'Add Gemini through Firebase AI Logic.',
     url: 'https://codelabs.developers.google.com/codelabs/flutter-gemini-colorist?hl=en#0',
@@ -537,7 +537,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: false,
   },
   {
-    id: 'lt06-genui-intro',
+    id: 'sr07-genui-intro',
     title: 'Build a Generative UI app',
     description: 'Build a Flutter task app with AI-generated UI.',
     url: 'https://codelabs.developers.google.com/codelabs/genui-intro?hl=en#0',
@@ -552,7 +552,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: false,
   },
   {
-    id: 'lt06-ios-multimodal-firebase',
+    id: 'sr07-ios-multimodal-firebase',
     title: 'Text & Multimodal Generation on iOS',
     description: 'Connect an iOS app to Gemini through Firebase AI Logic.',
     url: 'https://peterfriese.github.io/Firebase-AI-Logic-Tutorial/tutorials/friendlymealstutorial/tutorial-1/',
@@ -567,7 +567,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: false,
   },
   {
-    id: 'lt06-google-chat-gemini',
+    id: 'sr07-google-chat-gemini',
     title: 'Build apps for Google Chat with Gemini',
     description: 'Build Gemini-powered Google Chat apps.',
     url: 'https://codelabs.developers.google.com/codelabs/chat-apps-gemini#0',
@@ -582,7 +582,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: false,
   },
   {
-    id: 'lt06-workspace-studio-ext',
+    id: 'sr07-workspace-studio-ext',
     title: 'Build Custom Workspace Studio Starter and Action Steps',
     description: 'Build a support portal and test custom steps.',
     url: 'https://codelabs.developers.google.com/workspace-studio-custom-extensions#0',
@@ -597,7 +597,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: true,
   },
   {
-    id: 'lt06-gmail-addon-gemini-cli',
+    id: 'sr07-gmail-addon-gemini-cli',
     title: 'Vibe-code a Gmail add-on with Gemini CLI and MCP',
     description: 'Build an Apps Script add-on that generates images.',
     url: 'https://codelabs.developers.google.com/devsite/codelabs/apps-script-vibe-code-gmail-add-on-gemini-cli-mcp-servers#0',
@@ -612,7 +612,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: true,
   },
   {
-    id: 'lt06-gmail-addon-antigravity-cli',
+    id: 'sr07-gmail-addon-antigravity-cli',
     title: 'Build a Gmail Add-on with Antigravity CLI and Apps Script',
     description: 'Build the Gmail image add-on using Antigravity CLI.',
     url: 'https://codelabs.developers.google.com/agy-apps-script-gmail-addon#0',
@@ -627,7 +627,7 @@ export const CODELABS: Codelab[] = [
     builderFriendly: false,
   },
   {
-    id: 'lt06-workspace-studio-firestore',
+    id: 'sr07-workspace-studio-firestore',
     title: 'Build a Task Management Add-on for Workspace Studio',
     description: 'Create a Firestore-backed add-on with custom triggers.',
     url: 'https://codelabs.developers.google.com/google-workspace-studio-firestore-addon#0',

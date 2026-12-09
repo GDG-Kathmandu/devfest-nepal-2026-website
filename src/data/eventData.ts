@@ -10,8 +10,6 @@ export const VENUE_INFO = {
   name: 'Islington College',
   address: 'Kamal Margha, Kathmandu, Bagmati 44600',
   mapsUrl: 'https://maps.app.goo.gl/bBkUEZP6FciKaC7T8',
-  eventDate: 'Sat, Dec 5, 2026',
-  eventHours: '10:00 AM – 6:00 PM NPT (Registration opens 9:00 AM)',
   gdgChapterUrl: 'https://gdg.community.dev/gdg-kathmandu/',
   dec5EventUrl:
     'https://gdg.community.dev/events/details/google-gdg-kathmandu-presents-agents-of-change-buildathon/',
@@ -21,7 +19,6 @@ export const VENUE_INFO = {
     'https://gdg.community.dev/events/details/google-gdg-kathmandu-presents-devfest-nepal-2026/',
   dec19RegistrationUrl: 'https://forms.gle/E8pidJNnysTVJfBc8',
   gdgSubmissionFormUrl: 'https://forms.gle/WFrJ8Xg5AsxaCte56',
-  mlhSubmissionUrl: 'https://www.mlh.com/events/agent-of-change-buildathon-nepal?tab=challenges',
   mlhEventUrl: 'https://events.mlh.com/events/15954-agent-of-change-buildathon-nepal',
   participantHandbookPath: './guides/Dec5_Buildathon_Participant_Handbook.pdf',
   speakerFormatGuidePath: './guides/Dec5_Buildathon_Speaker_Event_Format_Guide.pdf',
@@ -30,7 +27,6 @@ export const VENUE_INFO = {
   cloudCreditsVideoPath: './guides/Claim_Cloud_Credits_and_Link_Antigravity.mp4',
   cloudCreditsPosterPath: './guides/cloud-credits-walkthrough-poster.jpg',
   cloudCreditsPrimaryUrl: 'https://g.dev/credits/gdg-kathmandu-agents-of-change-2026',
-  cloudCreditsBackupUrl: 'https://g.dev/credits/gdg-kathmandu-agents-of-change-2026-2',
   cloudCreditsGuideUrl: 'https://g.dev/ai/usecloudcredits',
 };
 
@@ -106,7 +102,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
           'Build and deploy the AI Barista RAG agent across Streamlit, Google ADK, Vertex AI Gemini, and Cloud Run with production IAM.',
       },
       {
-        id: 'b1-lt06',
+        id: 'b1-sr07',
         room: 'SR-07',
         zoneName: 'Web, Mobile & Applied AI',
         speaker: 'Akansha Jain',
@@ -154,7 +150,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
           'Architect agentic workflows with reusable instruction folders (SKILL.md), tool execution, and multi-agent verification to ship faster.',
       },
       {
-        id: 'b2-lt06',
+        id: 'b2-sr07',
         room: 'SR-07',
         zoneName: 'Web, Mobile & Applied AI',
         speaker: 'Simar Preet Singh',
@@ -194,7 +190,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     time: '6:00 – 8:00 PM',
     title: 'Post-Event Submissions & 10-Day Continuation',
     subtitle:
-      'MLH Hack Day submission closes at 8:00 PM NPT sharp (MLH OrganizerHQ); GDG 10-day window opens ($5/day Cloud credits Dec 6–15)',
+      'MLH Hack Day submission closes at 8:00 PM NPT sharp (MLH OrganizerHQ); GDG 10-day window opens ($5/day Cloud credits Dec 7–15)',
     kind: 'submissions',
     britCafeActive: false,
   },
@@ -268,7 +264,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'akansha-jain',
-    sessionId: 'b1-lt06',
+    sessionId: 'b1-sr07',
     name: 'Akansha Jain',
     linkedinUrl: 'https://www.linkedin.com/in/akansha-jain-2001/',
     block: 'Block 1 (12:15–1:45 PM NPT)',
@@ -360,7 +356,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'simar-preet-singh',
-    sessionId: 'b2-lt06',
+    sessionId: 'b2-sr07',
     name: 'Simar Preet Singh',
     affiliation: 'Be Programming Nerd · GDG Jalandhar',
     linkedinUrl: 'https://www.linkedin.com/in/programmersingh',
@@ -431,7 +427,7 @@ export const CHALLENGE_OVERVIEW = {
     'Only 1 submission per team is allowed (have your designated team representative submit as the primary contact for Demo Space shortlisting).',
     'Your solution must be built with Google AI Studio and/or Antigravity.',
     'Integrating the Gemini API is mandatory for MLH Hack Day submissions and winner contenders.',
-    'Participants receive $5/day in Google Cloud credits after Dec 5 through Dec 15 (Dec 6–15).',
+    'Participants receive $5/day in Google Cloud credits from Dec 7–15 (two 12-hour claim windows per day in NPT).',
   ],
 };
 
@@ -507,7 +503,6 @@ export const OFFICIAL_BADGES = [
     description: 'Requires a personal @gmail.com Google Developer Profile (Workspace accounts are blocked unless admin-enabled).',
     cta: 'Claim #AIBuilders Badge',
     url: 'https://goo.gle/builders',
-    tone: 'builder' as const,
   },
   {
     id: 'badge-devfest26',
@@ -515,7 +510,6 @@ export const OFFICIAL_BADGES = [
     description: 'Official DevFest Nepal 2026 check-in badge awarded on your Google Developer Profile.',
     cta: 'Claim DevFest 2026 Badge',
     url: 'https://goo.gle/devfest26-attendee',
-    tone: 'developer' as const,
   },
   {
     id: 'handbook-vibecode',
@@ -523,7 +517,6 @@ export const OFFICIAL_BADGES = [
     description: 'Official Think → Build → Publish playbook, Prompt Anatomy guide, and starter links.',
     cta: 'Open Vibe Coding Handbook',
     url: 'https://g.dev/ai/vibecode-np',
-    tone: 'neutral' as const,
   },
 ];
 
@@ -583,10 +576,6 @@ export const EVENT_ARC: EventMilestone[] = [
       'In-person build day wrapped across LT-04, LT-05, SR-07 & Brit Cafe. Online building continues with daily $5 Cloud credits (Dec 7–15) — project submissions stay open through Dec 15.',
     isCurrentFocus: false,
     links: [
-      {
-        label: 'Submit Project (Due Dec 15)',
-        url: VENUE_INFO.gdgSubmissionFormUrl,
-      },
       {
         label: 'Official Event Page',
         url: VENUE_INFO.dec5EventUrl,
@@ -668,8 +657,18 @@ export const SPONSORS_AND_PARTNERS: SponsorTierGroup[] = [
     tierLabel: 'Powered By',
     accent: 'amber',
     partners: [
-      { name: 'Niural AI', logoSrc: './assets/partners/niural-ai.png' },
-      { name: 'Red Bull', logoSrc: './assets/partners/red-bull.png' },
+      {
+        name: 'Niural AI',
+        logoSrc: './assets/partners/niural-ai.png',
+        logoWidth: 519,
+        logoHeight: 173,
+      },
+      {
+        name: 'Red Bull',
+        logoSrc: './assets/partners/red-bull.png',
+        logoWidth: 525,
+        logoHeight: 140,
+      },
     ],
   },
   {
@@ -680,6 +679,8 @@ export const SPONSORS_AND_PARTNERS: SponsorTierGroup[] = [
       {
         name: 'UBA Solutions — A Monotype Partner Company',
         logoSrc: './assets/partners/uba-solutions.png',
+        logoWidth: 425,
+        logoHeight: 130,
       },
     ],
   },
@@ -692,6 +693,9 @@ export const SPONSORS_AND_PARTNERS: SponsorTierGroup[] = [
       {
         name: 'Major League Hacking (MLH)',
         logoSrc: './assets/partners/mlh.png',
+        logoWidth: 228,
+        logoHeight: 122,
+        url: VENUE_INFO.mlhEventUrl,
       },
     ],
   },
@@ -704,6 +708,9 @@ export const SPONSORS_AND_PARTNERS: SponsorTierGroup[] = [
       {
         name: 'Google Gemini',
         logoSrc: './assets/partners/google-gemini.png',
+        logoWidth: 312,
+        logoHeight: 105,
+        url: 'https://aistudio.google.com/',
       },
     ],
   },
@@ -715,11 +722,16 @@ export const SPONSORS_AND_PARTNERS: SponsorTierGroup[] = [
       {
         name: 'Islington College',
         logoSrc: './assets/partners/islington-college.png',
+        logoWidth: 507,
+        logoHeight: 480,
         logoTall: true,
+        url: VENUE_INFO.mapsUrl,
       },
       {
         name: 'ING',
         logoSrc: './assets/partners/ing.png',
+        logoWidth: 384,
+        logoHeight: 236,
       },
     ],
   },

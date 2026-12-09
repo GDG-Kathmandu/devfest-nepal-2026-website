@@ -118,7 +118,10 @@ export interface SponsorPartner {
   name: string;
   subtitle?: string;
   logoSrc?: string;
+  logoWidth?: number;
+  logoHeight?: number;
   logoTall?: boolean;
+  url?: string;
   showGeminiMark?: boolean;
 }
 

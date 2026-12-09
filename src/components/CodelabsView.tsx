@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Bookmark, Check, Copy, ExternalLink, Search } from 'lucide-react';
 import {
   BUILDER_RECIPES,
@@ -8,7 +8,7 @@ import {
   START_HERE_IDS,
   VIBE_CODE_PICK,
 } from '../data/codelabs';
-import type { CodelabsSubTab } from '../data/nav';
+import type { CodelabsSubTab, ViewId } from '../data/nav';
 
 export type CodelabZoneFilter = 'all' | 'LT-04' | 'LT-05' | 'SR-07';
 type AudienceFilter = 'all' | 'builder' | 'developer';
@@ -23,6 +23,11 @@ interface CodelabsViewProps {
   onToggleSave: (id: string, title: string) => void;
   copiedKey: string | null;
   onCopy: (text: string, key: string, label: string) => void;
+  onNavigateView: (
+    view: ViewId,
+    subTab?: CodelabsSubTab,
+    zoneFilter?: CodelabZoneFilter
+  ) => void;
 }
 
 const SUB_TABS: { id: CodelabsSubTab; label: string }[] = [
@@ -41,6 +46,7 @@ export function CodelabsView({
   onToggleSave,
   copiedKey,
   onCopy,
+  onNavigateView,
 }: CodelabsViewProps) {
   const [query, setQuery] = useState('');
   const [audienceFilter, setAudienceFilter] = useState<AudienceFilter>('all');
@@ -49,6 +55,7 @@ export function CodelabsView({
   const [savedOnly, setSavedOnly] = useState(false);
   const [showAllRows, setShowAllRows] = useState(false);
   const [expandedPromptIds, setExpandedPromptIds] = useState<string[]>([]);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const zoneCounts = useMemo(
     () => ({
@@ -111,6 +118,23 @@ export function CodelabsView({
     setSavedOnly(false);
   };
 
+  const handleSubTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const total = SUB_TABS.length;
+    let nextIndex: number | null = null;
+    if (e.key === 'ArrowRight') nextIndex = (index + 1) % total;
+    else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + total) % total;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = total - 1;
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      onChangeSubTab(SUB_TABS[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
+
+  const isVibeSaved = savedIds.includes(VIBE_CODE_PICK.id);
+
   return (
     <>
       <section
@@ -126,16 +150,23 @@ export function CodelabsView({
           </p>
 
           <div className="subtab-bar" role="tablist" aria-label="Codelab workspace sections">
-            {SUB_TABS.map((tab) => {
+            {SUB_TABS.map((tab, index) => {
               const isActive = subTab === tab.id;
               return (
                 <button
                   key={tab.id}
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
+                  id={`codelab-tab-${tab.id}`}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  aria-controls={`codelab-panel-${tab.id}`}
+                  tabIndex={isActive ? 0 : -1}
                   className={`subtab-btn ${isActive ? 'is-active' : ''}`}
                   onClick={() => onChangeSubTab(tab.id)}
+                  onKeyDown={(e) => handleSubTabKeyDown(e, index)}
                 >
                   {tab.label}
                 </button>
@@ -148,7 +179,12 @@ export function CodelabsView({
       <section className="band-light surface-light band-codelabs-main" aria-label="Codelabs directory content">
         <div className="container">
           {subTab === 'start-here' && (
-            <div>
+            <div
+              id="codelab-panel-start-here"
+              role="tabpanel"
+              aria-labelledby="codelab-tab-start-here"
+              tabIndex={0}
+            >
               <div className="section-header-row" style={{ marginBottom: '1.5rem' }}>
                 <div>
                   <h2 className="sub-section-heading">Start Here (15–30 min Beginner Picks)</h2>
@@ -162,6 +198,19 @@ export function CodelabsView({
                   onClick={() => onChangeSubTab('all')}
                 >
                   Browse all 51 codelabs
+                </button>
+              </div>
+
+              <div className="codelabs-inline-callout">
+                <span>
+                  Need Google Cloud credits for these labs? Claim today&apos;s <strong className="tabular">$5</strong> link before <span className="tabular">Dec 15</span>.
+                </span>
+                <button
+                  type="button"
+                  className="inline-text-action"
+                  onClick={() => onNavigateView('credits')}
+                >
+                  Claim today&apos;s $5 credits →
                 </button>
               </div>
 
@@ -194,13 +243,16 @@ export function CodelabsView({
                     </a>
                     <button
                       type="button"
-                      className={`btn-save-light ${
-                        savedIds.includes(VIBE_CODE_PICK.id) ? 'is-saved' : ''
-                      }`}
-                      aria-pressed={savedIds.includes(VIBE_CODE_PICK.id)}
+                      className={`btn-save-light ${isVibeSaved ? 'is-saved' : ''}`}
+                      aria-pressed={isVibeSaved}
+                      aria-label={
+                        isVibeSaved
+                          ? `Remove ${VIBE_CODE_PICK.title} from My Plan`
+                          : `Save ${VIBE_CODE_PICK.title} to My Plan`
+                      }
                       onClick={() => onToggleSave(VIBE_CODE_PICK.id, VIBE_CODE_PICK.title)}
                     >
-                      {savedIds.includes(VIBE_CODE_PICK.id) ? (
+                      {isVibeSaved ? (
                         <>
                           <Check size={15} aria-hidden="true" />
                           <span>Saved</span>
@@ -252,6 +304,11 @@ export function CodelabsView({
                           type="button"
                           className={`btn-save-light ${isSaved ? 'is-saved' : ''}`}
                           aria-pressed={isSaved}
+                          aria-label={
+                            isSaved
+                              ? `Remove ${lab.title} from My Plan`
+                              : `Save ${lab.title} to My Plan`
+                          }
                           onClick={() => onToggleSave(lab.id, lab.title)}
                         >
                           {isSaved ? (
@@ -275,7 +332,13 @@ export function CodelabsView({
           )}
 
           {subTab === 'all' && (
-            <div>
+            <div
+              id="codelab-panel-all"
+              role="tabpanel"
+              aria-labelledby="codelab-tab-all"
+              tabIndex={0}
+            >
+              <h2 className="sr-only">All 51 Codelabs Directory</h2>
               <div className="codelab-toolbar">
                 <div className="search-row">
                   <Search size={18} color="#64748b" aria-hidden="true" />
@@ -394,6 +457,21 @@ export function CodelabsView({
                 </div>
               </div>
 
+              {creditsOnly && (
+                <div className="codelabs-inline-callout">
+                  <span>
+                    Showing Cloud Credits labs — claim your active <strong className="tabular">$5</strong> link (<span className="tabular">Dec 7–15</span>) before starting.
+                  </span>
+                  <button
+                    type="button"
+                    className="inline-text-action"
+                    onClick={() => onNavigateView('credits')}
+                  >
+                    Open Daily $5 Credits →
+                  </button>
+                </div>
+              )}
+
               <div className="results-meta-bar">
                 <span className="tabular" aria-live="polite">
                   Showing {visibleLabs.length} of {filteredLabs.length} matching codelabs (51 total)
@@ -402,7 +480,6 @@ export function CodelabsView({
                   <button
                     type="button"
                     className="inline-text-action"
-                    style={{ minHeight: '44px' }}
                     onClick={resetFilters}
                   >
                     Reset filters
@@ -437,7 +514,7 @@ export function CodelabsView({
                               <span>· {lab.category}</span>
                               {requiresAntigravity && <span>· Requires Antigravity IDE</span>}
                             </div>
-                            <h2 className="directory-title">{lab.title}</h2>
+                            <h3 className="directory-title">{lab.title}</h3>
                             <p className="directory-desc">{lab.description}</p>
                             <p className="directory-meta-line tabular">
                               {lab.difficulty} · {lab.durationDisplay}
@@ -502,11 +579,16 @@ export function CodelabsView({
           )}
 
           {subTab === 'prompts' && (
-            <div>
+            <div
+              id="codelab-panel-prompts"
+              role="tabpanel"
+              aria-labelledby="codelab-tab-prompts"
+              tabIndex={0}
+            >
               <div style={{ marginBottom: '1.75rem' }}>
                 <h2 className="sub-section-heading">6 Local Nepal &amp; Campus Starter Prompts</h2>
                 <p style={{ color: 'var(--text-light-secondary)', maxWidth: '64ch' }}>
-                  Copy any prompt directly into Google AI Studio or Antigravity to generate a working first demo during ideation.
+                  Copy any prompt directly into Google AI Studio or Antigravity to generate a working first demo as you prepare for Dec 15.
                 </p>
               </div>
 
@@ -517,7 +599,7 @@ export function CodelabsView({
                   const isCopied = copiedKey === copyId;
 
                   return (
-                    <article key={prompt.id} className="directory-row">
+                    <article key={prompt.id} className="directory-row directory-row-prompt">
                       <div className="directory-row-main">
                         <div className="directory-zone-line">
                           <span className="directory-zone-code" data-zone="SR-07">
@@ -580,7 +662,26 @@ export function CodelabsView({
           )}
 
           {subTab === 'recipes-decks' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '3.5rem' }}>
+            <div
+              id="codelab-panel-recipes-decks"
+              role="tabpanel"
+              aria-labelledby="codelab-tab-recipes-decks"
+              tabIndex={0}
+              style={{ display: 'flex', flexDirection: 'column', gap: '3.5rem' }}
+            >
+              <div className="codelabs-inline-callout">
+                <span>
+                  Looking for the 6 Dec 5 speaker slide decks, GitHub repos, and live demos (Aatiz, Vo Tu Duc, Simar Preet Singh, Rashika, Akansha)?
+                </span>
+                <button
+                  type="button"
+                  className="inline-text-action"
+                  onClick={() => onNavigateView('speakers')}
+                >
+                  Open Speakers &amp; Resources →
+                </button>
+              </div>
+
               <div>
                 <div className="section-header-row" style={{ marginBottom: '1.25rem' }}>
                   <div>
