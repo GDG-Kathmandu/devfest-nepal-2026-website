@@ -7,6 +7,5 @@ export const NAV_VIEWS: { id: ViewId; label: string }[] = [
   { id: 'schedule', label: 'Schedule' },
   { id: 'speakers', label: 'Speakers' },
   { id: 'codelabs', label: 'Codelabs' },
-  { id: 'credits', label: 'Credits' },
-  { id: 'guide', label: 'Guide & Badges' },
+  { id: 'guide', label: 'Setup & Badges' },
 ];

@@ -1,4 +1,6 @@
-export type BuildZoneId = 'LT-04' | 'LT-05' | 'SR-07' | 'Brit Cafe' | 'Kumari Hall';
+export type BuildZoneId = 'LT-04' | 'LT-05' | 'LT-06' | 'SR-07' | 'Brit Cafe' | 'Kumari Hall';
+
+export type EventDayId = 'dec18' | 'dec19' | 'dec5';
 
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced';
 
@@ -6,9 +8,11 @@ export type DurationBucket = 'quick' | 'medium' | 'deep' | 'unlisted';
 
 export interface ScheduleSession {
   id: string;
+  eventDay?: EventDayId;
   room: BuildZoneId;
   zoneName: string;
   speaker?: string;
+  affiliation?: string;
   title: string;
   audienceTag: 'Builder-friendly' | 'Developer' | 'All Participants';
   summary: string;
@@ -19,7 +23,20 @@ export interface ScheduleSlot {
   time: string;
   title: string;
   subtitle: string;
-  kind: 'ops' | 'keynote' | 'open-build' | 'breakout' | 'parallel-block' | 'lunch' | 'wrap' | 'submissions';
+  room?: BuildZoneId;
+  kind:
+    | 'ops'
+    | 'keynote'
+    | 'open-build'
+    | 'breakout'
+    | 'parallel-block'
+    | 'lunch'
+    | 'wrap'
+    | 'submissions'
+    | 'partner'
+    | 'demo'
+    | 'talk'
+    | 'break';
   sessions?: ScheduleSession[];
   britCafeActive: boolean;
 }
@@ -32,18 +49,21 @@ export interface SpeakerResource {
 
 export interface Speaker {
   id: string;
+  eventDay: EventDayId;
   sessionId: string;
   name: string;
   affiliation?: string;
   linkedinUrl: string;
-  block: 'Block 1 (12:15–1:45 PM NPT)' | 'Block 2 (2:30–3:30 PM NPT)';
-  room: 'LT-04' | 'LT-05' | 'SR-07';
+  block: string;
+  slotTime?: string;
+  room: 'LT-04' | 'LT-05' | 'LT-06' | 'SR-07' | 'Kumari Hall';
   zoneName: string;
   topic: string;
   plainEnglishSummary: string;
   developerTakeaway: string;
   prerequisites: string;
-  stampCriteria: string[];
+  setupChecklist?: string[];
+  stampCriteria?: string[];
   resourcesHeading?: string;
   resources?: SpeakerResource[];
   audienceFit: 'Builder-friendly + Developer' | 'Developer-focused';

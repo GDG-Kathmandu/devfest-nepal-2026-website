@@ -1,19 +1,22 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Bookmark, Check, ExternalLink } from 'lucide-react';
+import { Bookmark, Check, Download, ExternalLink } from 'lucide-react';
 import { CODELABS } from '../data/codelabs';
-import { DEC5_SCHEDULE, VENUE_INFO } from '../data/eventData';
+import { DEC5_SCHEDULE, DEC18_SCHEDULE, DEC19_SCHEDULE, VENUE_INFO } from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
-import type { BuildZoneId, ScheduleSession } from '../data/types';
+import type { BuildZoneId, EventDayId, ScheduleSession, ScheduleSlot } from '../data/types';
 import type { CodelabZoneFilter } from './CodelabsView';
 
 interface ScheduleViewProps {
+  activeDay: EventDayId;
+  onChangeDay: (day: EventDayId) => void;
   savedIds: string[];
   onToggleSave: (id: string, title: string) => void;
   onOpenSession: (session: ScheduleSession, slotTime: string) => void;
   onNavigateView: (
     view: ViewId,
     subTab?: CodelabsSubTab,
-    zoneFilter?: CodelabZoneFilter
+    zoneFilter?: CodelabZoneFilter,
+    day?: EventDayId
   ) => void;
 }
 
@@ -27,35 +30,40 @@ interface RoomGuideEntry {
   highlights?: { time: string; detail: string }[];
 }
 
-const ROOM_NAVIGATOR_DATA: RoomGuideEntry[] = [
+const DAY_TABS: { id: EventDayId; label: string; badge: string }[] = [
+  { id: 'dec18', label: 'Dec 18 · Doomsday Buildathon', badge: '11:30–5:00' },
+  { id: 'dec19', label: 'Dec 19 · DevFest Nepal 2026', badge: '10:00–4:30' },
+  { id: 'dec5', label: 'Dec 5 · Archive', badge: 'Wrapped' },
+];
+
+type Dec18RoomFilter = 'all' | 'Kumari Hall' | 'LT-04' | 'LT-05' | 'LT-06';
+
+const DEC18_ROOM_FILTERS: { id: Dec18RoomFilter; label: string }[] = [
+  { id: 'all', label: 'All Rooms' },
+  { id: 'Kumari Hall', label: 'Kumari Hall' },
+  { id: 'LT-04', label: 'LT-04' },
+  { id: 'LT-05', label: 'LT-05' },
+  { id: 'LT-06', label: 'LT-06' },
+];
+
+const DEC5_ROOMS: RoomGuideEntry[] = [
   {
     room: 'Kumari Hall',
     slug: 'kumari-hall',
     title: 'Main Auditorium · Orientation & Closing',
-    purpose:
-      'Morning kickoff (10:00–10:30 AM), Builder Passport orientation, and afternoon wrap-up announcements for all 300 attendees.',
+    purpose: 'Morning kickoff, group photo, and afternoon wrap-up.',
     hours: '10:00 – 10:30 AM · 5:00 – 6:00 PM NPT',
     highlights: [
-      {
-        time: '10:00 – 10:30 AM NPT',
-        detail: 'Opening orientation, Builder Passport overview, and zone walkthrough',
-      },
-      {
-        time: '2:00 PM NPT',
-        detail: 'Official Buildathon group photo with all Builders, Developers, and mentors',
-      },
-      {
-        time: '5:00 – 6:00 PM NPT',
-        detail: 'Closing wrap-up, Dec 15 submission reminders, and DevFest 2026 badge check-in',
-      },
+      { time: '10:00 – 10:30 AM NPT', detail: 'Opening orientation & zone walkthrough' },
+      { time: '2:00 PM NPT', detail: 'Official Buildathon group photo' },
+      { time: '5:00 – 6:00 PM NPT', detail: 'Closing wrap-up & badge check-in' },
     ],
   },
   {
     room: 'LT-04',
     slug: 'lt-04',
     title: 'Agentic AI & Developer Tooling',
-    purpose:
-      'Single-agent loops, MCP connectors, Antigravity workflows, and offline local multi-agent systems with Google ADK & Ollama.',
+    purpose: 'Single-agent loops, MCP connectors, and local multi-agent ADK with Ollama.',
     hours: 'Block 1 (12:15–1:45 PM) · Block 2 (2:30–3:30 PM)',
     codelabZone: 'LT-04',
   },
@@ -63,8 +71,7 @@ const ROOM_NAVIGATOR_DATA: RoomGuideEntry[] = [
     room: 'LT-05',
     slug: 'lt-05',
     title: 'AI on Cloud & Product Engineering',
-    purpose:
-      'Production RAG agents with Google ADK & Cloud Run, Vertex AI Gemini, SKILL.md agentic software workflows, and facilitator decks.',
+    purpose: 'Production RAG agents on Cloud Run & SKILL.md workflows.',
     hours: 'Block 1 (12:15–1:45 PM) · Block 2 (2:30–3:30 PM)',
     codelabZone: 'LT-05',
   },
@@ -72,8 +79,7 @@ const ROOM_NAVIGATOR_DATA: RoomGuideEntry[] = [
     room: 'SR-07',
     slug: 'sr-07',
     title: 'Web, Mobile & Applied AI',
-    purpose:
-      'On-device Gemma mobile agents in Flutter, Gemini function calling on your phone (Hisaab), and browser-first AI Studio builds.',
+    purpose: 'On-device Flutter Gemma agents and Gemini function calling.',
     hours: 'Block 1 (12:15–1:45 PM) · Block 2 (2:30–3:30 PM)',
     codelabZone: 'SR-07',
   },
@@ -81,34 +87,27 @@ const ROOM_NAVIGATOR_DATA: RoomGuideEntry[] = [
     room: 'Brit Cafe',
     slug: 'brit-cafe',
     title: 'Always-Open Builder Zone (No Coding Needed)',
-    purpose:
-      'Continuous parallel space for plain-English prototyping in Google AI Studio & Stitch, 1-on-1 mentor help, team pairing, and Passport stamps.',
+    purpose: 'Plain-English prototyping in Google AI Studio & Stitch plus 1-on-1 mentor help.',
     hours: '10:30 AM – 4:45 PM NPT (Unbroken)',
     highlights: [
-      {
-        time: 'No-Code Prototyping',
-        detail: 'Plain-English prompt coaching in Google AI Studio & Google Stitch',
-      },
-      {
-        time: '1-on-1 Mentor Help',
-        detail: 'Live debugging, Google Cloud Starter Tier setup, and architecture advice',
-      },
-      {
-        time: 'Team Pairing & Stamps',
-        detail: 'Team matching for solo attendees plus Builder Passport stamp verification',
-      },
+      { time: 'No-Code Prototyping', detail: 'Prompt coaching in Google AI Studio & Stitch' },
+      { time: '1-on-1 Mentor Help', detail: 'Live debugging & architecture advice' },
     ],
   },
 ];
 
 export function ScheduleView({
+  activeDay,
+  onChangeDay,
   savedIds,
   onToggleSave,
   onOpenSession,
   onNavigateView,
 }: ScheduleViewProps) {
-  const [selectedRoom, setSelectedRoom] = useState<BuildZoneId>('LT-04');
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [dec18RoomFilter, setDec18RoomFilter] = useState<Dec18RoomFilter>('all');
+  const [selectedDec5Room, setSelectedDec5Room] = useState<BuildZoneId>('LT-04');
+  const roomTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const dayTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const zoneCounts = useMemo(() => {
     return {
@@ -118,24 +117,44 @@ export function ScheduleView({
     };
   }, []);
 
-  const roomSessions = useMemo(() => {
+  const activeSchedule: ScheduleSlot[] =
+    activeDay === 'dec18'
+      ? DEC18_SCHEDULE
+      : activeDay === 'dec19'
+        ? DEC19_SCHEDULE
+        : DEC5_SCHEDULE;
+
+  const filteredDec18Schedule = useMemo(() => {
+    if (dec18RoomFilter === 'all') return DEC18_SCHEDULE;
+    return DEC18_SCHEDULE.map((slot) => {
+      if (slot.sessions) {
+        const matchingSessions = slot.sessions.filter((s) => s.room === dec18RoomFilter);
+        if (matchingSessions.length === 0) return null;
+        return { ...slot, sessions: matchingSessions };
+      }
+      if (slot.room === dec18RoomFilter) return slot;
+      return null;
+    }).filter((slot): slot is ScheduleSlot => Boolean(slot));
+  }, [dec18RoomFilter]);
+
+  const dec5RoomSessions = useMemo(() => {
     const items: { session: ScheduleSession; slotTime: string }[] = [];
     for (const slot of DEC5_SCHEDULE) {
       if (!slot.sessions) continue;
       for (const s of slot.sessions) {
-        if (s.room === selectedRoom) {
+        if (s.room === selectedDec5Room) {
           items.push({ session: s, slotTime: slot.time });
         }
       }
     }
     return items;
-  }, [selectedRoom]);
+  }, [selectedDec5Room]);
 
-  const activeRoomInfo =
-    ROOM_NAVIGATOR_DATA.find((r) => r.room === selectedRoom) ?? ROOM_NAVIGATOR_DATA[0];
+  const activeDec5RoomInfo =
+    DEC5_ROOMS.find((r) => r.room === selectedDec5Room) ?? DEC5_ROOMS[0];
 
-  const handleRoomTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const total = ROOM_NAVIGATOR_DATA.length;
+  const handleDayKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const total = DAY_TABS.length;
     let nextIndex: number | null = null;
     if (e.key === 'ArrowRight') nextIndex = (index + 1) % total;
     else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + total) % total;
@@ -144,216 +163,341 @@ export function ScheduleView({
 
     if (nextIndex !== null) {
       e.preventDefault();
-      const nextRoom = ROOM_NAVIGATOR_DATA[nextIndex].room;
-      setSelectedRoom(nextRoom);
-      tabRefs.current[nextIndex]?.focus();
+      onChangeDay(DAY_TABS[nextIndex].id);
+      dayTabRefs.current[nextIndex]?.focus();
     }
   };
+
+  const handleRoomTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const total = DEC5_ROOMS.length;
+    let nextIndex: number | null = null;
+    if (e.key === 'ArrowRight') nextIndex = (index + 1) % total;
+    else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + total) % total;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = total - 1;
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      setSelectedDec5Room(DEC5_ROOMS[nextIndex].room);
+      roomTabRefs.current[nextIndex]?.focus();
+    }
+  };
+
+  const heroMeta =
+    activeDay === 'dec18'
+      ? {
+          title: 'Dec 18 · Doomsday Buildathon Schedule',
+          subtitle: 'Fri, Dec 18 · 11:30 AM – 5:00 PM NPT · Kumari Hall, LT-04, LT-05 & LT-06',
+          regUrl: VENUE_INFO.dec18RegistrationUrl,
+          regLabel: 'Register (Dec 18)',
+          brochureUrl: VENUE_INFO.dec18ScheduleBrochurePath,
+          brochureName: 'Doomsday_Buildathon_Schedule_Brochure.png',
+        }
+      : activeDay === 'dec19'
+        ? {
+            title: 'Dec 19 · DevFest Nepal 2026 Schedule',
+            subtitle: 'Sat, Dec 19 · 10:00 AM – 4:30 PM NPT · Kumari Hall (single main track)',
+            regUrl: VENUE_INFO.dec19RegistrationUrl,
+            regLabel: 'Register (Dec 19)',
+            brochureUrl: VENUE_INFO.dec19ScheduleBrochurePath,
+            brochureName: 'DevFest_Nepal_2026_Schedule_Brochure.png',
+          }
+        : {
+            title: 'Dec 5 · Buildathon Archive',
+            subtitle: 'Sat, Dec 5 · Kumari Hall, LT-04, LT-05, SR-07 & Brit Cafe',
+            regUrl: VENUE_INFO.dec5EventUrl,
+            regLabel: 'Dec 5 Event Page',
+            brochureUrl: VENUE_INFO.participantHandbookPath,
+            brochureName: 'Dec5_Buildathon_Participant_Handbook.pdf',
+          };
+
+  const displaySchedule = activeDay === 'dec18' ? filteredDec18Schedule : activeSchedule;
 
   return (
     <>
       <section className="view-hero-band" aria-labelledby="schedule-heading">
         <div className="container">
-          <div className="guide-hero-top">
+          <div className="event-day-switcher" role="tablist" aria-label="Select DevFest event day">
+            {DAY_TABS.map((tab, index) => {
+              const isActive = activeDay === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  ref={(el) => {
+                    dayTabRefs.current[index] = el;
+                  }}
+                  id={`schedule-day-tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`schedule-day-panel-${tab.id}`}
+                  tabIndex={isActive ? 0 : -1}
+                  className={`event-day-tab ${isActive ? 'is-active' : ''}`}
+                  onClick={() => onChangeDay(tab.id)}
+                  onKeyDown={(e) => handleDayKeyDown(e, index)}
+                >
+                  <span>{tab.label}</span>
+                  <span className="event-day-tab-badge tabular">{tab.badge}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="guide-hero-top" style={{ marginTop: '1.35rem' }}>
             <div>
               <h1 id="schedule-heading" className="view-title">
-                Dec 5 Buildathon · Schedule Archive
+                {heroMeta.title}
               </h1>
-              <p className="view-subtitle">
-                The Sat, Dec 5 in-person build day at Islington College has wrapped. Review rooms and sessions (<span className="mono">Kumari Hall</span>, <span className="mono">LT-04</span>, <span className="mono">LT-05</span>, <span className="mono">SR-07</span>, <strong>Brit Cafe</strong>) below — 10-day building &amp; project submissions stay open until <strong>Dec 15</strong>.
-              </p>
+              <p className="view-subtitle">{heroMeta.subtitle}</p>
             </div>
             <div className="guide-hero-actions">
               <a
-                href={VENUE_INFO.gdgSubmissionFormUrl}
+                href={heroMeta.regUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary-amber"
               >
-                <span>Submit Project (Due Dec 15)</span>
+                <span>{heroMeta.regLabel}</span>
                 <ExternalLink size={14} aria-hidden="true" />
               </a>
               <button
                 type="button"
                 className="btn-subtle-dark"
-                onClick={() => onNavigateView('credits')}
+                onClick={() => onNavigateView('speakers', undefined, undefined, activeDay)}
               >
-                Daily $5 Credits (Dec 7–15)
+                {activeDay === 'dec18'
+                  ? 'Mentors & Setup'
+                  : activeDay === 'dec19'
+                    ? 'Dec 19 Speakers'
+                    : 'Dec 5 Slides'}
               </button>
+              <a
+                href={heroMeta.brochureUrl}
+                download={heroMeta.brochureName}
+                className="btn-subtle-dark"
+              >
+                <Download size={14} aria-hidden="true" />
+                <span>{activeDay === 'dec5' ? 'Handbook PDF' : 'Schedule PNG'}</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="band-dark" aria-label="Dec 5 schedule slots and Islington Room Navigator">
+      <section
+        id={`schedule-day-panel-${activeDay}`}
+        role="tabpanel"
+        aria-labelledby={`schedule-day-tab-${activeDay}`}
+        className="band-dark"
+        aria-label="Event schedule"
+      >
         <div className="container">
-          {/* Islington Room Navigator (5 rooms + live codelab deep-links) */}
-          <div className="room-navigator" aria-labelledby="room-nav-heading">
-            <div className="room-nav-top">
-              <div>
-                <h2 id="room-nav-heading" className="room-nav-heading">
-                  Islington Room Navigator
-                </h2>
-                <p className="room-nav-sub">
-                  Pick any room to check its schedule, purpose, and paired codelabs.
-                </p>
-              </div>
-              <div className="room-nav-tabs" role="tablist" aria-label="Islington College rooms">
-                {ROOM_NAVIGATOR_DATA.map((entry, index) => {
-                  const isActive = selectedRoom === entry.room;
-                  return (
-                    <button
-                      key={entry.room}
-                      ref={(el) => {
-                        tabRefs.current[index] = el;
-                      }}
-                      id={`room-tab-${entry.slug}`}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-controls="room-nav-panel"
-                      tabIndex={isActive ? 0 : -1}
-                      className={`room-nav-tab ${isActive ? 'is-active' : ''}`}
-                      data-room={entry.room}
-                      onClick={() => setSelectedRoom(entry.room)}
-                      onKeyDown={(e) => handleRoomTabKeyDown(e, index)}
-                    >
-                      {entry.room}
-                    </button>
-                  );
-                })}
-              </div>
+          {/* Clean inline room filter pills for Dec 18 */}
+          {activeDay === 'dec18' && (
+            <div className="speakers-filter-bar" role="group" aria-label="Filter Dec 18 schedule by room">
+              {DEC18_ROOM_FILTERS.map((opt) => {
+                const isActive = dec18RoomFilter === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`dark-toggle-pill ${isActive ? 'is-active' : ''}`}
+                    aria-pressed={isActive}
+                    onClick={() => setDec18RoomFilter(opt.id)}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
+          )}
 
-            <div
-              id="room-nav-panel"
-              role="tabpanel"
-              aria-labelledby={`room-tab-${activeRoomInfo.slug}`}
-              tabIndex={0}
-              className="room-nav-panel"
-              data-room={activeRoomInfo.room}
-            >
-              <div className="room-nav-info">
-                <p className="room-nav-hours tabular">{activeRoomInfo.hours}</p>
-                <h3 className="room-nav-title">{activeRoomInfo.title}</h3>
-                <p className="room-nav-purpose">{activeRoomInfo.purpose}</p>
-
-                {activeRoomInfo.codelabZone && (
-                  <div style={{ marginTop: '0.85rem' }}>
-                    <button
-                      type="button"
-                      className="btn-subtle-dark"
-                      onClick={() =>
-                        onNavigateView('codelabs', 'all', activeRoomInfo.codelabZone)
-                      }
-                    >
-                      Browse {zoneCounts[activeRoomInfo.codelabZone]} codelabs in{' '}
-                      {activeRoomInfo.codelabZone}
-                    </button>
-                  </div>
-                )}
-
-                {activeRoomInfo.room === 'Brit Cafe' && (
-                  <div style={{ marginTop: '0.85rem' }}>
-                    <button
-                      type="button"
-                      className="btn-subtle-dark"
-                      onClick={() => onNavigateView('codelabs', 'start-here', 'all')}
-                    >
-                      Open Start Here (No-Code Picks)
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {roomSessions.length > 0 ? (
-                <div className="room-nav-sessions">
-                  {roomSessions.map(({ session, slotTime }) => {
-                    const isSaved = savedIds.includes(session.id);
+          {/* Dec 5 Archive Room Navigator */}
+          {activeDay === 'dec5' && (
+            <div className="room-navigator" aria-labelledby="room-nav-heading">
+              <div className="room-nav-top">
+                <div>
+                  <h2 id="room-nav-heading" className="room-nav-heading">
+                    Dec 5 Room Navigator
+                  </h2>
+                </div>
+                <div className="room-nav-tabs" role="tablist" aria-label="Islington College rooms">
+                  {DEC5_ROOMS.map((entry, index) => {
+                    const isActive = selectedDec5Room === entry.room;
                     return (
-                      <div key={session.id} className="room-nav-session-row">
-                        <div>
-                          <p className="mono tabular room-nav-session-time">
-                            {slotTime} · {session.speaker}
-                          </p>
-                          <p className="room-nav-session-title">{session.title}</p>
-                        </div>
-                        <div className="room-nav-session-actions">
-                          <button
-                            type="button"
-                            className="btn-subtle-dark"
-                            onClick={() => onOpenSession(session, slotTime)}
-                          >
-                            Details
-                          </button>
-                          <button
-                            type="button"
-                            className={`btn-save-dark ${isSaved ? 'is-saved' : ''}`}
-                            aria-pressed={isSaved}
-                            aria-label={
-                              isSaved
-                                ? `Remove ${session.title} from My Plan`
-                                : `Save ${session.title} to My Plan`
-                            }
-                            onClick={() => onToggleSave(session.id, session.title)}
-                          >
-                            {isSaved ? (
-                              <>
-                                <Check size={15} aria-hidden="true" />
-                                <span>Saved</span>
-                              </>
-                            ) : (
-                              <>
-                                <Bookmark size={15} aria-hidden="true" />
-                                <span>Save</span>
-                              </>
-                            )}
-                          </button>
-                        </div>
-                      </div>
+                      <button
+                        key={entry.slug}
+                        ref={(el) => {
+                          roomTabRefs.current[index] = el;
+                        }}
+                        id={`room-tab-${entry.slug}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-controls="room-nav-panel"
+                        tabIndex={isActive ? 0 : -1}
+                        className={`room-nav-tab ${isActive ? 'is-active' : ''}`}
+                        data-room={entry.room}
+                        onClick={() => setSelectedDec5Room(entry.room)}
+                        onKeyDown={(e) => handleRoomTabKeyDown(e, index)}
+                      >
+                        {entry.room}
+                      </button>
                     );
                   })}
                 </div>
-              ) : (
-                activeRoomInfo.highlights && (
+              </div>
+
+              <div
+                id="room-nav-panel"
+                role="tabpanel"
+                aria-labelledby={`room-tab-${activeDec5RoomInfo.slug}`}
+                tabIndex={0}
+                className="room-nav-panel"
+                data-room={activeDec5RoomInfo.room}
+              >
+                <div className="room-nav-info">
+                  <p className="room-nav-hours tabular">{activeDec5RoomInfo.hours}</p>
+                  <h3 className="room-nav-title">{activeDec5RoomInfo.title}</h3>
+                  <p className="room-nav-purpose">{activeDec5RoomInfo.purpose}</p>
+
+                  {activeDec5RoomInfo.codelabZone && (
+                    <div style={{ marginTop: '0.85rem' }}>
+                      <button
+                        type="button"
+                        className="btn-subtle-dark"
+                        onClick={() =>
+                          onNavigateView('codelabs', 'all', activeDec5RoomInfo.codelabZone)
+                        }
+                      >
+                        Browse {zoneCounts[activeDec5RoomInfo.codelabZone]} codelabs in{' '}
+                        {activeDec5RoomInfo.codelabZone}
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {dec5RoomSessions.length > 0 ? (
                   <div className="room-nav-sessions">
-                    {activeRoomInfo.highlights.map((item) => (
-                      <div key={item.time} className="room-nav-session-row">
-                        <div>
-                          <p className="mono tabular room-nav-session-time">{item.time}</p>
-                          <p className="room-nav-session-title">{item.detail}</p>
+                    {dec5RoomSessions.map(({ session, slotTime }) => {
+                      const isSaved = savedIds.includes(session.id);
+                      return (
+                        <div key={session.id} className="room-nav-session-row">
+                          <div>
+                            <p className="mono tabular room-nav-session-time">
+                              {slotTime} · {session.speaker}
+                            </p>
+                            <p className="room-nav-session-title">{session.title}</p>
+                          </div>
+                          <div className="room-nav-session-actions">
+                            <button
+                              type="button"
+                              className="btn-subtle-dark"
+                              onClick={() => onOpenSession(session, slotTime)}
+                            >
+                              Details
+                            </button>
+                            <button
+                              type="button"
+                              className={`btn-save-dark ${isSaved ? 'is-saved' : ''}`}
+                              aria-pressed={isSaved}
+                              onClick={() => onToggleSave(session.id, session.title)}
+                            >
+                              {isSaved ? (
+                                <>
+                                  <Check size={15} aria-hidden="true" />
+                                  <span>Saved</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Bookmark size={15} aria-hidden="true" />
+                                  <span>Save</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  activeDec5RoomInfo.highlights && (
+                    <div className="room-nav-sessions">
+                      {activeDec5RoomInfo.highlights.map((item) => (
+                        <div key={item.time} className="room-nav-session-row">
+                          <div>
+                            <p className="mono tabular room-nav-session-time">{item.time}</p>
+                            <p className="room-nav-session-title">{item.detail}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )
+                )}
+              </div>
+            </div>
+          )}
+
+          <div className={`schedule-layout ${activeDay !== 'dec5' ? 'is-single-col' : ''}`}>
+            <div className="timetable-list">
+              {displaySchedule.map((slot) => {
+                const isOpsHuddle = slot.id === 'slot-huddle';
+                const singleTalk =
+                  slot.kind === 'talk' && slot.sessions && slot.sessions.length === 1
+                    ? slot.sessions[0]
+                    : null;
+
+                if (singleTalk) {
+                  const isSaved = savedIds.includes(singleTalk.id);
+                  return (
+                    <article key={slot.id} className="slot-row">
+                      <div className="slot-row-head">
+                        <div className="slot-time tabular">{slot.time}</div>
+                        <div className="dec19-talk-row">
+                          <div>
+                            <h2 className="slot-title">{singleTalk.title}</h2>
+                            <p className="slot-subtitle">
+                              <strong>{singleTalk.speaker}</strong>
+                              {singleTalk.affiliation ? ` · ${singleTalk.affiliation}` : ''}
+                            </p>
+                          </div>
+                          <div className="dec19-talk-actions">
+                            <button
+                              type="button"
+                              className="btn-subtle-dark"
+                              onClick={() => onOpenSession(singleTalk, slot.time)}
+                            >
+                              Details
+                            </button>
+                            <button
+                              type="button"
+                              className={`btn-save-dark ${isSaved ? 'is-saved' : ''}`}
+                              aria-pressed={isSaved}
+                              aria-label={
+                                isSaved
+                                  ? `Remove ${singleTalk.title} from My Plan`
+                                  : `Save ${singleTalk.title} to My Plan`
+                              }
+                              onClick={() => onToggleSave(singleTalk.id, singleTalk.title)}
+                            >
+                              {isSaved ? (
+                                <>
+                                  <Check size={15} aria-hidden="true" />
+                                  <span>Saved</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Bookmark size={15} aria-hidden="true" />
+                                  <span>Save</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
                         </div>
                       </div>
-                    ))}
-                  </div>
-                )
-              )}
-            </div>
-          </div>
-
-          {/* Single mobile Brit Cafe banner (never repeated per row) */}
-          <div className="mobile-brit-banner">
-            <img
-              src="./assets/mascot-flutter-dash.png"
-              alt=""
-              aria-hidden="true"
-              width={640}
-              height={504}
-            />
-            <div>
-              <p className="mobile-brit-title">
-                Brit Cafe — Always Open (<span className="brit-hours-nowrap tabular">10:30 AM – 4:45 PM</span>)
-              </p>
-              <p className="mobile-brit-sub">
-                Builder Zone runs continuously alongside lunch &amp; all parallel session blocks.
-              </p>
-            </div>
-          </div>
-
-          <div className="schedule-layout">
-            <div className="timetable-list">
-              {DEC5_SCHEDULE.map((slot) => {
-                const isOpsHuddle = slot.id === 'slot-huddle';
+                    </article>
+                  );
+                }
 
                 return (
                   <article
@@ -369,13 +513,14 @@ export function ScheduleView({
                           {isOpsHuddle && (
                             <span className="ops-only-label">Organizers &amp; volunteers only</span>
                           )}
+                          {slot.kind === 'partner' && (
+                            <span className="slot-partner-badge">Partner Session</span>
+                          )}
                         </div>
                         <p className="slot-subtitle">{slot.subtitle}</p>
 
-                        {slot.kind === 'keynote' && (
-                          <span className="slot-keynote-note">
-                            Room: Kumari Hall · All participants
-                          </span>
+                        {slot.room && (
+                          <span className="slot-keynote-note">{slot.room}</span>
                         )}
 
                         {slot.britCafeActive && (
@@ -387,7 +532,11 @@ export function ScheduleView({
                     </div>
 
                     {slot.sessions && (
-                      <div className="parallel-grid">
+                      <div
+                        className={`parallel-grid ${
+                          slot.sessions.length === 1 ? 'is-cols-1' : ''
+                        }`}
+                      >
                         {slot.sessions.map((session) => {
                           const isSaved = savedIds.includes(session.id);
                           return (
@@ -451,27 +600,27 @@ export function ScheduleView({
               })}
             </div>
 
-            {/* Sticky Brit Cafe Marginalia Rail on Desktop */}
-            <aside className="brit-rail" aria-label="Brit Cafe Builder Zone details">
-              <img
-                src="./assets/mascot-flutter-dash.png"
-                alt="Flutter Dash holding a coffee mug at Brit Cafe"
-                width={640}
-                height={504}
-                className="brit-rail-mascot"
-              />
-              <h2 className="brit-rail-title">Brit Cafe — Always Open</h2>
-              <p className="brit-rail-hours tabular">10:30 AM – 4:45 PM NPT</p>
-              <p className="brit-rail-copy">
-                Continuous parallel Builder Zone running during ideation, Block 1, lunch, Block 2, and afternoon networking.
-              </p>
-              <ul className="brit-rail-list">
-                <li>No-code prompt coaching with Google AI Studio &amp; Stitch</li>
-                <li>1-on-1 debugging &amp; Starter Tier setup help</li>
-                <li>Team pairing for under-18 or first-time attendees</li>
-                <li>Builder Passport stamps &amp; submission checks</li>
-              </ul>
-            </aside>
+            {activeDay === 'dec5' && (
+              <aside className="brit-rail" aria-label="Brit Cafe Builder Zone details">
+                <img
+                  src="./assets/mascot-flutter-dash.png"
+                  alt="Flutter Dash holding a coffee mug at Brit Cafe"
+                  width={640}
+                  height={504}
+                  className="brit-rail-mascot"
+                />
+                <h2 className="brit-rail-title">Brit Cafe — Always Open</h2>
+                <p className="brit-rail-hours tabular">10:30 AM – 4:45 PM NPT</p>
+                <p className="brit-rail-copy">
+                  Continuous parallel Builder Zone during Dec 5.
+                </p>
+                <ul className="brit-rail-list">
+                  <li>No-code prompt coaching in Google AI Studio &amp; Stitch</li>
+                  <li>1-on-1 debugging &amp; Starter Tier setup help</li>
+                  <li>Builder Passport stamps &amp; submission checks</li>
+                </ul>
+              </aside>
+            )}
           </div>
         </div>
       </section>

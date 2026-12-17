@@ -1,9 +1,15 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { Bookmark, Check, Copy, ExternalLink, Trash2, X } from 'lucide-react';
 import { CODELABS, VIBE_CODE_PICK } from '../data/codelabs';
-import { CONFIRMED_SPEAKERS, DEC5_SCHEDULE, VENUE_INFO } from '../data/eventData';
+import {
+  ALL_SPEAKERS,
+  DEC5_SCHEDULE,
+  DEC18_SCHEDULE,
+  DEC19_SCHEDULE,
+  VENUE_INFO,
+} from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
-import type { ScheduleSession, Speaker } from '../data/types';
+import type { EventDayId, ScheduleSession, Speaker } from '../data/types';
 import type { CodelabZoneFilter } from './CodelabsView';
 
 const FOCUSABLE_SELECTOR =
@@ -91,11 +97,18 @@ interface PlanDrawerProps {
   onNavigateView: (
     view: ViewId,
     subTab?: CodelabsSubTab,
-    zoneFilter?: CodelabZoneFilter
+    zoneFilter?: CodelabZoneFilter,
+    day?: EventDayId
   ) => void;
   copiedKey: string | null;
   onCopy: (text: string, key: string, label: string) => void;
 }
+
+const DAY_BADGE_MAP: Record<EventDayId, string> = {
+  dec18: 'Dec 18',
+  dec19: 'Dec 19',
+  dec5: 'Dec 5 Archive',
+};
 
 export function PlanDrawer({
   open,
@@ -114,9 +127,29 @@ export function PlanDrawer({
 
   if (!open) return null;
 
-  const allSessions = DEC5_SCHEDULE.flatMap((slot) =>
-    (slot.sessions ?? []).map((session) => ({ ...session, slotTime: slot.time }))
-  );
+  const allSessions = [
+    ...DEC18_SCHEDULE.flatMap((slot) =>
+      (slot.sessions ?? []).map((session) => ({
+        ...session,
+        eventDay: (session.eventDay ?? 'dec18') as EventDayId,
+        slotTime: slot.time,
+      }))
+    ),
+    ...DEC19_SCHEDULE.flatMap((slot) =>
+      (slot.sessions ?? []).map((session) => ({
+        ...session,
+        eventDay: (session.eventDay ?? 'dec19') as EventDayId,
+        slotTime: slot.time,
+      }))
+    ),
+    ...DEC5_SCHEDULE.flatMap((slot) =>
+      (slot.sessions ?? []).map((session) => ({
+        ...session,
+        eventDay: (session.eventDay ?? 'dec5') as EventDayId,
+        slotTime: slot.time,
+      }))
+    ),
+  ];
   const savedSessions = allSessions.filter((s) => savedIds.includes(s.id));
 
   const allLabs = [
@@ -133,14 +166,16 @@ export function PlanDrawer({
 
   const buildPlainTextItinerary = () => {
     const lines: string[] = [
-      'DevFest Nepal 2026 — My Buildathon Shortlist (Dec 5 Sessions & Dec 7–15 Codelabs)',
+      'DevFest Nepal 2026 — My Personal Plan (Islington College, Kathmandu)',
       'All times in NPT (UTC+05:45)',
       '',
     ];
     if (savedSessions.length > 0) {
-      lines.push('SAVED SESSIONS (DEC 5 ARCHIVE):');
+      lines.push('SAVED SESSIONS:');
       for (const s of savedSessions) {
-        lines.push(`- [${s.room} · ${s.slotTime}] ${s.title} (${s.speaker ?? 'GDG Kathmandu'})`);
+        lines.push(
+          `- [${DAY_BADGE_MAP[s.eventDay]} · ${s.room} · ${s.slotTime}] ${s.title} (${s.speaker ?? 'GDG Kathmandu'})`
+        );
       }
       lines.push('');
     }
@@ -151,7 +186,8 @@ export function PlanDrawer({
       }
       lines.push('');
     }
-    lines.push(`Submit Project (Due Dec 15): ${VENUE_INFO.gdgSubmissionFormUrl}`);
+    lines.push(`Dec 18 Registration: ${VENUE_INFO.dec18RegistrationUrl}`);
+    lines.push(`Dec 19 Registration: ${VENUE_INFO.dec19RegistrationUrl}`);
     return lines.join('\n');
   };
 
@@ -197,7 +233,7 @@ export function PlanDrawer({
           {savedIds.length === 0 ? (
             <div className="drawer-section">
               <p className="drawer-copy" style={{ marginBottom: '1.25rem' }}>
-                Nothing saved yet. Tap <strong>Save</strong> on any Dec 5 session, speaker, or codelab to keep a personal Buildathon shortlist for your Dec 15 submission.
+                Nothing saved yet. Tap <strong>Save</strong> on any Fri, Dec 18 workshop, Sat, Dec 19 main-stage talk, or self-paced codelab to build your Doomsday Buildathon &amp; DevFest itinerary.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <button
@@ -205,28 +241,28 @@ export function PlanDrawer({
                   className="btn-primary-amber"
                   onClick={() => {
                     onClose();
-                    onNavigateView('codelabs', 'start-here');
+                    onNavigateView('schedule', undefined, undefined, 'dec18');
                   }}
                 >
-                  Browse Start Here
+                  Explore Dec 18 Schedule
                 </button>
                 <button
                   type="button"
                   className="btn-ghost-light"
                   onClick={() => {
                     onClose();
-                    onNavigateView('speakers');
+                    onNavigateView('speakers', undefined, undefined, 'dec18');
                   }}
                 >
-                  Speaker Slides &amp; Repos
+                  6 Mentors &amp; Setup
                 </button>
                 <a
-                  href={VENUE_INFO.gdgSubmissionFormUrl}
+                  href={VENUE_INFO.dec18RegistrationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost-light"
                 >
-                  <span>Submit (Dec 15)</span>
+                  <span>Register (Dec 18)</span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </div>
@@ -237,14 +273,16 @@ export function PlanDrawer({
                 <div className="drawer-section">
                   <p className="drawer-label">Saved Sessions ({savedSessions.length})</p>
                   {savedSessions.map((session) => {
-                    const matchedSpeaker = CONFIRMED_SPEAKERS.find(
-                      (s) => s.sessionId === session.id || (s.name === session.speaker && s.room === session.room)
+                    const matchedSpeaker = ALL_SPEAKERS.find(
+                      (s) =>
+                        s.sessionId === session.id ||
+                        (s.name === session.speaker && s.room === session.room)
                     );
                     return (
                       <div key={session.id} className="drawer-saved-row">
                         <div>
                           <p className="mono" style={{ fontSize: '0.8125rem', color: 'var(--builder-dark)' }}>
-                            {session.room} · {session.slotTime}
+                            {DAY_BADGE_MAP[session.eventDay]} · {session.room} · {session.slotTime}
                           </p>
                           <p style={{ fontWeight: 700, marginTop: '0.2rem' }}>{session.title}</p>
                           <p className="drawer-copy" style={{ fontSize: '0.875rem' }}>
@@ -338,24 +376,23 @@ export function PlanDrawer({
                   )}
                 </button>
                 <a
-                  href={VENUE_INFO.gdgSubmissionFormUrl}
+                  href={VENUE_INFO.dec18RegistrationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost-light"
                 >
-                  <span>Submit Project (Dec 15)</span>
+                  <span>Register (Dec 18)</span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
-                <button
-                  type="button"
+                <a
+                  href={VENUE_INFO.dec19RegistrationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-ghost-light"
-                  onClick={() => {
-                    onClose();
-                    onNavigateView('credits');
-                  }}
                 >
-                  Claim $5 Credits
-                </button>
+                  <span>Register (Dec 19)</span>
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
                 <button type="button" className="btn-subtle-dark" onClick={onClearPlan}>
                   Clear saved plan
                 </button>
@@ -441,11 +478,11 @@ export function SpeakerDrawer({
             </p>
           </div>
 
-          {speaker.audienceFit === 'Developer-focused' && (
+          {speaker.eventDay === 'dec5' && speaker.audienceFit === 'Developer-focused' && (
             <div className="drawer-section">
               <p className="drawer-label">Optional Developer Stamp Path</p>
               <p className="drawer-copy">
-                Builders earn Passport stamps in Brit Cafe without coding — this session is an optional deep dive if you want to explore code-level tooling.
+                Builders earned Passport stamps in Brit Cafe without coding — this Dec 5 archive session is an optional deep dive into code-level tooling.
               </p>
             </div>
           )}
@@ -458,16 +495,27 @@ export function SpeakerDrawer({
           <div className="drawer-section">
             <p className="drawer-label">Prerequisites &amp; Prep</p>
             <p className="drawer-copy">{speaker.prerequisites}</p>
+            {speaker.setupChecklist && speaker.setupChecklist.length > 0 && (
+              <ul className="drawer-list" style={{ marginTop: '0.65rem' }}>
+                {speaker.setupChecklist.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
           </div>
 
-          <div className="drawer-section">
-            <p className="drawer-label">Builder Passport Stamp Criteria</p>
-            <ul className="drawer-list">
-              {speaker.stampCriteria.map((criterion) => (
-                <li key={criterion}>{criterion}</li>
-              ))}
-            </ul>
-          </div>
+          {speaker.eventDay === 'dec5' &&
+            speaker.stampCriteria &&
+            speaker.stampCriteria.length > 0 && (
+              <div className="drawer-section">
+                <p className="drawer-label">Builder Passport Stamp Criteria</p>
+                <ul className="drawer-list">
+                  {speaker.stampCriteria.map((criterion) => (
+                    <li key={criterion}>{criterion}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
           {speaker.resources && speaker.resources.length > 0 && (
             <div className="drawer-section">
@@ -553,8 +601,10 @@ export function SessionDrawer({
 
   const { session, slotTime } = sessionInfo;
   const isSaved = savedIds.includes(session.id);
-  const matchedSpeaker = CONFIRMED_SPEAKERS.find(
-    (s) => s.name === session.speaker && s.room === session.room
+  const matchedSpeaker = ALL_SPEAKERS.find(
+    (s) =>
+      s.sessionId === session.id ||
+      (s.name === session.speaker && s.room === session.room)
   );
 
   return (
@@ -607,8 +657,19 @@ export function SessionDrawer({
 
           {matchedSpeaker && (
             <div className="drawer-section">
-              <p className="drawer-label">Prerequisites &amp; Passport Stamp</p>
+              <p className="drawer-label">
+                {matchedSpeaker.eventDay === 'dec5'
+                  ? 'Prerequisites & Passport Stamp'
+                  : 'Prerequisites & Prep'}
+              </p>
               <p className="drawer-copy">{matchedSpeaker.prerequisites}</p>
+              {matchedSpeaker.setupChecklist && matchedSpeaker.setupChecklist.length > 0 && (
+                <ul className="drawer-list" style={{ marginTop: '0.65rem' }}>
+                  {matchedSpeaker.setupChecklist.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           )}
 
@@ -663,7 +724,7 @@ export function SessionDrawer({
                   onOpenSpeaker(matchedSpeaker);
                 }}
               >
-                Full Speaker &amp; Stamp Details
+                Full Speaker Details
               </button>
             )}
           </div>

@@ -15,6 +15,7 @@ export const VENUE_INFO = {
     'https://gdg.community.dev/events/details/google-gdg-kathmandu-presents-agents-of-change-buildathon/',
   dec18EventUrl:
     'https://gdg.community.dev/events/details/google-gdg-kathmandu-presents-doomsday-buildathon-devfest-nepal-2026/',
+  dec18RegistrationUrl: 'https://forms.gle/sdHXwnbeoUh9a2vM9',
   dec19EventUrl:
     'https://gdg.community.dev/events/details/google-gdg-kathmandu-presents-devfest-nepal-2026/',
   dec19RegistrationUrl: 'https://forms.gle/E8pidJNnysTVJfBc8',
@@ -28,7 +29,358 @@ export const VENUE_INFO = {
   cloudCreditsPosterPath: './guides/cloud-credits-walkthrough-poster.jpg',
   cloudCreditsPrimaryUrl: 'https://g.dev/credits/gdg-kathmandu-agents-of-change-2026',
   cloudCreditsGuideUrl: 'https://g.dev/ai/usecloudcredits',
+  dec18ScheduleBrochurePath: './brochures/Doomsday_Buildathon_Schedule_Brochure.png',
+  dec18SpeakersBrochurePath: './brochures/Doomsday_Buildathon_Speakers_Brochure.png',
+  dec19ScheduleBrochurePath: './brochures/DevFest_Nepal_2026_Schedule_Brochure.png',
+  dec19SpeakersBrochurePath: './brochures/DevFest_Nepal_2026_Speakers_Brochure.png',
 };
+
+export const DEC18_SCHEDULE: ScheduleSlot[] = [
+  {
+    id: 'd18-slot-reg',
+    time: '11:30 AM – 12:00 PM',
+    title: 'Registration & Company Space (Niural AI)',
+    subtitle:
+      'Arrive at Islington College for attendee check-in, badge pickup, and visit the Niural AI company space at Kumari Hall.',
+    room: 'Kumari Hall',
+    kind: 'ops',
+    britCafeActive: false,
+  },
+  {
+    id: 'd18-slot-intro',
+    time: '12:00 – 12:30 PM',
+    title: 'Introduction & Buildathon Results',
+    subtitle:
+      'Agents of Change highlight reel, community stats across Builders and Developers, and showcase kickoff in Kumari Hall.',
+    room: 'Kumari Hall',
+    kind: 'keynote',
+    britCafeActive: false,
+  },
+  {
+    id: 'd18-slot-demos',
+    time: '12:30 – 1:30 PM',
+    title: 'Live Project Demo Space',
+    subtitle:
+      'Five shortlisted Buildathon finalist teams present live demos on stage (10 minutes each) in Kumari Hall.',
+    room: 'Kumari Hall',
+    kind: 'demo',
+    britCafeActive: false,
+  },
+  {
+    id: 'd18-slot-lunch',
+    time: '1:30 – 2:30 PM',
+    title: 'Lunch Break & Community Group Photo',
+    subtitle:
+      'Refuel and gather in Kumari Hall for the official Doomsday Buildathon community group photo before afternoon mentor tracks.',
+    room: 'Kumari Hall',
+    kind: 'lunch',
+    britCafeActive: false,
+  },
+  {
+    id: 'd18-slot-block1',
+    time: '2:30 – 3:30 PM',
+    title: 'Parallel Mentor Sessions — Block 1 (45m + 15m Q&A)',
+    subtitle:
+      'Three concurrent hands-on sessions across LT-04, LT-05, and LT-06 on WebMCP, production Google ADK agents, and Lyzr Studio.',
+    kind: 'parallel-block',
+    britCafeActive: false,
+    sessions: [
+      {
+        id: 'd18-b1-lt04',
+        eventDay: 'dec18',
+        room: 'LT-04',
+        zoneName: 'Agentic Web & ADK',
+        speaker: 'Sanket Bisne',
+        affiliation: 'Sr. Enterprise AI & Cloud Engineer @ Motive | GDE in Cloud',
+        title: 'The Agent-Ready Web: Building Browser-Native AI Agents with WebMCP & Google ADK',
+        audienceTag: 'Developer',
+        summary:
+          'Expose structured web actions via WebMCP and connect browser-native workflows to Google ADK agents with clean tool contracts.',
+      },
+      {
+        id: 'd18-b1-lt05',
+        eventDay: 'dec18',
+        room: 'LT-05',
+        zoneName: 'Production AI & ADK',
+        speaker: 'Geeta Kakrani',
+        affiliation: 'Corporate AI Trainer & Technical Speaker | Google Developer Expert (AI/ML)',
+        title: 'Building a Production-Ready AI Business Analyst with Google ADK',
+        audienceTag: 'Developer',
+        summary:
+          'Design reliable analytical workflows with Google ADK — structured reasoning, tool orchestration, validation, and production readiness.',
+      },
+      {
+        id: 'd18-b1-lt06',
+        eventDay: 'dec18',
+        room: 'LT-06',
+        zoneName: 'Multi-Agent Systems',
+        speaker: 'Tarun R. Jain',
+        affiliation: 'AI & Product @ Lyzr AI | YouTube @AIwithTarun | GDE in AI',
+        title: 'Build Multi-Agent System with Lyzr Studio using Gemini',
+        audienceTag: 'Builder-friendly',
+        summary:
+          'Compose collaborating multi-agent workflows visually and programmatically in Lyzr Studio powered by current Gemini models.',
+      },
+    ],
+  },
+  {
+    id: 'd18-slot-break',
+    time: '3:30 – 3:45 PM',
+    title: 'Short Break & Room Transition',
+    subtitle:
+      '15-minute break to switch rooms between Block 1 and Block 2 workshops.',
+    kind: 'break',
+    britCafeActive: false,
+  },
+  {
+    id: 'd18-slot-block2',
+    time: '3:45 – 4:45 PM',
+    title: 'Parallel Mentor Sessions — Block 2 (45m + 15m Q&A)',
+    subtitle:
+      'Hands-on afternoon workshops across LT-04, LT-05, and LT-06 — check laptop & Gemma 4 E2B / Colab setup ahead of time.',
+    kind: 'parallel-block',
+    britCafeActive: false,
+    sessions: [
+      {
+        id: 'd18-b2-lt04',
+        eventDay: 'dec18',
+        room: 'LT-04',
+        zoneName: 'Local AI & Cost-Aware Agents',
+        speaker: 'Dhiraj Khanal',
+        affiliation: 'Head of Applied AI, Niural AI',
+        title: 'Building AI Agents When Every Cent Counts',
+        audienceTag: 'Developer',
+        summary:
+          'Run Google Gemma 4 E2B locally via Ollama (or use the included offline replay option) and learn engineering techniques that help smaller models match larger ones at low inference cost.',
+      },
+      {
+        id: 'd18-b2-lt05',
+        eventDay: 'dec18',
+        room: 'LT-05',
+        zoneName: 'Multi-Platform Flutter & AI',
+        speaker: 'Damodar Lohani',
+        affiliation: 'Platform Engineer @Appwrite | GDE in Flutter',
+        title: 'Building Multi-Platform Apps at Warp Speed with Flutter & Google Antigravity',
+        audienceTag: 'Developer',
+        summary:
+          'Accelerate cross-platform Flutter app architecture and iteration workflows using Google Antigravity and Appwrite.',
+      },
+      {
+        id: 'd18-b2-lt06',
+        eventDay: 'dec18',
+        room: 'LT-06',
+        zoneName: 'Custom Embeddings & NLP',
+        speaker: 'Rupak Raj Ghimire',
+        affiliation: 'PhD Scholar, Information & Language Processing Research Lab, KU',
+        title: 'Beyond the LLM Hype: Why and How to Build Your Own Embedding Models',
+        audienceTag: 'Developer',
+        summary:
+          'Understand when off-the-shelf embeddings fall short and train custom domain embeddings step by step in Google Colab.',
+      },
+    ],
+  },
+  {
+    id: 'd18-slot-closing',
+    time: '4:45 – 5:00 PM',
+    title: 'Townhall, Games & Closing Pizza Party',
+    subtitle:
+      'Gather back in Kumari Hall for community townhall, games, winners wrap-up, and the closing pizza party.',
+    room: 'Kumari Hall',
+    kind: 'wrap',
+    britCafeActive: false,
+  },
+];
+
+export const DEC19_SCHEDULE: ScheduleSlot[] = [
+  {
+    id: 'd19-slot-reg',
+    time: '10:00 – 10:45 AM',
+    title: 'Registration & Check-In',
+    subtitle:
+      'Doors open at Kumari Hall, Islington College. Complete attendee check-in and grab seats before the opening keynote.',
+    room: 'Kumari Hall',
+    kind: 'ops',
+    britCafeActive: false,
+  },
+  {
+    id: 'd19-slot-keynote',
+    time: '10:45 – 11:00 AM',
+    title: 'Keynote & GDG Kathmandu Introduction',
+    subtitle:
+      'Welcome address, GDG Kathmandu 2026 recap, and kickoff for Main Conference Day.',
+    room: 'Kumari Hall',
+    kind: 'keynote',
+    britCafeActive: false,
+  },
+  {
+    id: 'd19-slot-niural',
+    time: '11:00 – 11:30 AM',
+    title: 'Niural AI — Roshan Lama',
+    subtitle: 'Featured Partner Session (30 mins) on stage in Kumari Hall.',
+    room: 'Kumari Hall',
+    kind: 'partner',
+    britCafeActive: false,
+  },
+  {
+    id: 'd19-slot-damian',
+    time: '11:30 AM – 12:00 PM',
+    title: 'Main Stage Talk #1',
+    subtitle: 'Kumari Hall · Main Conference Track',
+    room: 'Kumari Hall',
+    kind: 'talk',
+    britCafeActive: false,
+    sessions: [
+      {
+        id: 'd19-damian',
+        eventDay: 'dec19',
+        room: 'Kumari Hall',
+        zoneName: 'Main Stage · Web & AI',
+        speaker: 'Damián Siré',
+        affiliation: 'Senior Frontend Engineer | GDE in Angular | Angular · TypeScript · AI agents',
+        title: 'Building an AI-Powered Game Engine for the Web',
+        audienceTag: 'All Participants',
+        summary:
+          'Architect browser-based interactive game loops and dynamic AI-driven mechanics for modern web applications.',
+      },
+    ],
+  },
+  {
+    id: 'd19-slot-arindam',
+    time: '12:00 – 12:30 PM',
+    title: 'Main Stage Talk #2',
+    subtitle: 'Kumari Hall · Main Conference Track',
+    room: 'Kumari Hall',
+    kind: 'talk',
+    britCafeActive: false,
+    sessions: [
+      {
+        id: 'd19-arindam',
+        eventDay: 'dec19',
+        room: 'Kumari Hall',
+        zoneName: 'Main Stage · Agentic AI',
+        speaker: 'Arindam Majumder',
+        affiliation: 'Co-Founder @ Studio1 | Scaling Developer-Focused Growth',
+        title: 'Fix the Harness, Not the Model: Self-Improving Agents with Harness²',
+        audienceTag: 'All Participants',
+        summary:
+          'Why evaluation harnesses, feedback loops, and structured execution matter more than swapping base models when scaling reliable agents.',
+      },
+    ],
+  },
+  {
+    id: 'd19-slot-jitendra',
+    time: '12:30 – 1:00 PM',
+    title: 'Main Stage Talk #3',
+    subtitle: 'Kumari Hall · Main Conference Track',
+    room: 'Kumari Hall',
+    kind: 'talk',
+    britCafeActive: false,
+    sessions: [
+      {
+        id: 'd19-jitendra',
+        eventDay: 'dec19',
+        room: 'Kumari Hall',
+        zoneName: 'Main Stage · Agentic SDLC',
+        speaker: 'Jitendra Gupta',
+        affiliation: 'AI Platform Engineering | Agentic AI | Enterprise AI Transformation | GDE | FinOps Evangelist',
+        title: 'Engineering the Agentic SDLC: Specs, Skills & MCP with Antigravity CLI',
+        audienceTag: 'All Participants',
+        summary:
+          'Bridge specifications, reusable SKILL modules, and Model Context Protocol (MCP) connectors in software delivery with Antigravity CLI.',
+      },
+    ],
+  },
+  {
+    id: 'd19-slot-lunch',
+    time: '1:00 – 2:30 PM',
+    title: 'Community Group Photo & Lunch Break',
+    subtitle:
+      'Official DevFest Nepal 2026 Photo Session at 1:00 PM sharp, followed by Lunch Break & hall networking until 2:30 PM.',
+    room: 'Kumari Hall',
+    kind: 'lunch',
+    britCafeActive: false,
+  },
+  {
+    id: 'd19-slot-abhishek',
+    time: '2:30 – 3:00 PM',
+    title: 'Main Stage Talk #4',
+    subtitle: 'Kumari Hall · Main Conference Track',
+    room: 'Kumari Hall',
+    kind: 'talk',
+    britCafeActive: false,
+    sessions: [
+      {
+        id: 'd19-abhishek',
+        eventDay: 'dec19',
+        room: 'Kumari Hall',
+        zoneName: 'Main Stage · Google Cloud',
+        speaker: 'Abhishek Sharma',
+        affiliation: 'Engineering@Searce Inc | GDE - Cloud',
+        title:
+          'Accelerating Enterprise Development: Building an Intelligent Self-Service Platform on Google Cloud with Google AI & Cloud Native',
+        audienceTag: 'All Participants',
+        summary:
+          'Combine Cloud Native architecture with Google AI to deliver internal self-service developer platforms with strong governance.',
+      },
+    ],
+  },
+  {
+    id: 'd19-slot-senthil',
+    time: '3:00 – 3:30 PM',
+    title: 'Main Stage Talk #5',
+    subtitle: 'Kumari Hall · Main Conference Track',
+    room: 'Kumari Hall',
+    kind: 'talk',
+    britCafeActive: false,
+    sessions: [
+      {
+        id: 'd19-senthil',
+        eventDay: 'dec19',
+        room: 'Kumari Hall',
+        zoneName: 'Main Stage · Applied Google AI',
+        speaker: 'Senthil Kumar',
+        affiliation: 'Kairos Fellow | Entrepreneur | Speaker | Technology Explorer | Mentor',
+        title: 'From "Waaah" to "Why": How I Built a Baby Cry Translator with Google AI',
+        audienceTag: 'All Participants',
+        summary:
+          'Story, multimodal audio dataset learnings, and practical engineering behind translating infant cries into actionable signals using Google AI.',
+      },
+    ],
+  },
+  {
+    id: 'd19-slot-kshitiz',
+    time: '3:30 – 4:00 PM',
+    title: 'Main Stage Talk #6',
+    subtitle: 'Kumari Hall · Main Conference Track',
+    room: 'Kumari Hall',
+    kind: 'talk',
+    britCafeActive: false,
+    sessions: [
+      {
+        id: 'd19-kshitiz',
+        eventDay: 'dec19',
+        room: 'Kumari Hall',
+        zoneName: 'Main Stage · Sub-Agent Swarms',
+        speaker: 'Kshitiz Rimal',
+        affiliation: 'AI Strategist & Policy Advisor. GDE in AI/ML. Founder @ Next AI',
+        title: 'Living Code, Living Knowledge: Sub-Agent Swarms with Antigravity SDK & Gemini',
+        audienceTag: 'All Participants',
+        summary:
+          'Coordinate persistent knowledge bases and specialized sub-agent swarms using Antigravity SDK and Gemini models.',
+      },
+    ],
+  },
+  {
+    id: 'd19-slot-closing',
+    time: '4:00 – 4:30 PM',
+    title: 'Closing Remarks & a Surprise',
+    subtitle:
+      'Closing remarks, a special community surprise, and introduction to 30 Days of Building (Jan 2027).',
+    room: 'Kumari Hall',
+    kind: 'wrap',
+    britCafeActive: false,
+  },
+];
 
 export const DEC5_SCHEDULE: ScheduleSlot[] = [
   {
@@ -83,6 +435,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     sessions: [
       {
         id: 'b1-lt04',
+        eventDay: 'dec5',
         room: 'LT-04',
         zoneName: 'Agentic AI & Developer Tooling',
         speaker: 'Siman Giri',
@@ -93,6 +446,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
       },
       {
         id: 'b1-lt05',
+        eventDay: 'dec5',
         room: 'LT-05',
         zoneName: 'AI on Cloud & Product Engineering',
         speaker: 'Vo Tu Duc',
@@ -103,6 +457,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
       },
       {
         id: 'b1-sr07',
+        eventDay: 'dec5',
         room: 'SR-07',
         zoneName: 'Web, Mobile & Applied AI',
         speaker: 'Akansha Jain',
@@ -131,6 +486,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
     sessions: [
       {
         id: 'b2-lt04',
+        eventDay: 'dec5',
         room: 'LT-04',
         zoneName: 'Agentic AI & Developer Tooling',
         speaker: 'Aatiz Ghimire',
@@ -141,6 +497,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
       },
       {
         id: 'b2-lt05',
+        eventDay: 'dec5',
         room: 'LT-05',
         zoneName: 'AI on Cloud & Product Engineering',
         speaker: 'Rashika Karki',
@@ -151,6 +508,7 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
       },
       {
         id: 'b2-sr07',
+        eventDay: 'dec5',
         room: 'SR-07',
         zoneName: 'Web, Mobile & Applied AI',
         speaker: 'Simar Preet Singh',
@@ -196,9 +554,259 @@ export const DEC5_SCHEDULE: ScheduleSlot[] = [
   },
 ];
 
+export const DEC18_SPEAKERS: Speaker[] = [
+  {
+    id: 'sanket-bisne',
+    eventDay: 'dec18',
+    sessionId: 'd18-b1-lt04',
+    name: 'Sanket Bisne',
+    affiliation: 'Sr. Enterprise AI & Cloud Engineer @ Motive | GDE in Cloud',
+    linkedinUrl: 'https://www.linkedin.com/in/sanketbisne/',
+    block: 'Session Block 1 (2:30–3:30 PM NPT)',
+    slotTime: '2:30 – 3:30 PM NPT',
+    room: 'LT-04',
+    zoneName: 'Agentic Web & ADK',
+    topic: 'The Agent-Ready Web: Building Browser-Native AI Agents with WebMCP & Google ADK',
+    audienceFit: 'Developer-focused',
+    plainEnglishSummary:
+      'Turn modern web apps into clean, agent-ready surfaces using WebMCP and Google ADK so browser agents interact with real structured tools rather than fragile DOM scraping.',
+    developerTakeaway:
+      'Walks through browser-native tool declarations with WebMCP, wiring tool schemas into Google ADK agents, and handling state and permission boundaries in web workflows.',
+    prerequisites: 'Bring a laptop with Chrome and basic web/JavaScript or Python familiarity.',
+  },
+  {
+    id: 'geeta-kakrani',
+    eventDay: 'dec18',
+    sessionId: 'd18-b1-lt05',
+    name: 'Geeta Kakrani',
+    affiliation: 'Corporate AI Trainer & Technical Speaker | Google Developer Expert (AI/ML)',
+    linkedinUrl: 'https://www.linkedin.com/in/geetakakrani/',
+    block: 'Session Block 1 (2:30–3:30 PM NPT)',
+    slotTime: '2:30 – 3:30 PM NPT',
+    room: 'LT-05',
+    zoneName: 'Production AI & ADK',
+    topic: 'Building a Production-Ready AI Business Analyst with Google ADK',
+    audienceFit: 'Developer-focused',
+    plainEnglishSummary:
+      'Design an AI Business Analyst agent with Google ADK that moves beyond toy notebooks into reliable, structured analytical workflows.',
+    developerTakeaway:
+      'Covers multi-step tool orchestration, data querying contracts, guardrails against hallucinated metrics, and production deployment patterns with Google ADK.',
+    prerequisites: 'Basic Python familiarity and a laptop to follow along with Google ADK workflows.',
+  },
+  {
+    id: 'tarun-r-jain',
+    eventDay: 'dec18',
+    sessionId: 'd18-b1-lt06',
+    name: 'Tarun R. Jain',
+    affiliation: 'AI & Product @ Lyzr AI | YouTube @AIwithTarun | GDE in AI',
+    linkedinUrl: 'https://www.linkedin.com/in/jaintarun75/',
+    block: 'Session Block 1 (2:30–3:30 PM NPT)',
+    slotTime: '2:30 – 3:30 PM NPT',
+    room: 'LT-06',
+    zoneName: 'Multi-Agent Systems',
+    topic: 'Build Multi-Agent System with Lyzr Studio using Gemini',
+    audienceFit: 'Builder-friendly + Developer',
+    plainEnglishSummary:
+      'Assemble cooperating AI agents — research, synthesis, and execution — in Lyzr Studio backed by current Gemini models.',
+    developerTakeaway:
+      'Demonstrates agent role decomposition, memory sharing, tool handoffs, and pinning current Gemini 4 / Gemini 3.8 Flash model IDs in Lyzr Studio.',
+    prerequisites: 'Laptop with a modern web browser; accessible to both Builders and Developers.',
+  },
+  {
+    id: 'dhiraj-khanal',
+    eventDay: 'dec18',
+    sessionId: 'd18-b2-lt04',
+    name: 'Dhiraj Khanal',
+    affiliation: 'Head of Applied AI, Niural AI',
+    linkedinUrl: 'https://www.linkedin.com/in/dhiraj-khanal/',
+    block: 'Session Block 2 (3:45–4:45 PM NPT)',
+    slotTime: '3:45 – 4:45 PM NPT',
+    room: 'LT-04',
+    zoneName: 'Local AI & Cost-Aware Agents',
+    topic: 'Building AI Agents When Every Cent Counts',
+    audienceFit: 'Developer-focused',
+    plainEnglishSummary:
+      "Explore how to build reliable AI agents while keeping inference costs low — working with Google's Gemma running locally on your laptop and seeing how engineering improvements around a model help a smaller model match a larger one on the same tasks.",
+    developerTakeaway:
+      'Hands-on workshop with source code and materials publicly available on GitHub. Features local Gemma 4 E2B execution via Ollama plus an offline replay option for lower-spec laptops — zero paid accounts or API keys required.',
+    prerequisites:
+      '8 GB RAM+, ~6 GB free disk space, Python 3.9+, Ollama, a web browser, and Gemma 4 E2B (4.6 GB download). Offline replay option included for less powerful laptops — no paid accounts or API keys required.',
+    setupChecklist: [
+      '8 GB RAM or more',
+      'Approximately 6 GB of free disk space',
+      'Python 3.9+, Ollama, and a web browser',
+      'Gemma 4 E2B (4.6 GB model download)',
+      'Offline replay option included for lower-spec laptops — no paid accounts or API keys required',
+    ],
+  },
+  {
+    id: 'damodar-lohani',
+    eventDay: 'dec18',
+    sessionId: 'd18-b2-lt05',
+    name: 'Damodar Lohani',
+    affiliation: 'Platform Engineer @Appwrite | GDE in Flutter',
+    linkedinUrl: 'https://www.linkedin.com/in/lohanidamodar/',
+    block: 'Session Block 2 (3:45–4:45 PM NPT)',
+    slotTime: '3:45 – 4:45 PM NPT',
+    room: 'LT-05',
+    zoneName: 'Multi-Platform Flutter & AI',
+    topic: 'Building Multi-Platform Apps at Warp Speed with Flutter & Google Antigravity',
+    audienceFit: 'Developer-focused',
+    plainEnglishSummary:
+      'Ship cross-platform Flutter apps faster by pairing agentic workflows in Google Antigravity with backend services.',
+    developerTakeaway:
+      'Covers rapid UI/state scaffolding, multi-target Flutter structure, and integrating backend auth/data workflows with Google Antigravity.',
+    prerequisites: 'Laptop with Flutter SDK installed (or ready to follow live architecture walkthrough).',
+  },
+  {
+    id: 'rupak-raj-ghimire',
+    eventDay: 'dec18',
+    sessionId: 'd18-b2-lt06',
+    name: 'Rupak Raj Ghimire',
+    affiliation: 'PhD Scholar, Information & Language Processing Research Lab, KU',
+    linkedinUrl: 'https://www.linkedin.com/in/rughimire/',
+    block: 'Session Block 2 (3:45–4:45 PM NPT)',
+    slotTime: '3:45 – 4:45 PM NPT',
+    room: 'LT-06',
+    zoneName: 'Custom Embeddings & NLP',
+    topic: 'Beyond the LLM Hype: Why and How to Build Your Own Embedding Models',
+    audienceFit: 'Developer-focused',
+    plainEnglishSummary:
+      'Understand when generic embeddings miss local or domain nuances and walk through training your own specialized embedding model.',
+    developerTakeaway:
+      'Hands-on Colab notebook covering contrastive training pairs, domain retrieval benchmarks, and lightweight fine-tuning vs. off-the-shelf vectors.',
+    prerequisites:
+      'Basic Python and Pandas familiarity, plus a laptop and Google account for Google Colab.',
+    setupChecklist: [
+      'Basic Python & Pandas familiarity',
+      'Laptop with a web browser',
+      'Google account ready for Google Colab',
+    ],
+  },
+];
+
+export const DEC19_SPEAKERS: Speaker[] = [
+  {
+    id: 'damian-sire',
+    eventDay: 'dec19',
+    sessionId: 'd19-damian',
+    name: 'Damián Siré',
+    affiliation: 'Senior Frontend Engineer | GDE in Angular | Angular · TypeScript · AI agents',
+    linkedinUrl: 'https://www.linkedin.com/in/damiansire',
+    block: '11:30 AM – 12:00 PM NPT',
+    slotTime: '11:30 AM – 12:00 PM NPT',
+    room: 'Kumari Hall',
+    zoneName: 'Main Stage · Web & AI',
+    topic: 'Building an AI-Powered Game Engine for the Web',
+    audienceFit: 'Builder-friendly + Developer',
+    plainEnglishSummary:
+      'See how modern web APIs, TypeScript, and AI agents come together to power interactive game worlds and adaptive mechanics directly in the browser.',
+    developerTakeaway:
+      'Explores real-time browser rendering loops, structured agent state updates without frame drops, and TypeScript architecture for AI-driven web experiences.',
+    prerequisites: 'Main Conference Stage (Kumari Hall) — no prior setup required.',
+  },
+  {
+    id: 'arindam-majumder',
+    eventDay: 'dec19',
+    sessionId: 'd19-arindam',
+    name: 'Arindam Majumder',
+    affiliation: 'Co-Founder @ Studio1 | Scaling Developer-Focused Growth',
+    linkedinUrl: 'https://www.linkedin.com/in/arindam2004/',
+    block: '12:00 – 12:30 PM NPT',
+    slotTime: '12:00 – 12:30 PM NPT',
+    room: 'Kumari Hall',
+    zoneName: 'Main Stage · Agentic AI',
+    topic: 'Fix the Harness, Not the Model: Self-Improving Agents with Harness²',
+    audienceFit: 'Developer-focused',
+    plainEnglishSummary:
+      'Learn why upgrading the evaluation harness and retry feedback loop around your AI agent often beats switching to a bigger model.',
+    developerTakeaway:
+      'Breaks down Harness² patterns: automated failure capture, deterministic verifier loops, and self-improving prompt/tool harnesses for production AI.',
+    prerequisites: 'Main Conference Stage (Kumari Hall) — no prior setup required.',
+  },
+  {
+    id: 'jitendra-gupta',
+    eventDay: 'dec19',
+    sessionId: 'd19-jitendra',
+    name: 'Jitendra Gupta',
+    affiliation: 'AI Platform Engineering | Agentic AI | Enterprise AI Transformation | GDE | FinOps Evangelist',
+    linkedinUrl: 'https://www.linkedin.com/in/jitu028/',
+    block: '12:30 – 1:00 PM NPT',
+    slotTime: '12:30 – 1:00 PM NPT',
+    room: 'Kumari Hall',
+    zoneName: 'Main Stage · Agentic SDLC',
+    topic: 'Engineering the Agentic SDLC: Specs, Skills & MCP with Antigravity CLI',
+    audienceFit: 'Developer-focused',
+    plainEnglishSummary:
+      'Discover how teams structure specs, reusable instruction skills, and MCP tool integrations so coding agents ship reliable software end to end.',
+    developerTakeaway:
+      'Demonstrates specification-driven engineering, portable SKILL playbooks, and Model Context Protocol workflows powered by Antigravity CLI.',
+    prerequisites: 'Main Conference Stage (Kumari Hall) — no prior setup required.',
+  },
+  {
+    id: 'abhishek-sharma',
+    eventDay: 'dec19',
+    sessionId: 'd19-abhishek',
+    name: 'Abhishek Sharma',
+    affiliation: 'Engineering@Searce Inc | GDE - Cloud',
+    linkedinUrl: 'https://www.linkedin.com/in/acloudpotato/',
+    block: '2:30 – 3:00 PM NPT',
+    slotTime: '2:30 – 3:00 PM NPT',
+    room: 'Kumari Hall',
+    zoneName: 'Main Stage · Google Cloud',
+    topic:
+      'Accelerating Enterprise Development: Building an Intelligent Self-Service Platform on Google Cloud with Google AI & Cloud Native',
+    audienceFit: 'Developer-focused',
+    plainEnglishSummary:
+      'Explore how internal developer platforms on Google Cloud pair Cloud Native tooling with Google AI so engineering teams ship safely at scale.',
+    developerTakeaway:
+      'Walks through golden-path provisioning, automated guardrails, IAM boundaries, and conversational self-service workflows on Google Cloud.',
+    prerequisites: 'Main Conference Stage (Kumari Hall) — no prior setup required.',
+  },
+  {
+    id: 'senthil-kumar',
+    eventDay: 'dec19',
+    sessionId: 'd19-senthil',
+    name: 'Senthil Kumar',
+    affiliation: 'Kairos Fellow | Entrepreneur | Speaker | Technology Explorer | Mentor',
+    linkedinUrl: 'https://in.linkedin.com/in/senthilkumar-murugesan',
+    block: '3:00 – 3:30 PM NPT',
+    slotTime: '3:00 – 3:30 PM NPT',
+    room: 'Kumari Hall',
+    zoneName: 'Main Stage · Applied Google AI',
+    topic: 'From "Waaah" to "Why": How I Built a Baby Cry Translator with Google AI',
+    audienceFit: 'Builder-friendly + Developer',
+    plainEnglishSummary:
+      'An inspiring build story showing how real-world audio signals, empathy, and Google AI come together to solve a human problem for parents.',
+    developerTakeaway:
+      'Covers multimodal audio feature extraction, labeling real-world datasets, confidence thresholds, and shipping practical consumer AI interfaces.',
+    prerequisites: 'Main Conference Stage (Kumari Hall) — welcoming to both Builders & Developers.',
+  },
+  {
+    id: 'kshitiz-rimal',
+    eventDay: 'dec19',
+    sessionId: 'd19-kshitiz',
+    name: 'Kshitiz Rimal',
+    affiliation: 'AI Strategist & Policy Advisor. GDE in AI/ML. Founder @ Next AI',
+    linkedinUrl: 'https://www.linkedin.com/in/kshitiz-rimal/',
+    block: '3:30 – 4:00 PM NPT',
+    slotTime: '3:30 – 4:00 PM NPT',
+    room: 'Kumari Hall',
+    zoneName: 'Main Stage · Sub-Agent Swarms',
+    topic: 'Living Code, Living Knowledge: Sub-Agent Swarms with Antigravity SDK & Gemini',
+    audienceFit: 'Developer-focused',
+    plainEnglishSummary:
+      'Explore how specialized AI sub-agents work together as a swarm to keep both codebases and technical documentation continuously aligned.',
+    developerTakeaway:
+      'Architectural deep dive into orchestrating parallel sub-agent swarms, shared context memory, and verification loops with Antigravity SDK & Gemini.',
+    prerequisites: 'Main Conference Stage (Kumari Hall) — no prior setup required.',
+  },
+];
+
 export const CONFIRMED_SPEAKERS: Speaker[] = [
   {
     id: 'siman-giri',
+    eventDay: 'dec5',
     sessionId: 'b1-lt04',
     name: 'Siman Giri',
     linkedinUrl: 'https://www.linkedin.com/in/siman-giri-24b9739a/',
@@ -218,6 +826,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'vo-tu-duc',
+    eventDay: 'dec5',
     sessionId: 'b1-lt05',
     name: 'Vo Tu Duc',
     affiliation: 'GDE — Intrepid, VinUni, Zoi, edga.io, contentdrive.app, AC2F',
@@ -264,6 +873,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'akansha-jain',
+    eventDay: 'dec5',
     sessionId: 'b1-sr07',
     name: 'Akansha Jain',
     linkedinUrl: 'https://www.linkedin.com/in/akansha-jain-2001/',
@@ -296,6 +906,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'aatiz-ghimire',
+    eventDay: 'dec5',
     sessionId: 'b2-lt04',
     name: 'Aatiz Ghimire',
     affiliation: 'Faculty, Presidential Graduate School · Westcliff University',
@@ -330,6 +941,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'rashika-karki',
+    eventDay: 'dec5',
     sessionId: 'b2-lt05',
     name: 'Rashika Karki',
     linkedinUrl: 'https://www.linkedin.com/in/rashikakarki/',
@@ -356,6 +968,7 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
   },
   {
     id: 'simar-preet-singh',
+    eventDay: 'dec5',
     sessionId: 'b2-sr07',
     name: 'Simar Preet Singh',
     affiliation: 'Be Programming Nerd · GDG Jalandhar',
@@ -403,6 +1016,12 @@ export const CONFIRMED_SPEAKERS: Speaker[] = [
       'Finish your chosen track—Track A (No-Code Phone), Track B (TypeScript Skill), or Track C (Offline Phone)—and demonstrate it to the facilitator.',
     ],
   },
+];
+
+export const ALL_SPEAKERS: Speaker[] = [
+  ...DEC18_SPEAKERS,
+  ...DEC19_SPEAKERS,
+  ...CONFIRMED_SPEAKERS,
 ];
 
 export const MODEL_MIGRATION_DATA = {
@@ -490,10 +1109,11 @@ export const HANDBOOK_USE_CASES = [
 
 export const SUBMISSION_MILESTONES = [
   { date: 'Dec 5 · Completed', activity: 'In-person Buildathon wrapped at Islington College (Kumari Hall, LT-04/05/SR-07 & Brit Cafe).' },
-  { date: 'Dec 5 · 8:00 PM (Closed)', activity: 'MLH Hack Day same-day submission window closed via MLH OrganizerHQ.' },
-  { date: 'Dec 15 · Open Now', activity: 'GDG Kathmandu Project Submission Deadline — submit 1 entry per team (AI Studio or deployed link) while using daily $5 Cloud credits.' },
-  { date: 'Dec 17', activity: 'Announcement of shortlisted Doomsday Buildathon finalists.' },
-  { date: 'Dec 18', activity: 'Finalists live presentation (Doomsday Buildathon) & winners announcement.' },
+  { date: 'Dec 5 · Closed', activity: 'MLH Hack Day same-day submission window closed via MLH OrganizerHQ.' },
+  { date: 'Dec 15 · Closed', activity: 'GDG Kathmandu 10-day project submission window & daily $5 Cloud credit links (Dec 7–15) concluded.' },
+  { date: 'Dec 17 · Completed', activity: 'Five Doomsday Buildathon Demo Space finalists shortlisted and notified.' },
+  { date: 'Dec 18 · Up Next', activity: 'Doomsday Buildathon live project demos (5 shortlisted teams), 6 mentor sessions & closing pizza party.' },
+  { date: 'Dec 19 · Main Day', activity: 'DevFest Nepal 2026 main conference day at Kumari Hall (10:00 AM – 4:30 PM NPT).' },
 ];
 
 export const OFFICIAL_BADGES = [
@@ -529,7 +1149,7 @@ export const EVENT_ARC: EventMilestone[] = [
     venue: 'Online',
     scale: 'Technical Workshop',
     scope:
-      'Sajeetharan Sinnathurai (Principal PM, Microsoft) — Beyond AI-Assisted Coding: Understanding and Building AI Agents.',
+      'Sajeetharan Sinnathurai — Beyond AI-Assisted Coding: Understanding and Building AI Agents.',
     links: [
       {
         label: 'Event Listing',
@@ -549,7 +1169,7 @@ export const EVENT_ARC: EventMilestone[] = [
     venue: 'Online',
     scale: 'Technical Workshop',
     scope:
-      'Tarun Jain (Founding Engineer, Kaivid Labs) — What an Ontology Does for Agent Memory (Cognee memory graphs).',
+      'Tarun Jain — What an Ontology Does for Agent Memory (Cognee memory graphs).',
     links: [
       {
         label: 'Event Listing',
@@ -573,7 +1193,7 @@ export const EVENT_ARC: EventMilestone[] = [
     venue: 'Islington College, Kathmandu',
     scale: '300 participants · 4 parallel tracks',
     scope:
-      'In-person build day wrapped across LT-04, LT-05, SR-07 & Brit Cafe. Online building continues with daily $5 Cloud credits (Dec 7–15) — project submissions stay open through Dec 15.',
+      'In-person build day across LT-04, LT-05, SR-07 & Brit Cafe, plus 10-day online sprint.',
     isCurrentFocus: false,
     links: [
       {
@@ -588,14 +1208,14 @@ export const EVENT_ARC: EventMilestone[] = [
     time: '11:30 AM–5:00 PM NPT',
     title: 'Doomsday Buildathon: DevFest Nepal 2026',
     venue: 'Islington College, Kathmandu',
-    scale: '151 participants · 3 tracks · Dec 17 finalists → Dec 18 winners',
+    scale: '151 participants · Kumari Hall + LT-04, LT-05, LT-06',
     scope:
-      'Next milestone: submit your Buildathon project by Dec 15. Finalists announced Dec 17 and present live Dec 18 (5 selected live demos + winners announcement), technical sessions, and pizza party.',
+      'Buildathon results, 5 shortlisted Demo Space live pitches, Niural AI space, 6 mentor workshops & pizza party.',
     isCurrentFocus: true,
     links: [
       {
-        label: 'Submit Project (Due Dec 15)',
-        url: VENUE_INFO.gdgSubmissionFormUrl,
+        label: 'Dec 18 Registration Form',
+        url: VENUE_INFO.dec18RegistrationUrl,
       },
       {
         label: 'Official Event Page',
@@ -606,20 +1226,21 @@ export const EVENT_ARC: EventMilestone[] = [
   {
     step: 5,
     date: 'Sat, Dec 19, 2026',
-    time: '9:00 AM–5:00 PM NPT',
-    title: 'DevFest Nepal 2026 — Main Festival',
-    venue: 'Islington College, Kamal Margha, Kathmandu',
+    time: '10:00 AM–4:30 PM NPT',
+    title: 'DevFest Nepal 2026 — Main Conference Day',
+    venue: 'Kumari Hall, Islington College, Kathmandu',
     scale: '350 participants · 1 main track',
     scope:
-      'Main conference bringing Builders & Developers together for keynotes, talks, lightning sessions, panel discussion, and Community Dinner / AfterParty. Separate registration required.',
+      'Single-track main conference at Kumari Hall for Builders & Developers (separate registration required).',
+    isCurrentFocus: false,
     links: [
-      {
-        label: 'Conference Page',
-        url: VENUE_INFO.dec19EventUrl,
-      },
       {
         label: 'Dec 19 Registration Form',
         url: VENUE_INFO.dec19RegistrationUrl,
+      },
+      {
+        label: 'Conference Page',
+        url: VENUE_INFO.dec19EventUrl,
       },
     ],
   },
@@ -629,7 +1250,7 @@ export const EVENT_ARC: EventMilestone[] = [
     title: '30 Days of Building / Learning',
     venue: 'Islington College / Online Discord',
     scale: 'Community Series',
-    scope: 'Weekly project building push with Google Skills, biweekly Discord sessions, and Builder Stories.',
+    scope: 'Weekly project sprints with Google Skills, biweekly Discord sessions, and Builder Stories.',
     links: [
       {
         label: 'GDG Kathmandu Chapter',
@@ -732,6 +1353,59 @@ export const SPONSORS_AND_PARTNERS: SponsorTierGroup[] = [
         logoSrc: './assets/partners/ing.png',
         logoWidth: 384,
         logoHeight: 236,
+      },
+    ],
+  },
+];
+
+export interface EventBenefitGroup {
+  id: 'dec18-benefits' | 'dec19-benefits';
+  eventTitle: string;
+  dateLabel: string;
+  links: {
+    id: string;
+    label: string;
+    slug: string;
+    url: string;
+  }[];
+}
+
+export const EVENT_BENEFIT_LINKS: EventBenefitGroup[] = [
+  {
+    id: 'dec18-benefits',
+    eventTitle: 'Doomsday Buildathon',
+    dateLabel: 'Fri, Dec 18',
+    links: [
+      {
+        id: 'benefit-dec18-1',
+        label: 'Claim Link 1',
+        slug: 'gdg-kathmandu-doomsday-buildathon-2026',
+        url: 'https://me.developers.google.com/benefits/claim/gdg-kathmandu-doomsday-buildathon-2026',
+      },
+      {
+        id: 'benefit-dec18-2',
+        label: 'Claim Link 2',
+        slug: 'gdg-kathmandu-doomsday-buildathon-2',
+        url: 'https://me.developers.google.com/benefits/claim/gdg-kathmandu-doomsday-buildathon-2',
+      },
+    ],
+  },
+  {
+    id: 'dec19-benefits',
+    eventTitle: 'DevFest Nepal 2026',
+    dateLabel: 'Sat, Dec 19',
+    links: [
+      {
+        id: 'benefit-dec19-1',
+        label: 'Claim Link 1',
+        slug: 'gdg-kathmandu-devfest-nepal-2026',
+        url: 'https://me.developers.google.com/benefits/claim/gdg-kathmandu-devfest-nepal-2026',
+      },
+      {
+        id: 'benefit-dec19-2',
+        label: 'Claim Link 2',
+        slug: 'gdg-kathmandu-devfest-nepal-2026-2',
+        url: 'https://me.developers.google.com/benefits/claim/gdg-kathmandu-devfest-nepal-2026-2',
       },
     ],
   },

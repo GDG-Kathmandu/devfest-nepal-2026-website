@@ -1,9 +1,16 @@
 import { ExternalLink, MapPin } from 'lucide-react';
 import { PUBLIC_ORGANIZERS, VENUE_INFO } from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
+import type { EventDayId } from '../data/types';
+import type { CodelabZoneFilter } from './CodelabsView';
 
 interface SiteFooterProps {
-  onNavigateView: (view: ViewId, subTab?: CodelabsSubTab) => void;
+  onNavigateView: (
+    view: ViewId,
+    subTab?: CodelabsSubTab,
+    zoneFilter?: CodelabZoneFilter,
+    day?: EventDayId
+  ) => void;
 }
 
 export function SiteFooter({ onNavigateView }: SiteFooterProps) {
@@ -38,12 +45,21 @@ export function SiteFooter({ onNavigateView }: SiteFooterProps) {
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
                 <a
-                  href={VENUE_INFO.gdgSubmissionFormUrl}
+                  href={VENUE_INFO.dec18RegistrationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-link-light"
                 >
-                  <span>Submit Project (Due Dec 15)</span>
+                  <span>Register: Dec 18 Doomsday</span>
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
+                <a
+                  href={VENUE_INFO.dec19RegistrationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link-light"
+                >
+                  <span>Register: Dec 19 DevFest</span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </div>
@@ -53,16 +69,16 @@ export function SiteFooter({ onNavigateView }: SiteFooterProps) {
                 <button
                   type="button"
                   className="inline-text-action"
-                  onClick={() => onNavigateView('credits')}
+                  onClick={() => onNavigateView('schedule', undefined, undefined, 'dec18')}
                 >
-                  Daily $5 Credits
+                  Dec 18 Schedule
                 </button>
                 <button
                   type="button"
                   className="inline-text-action"
-                  onClick={() => onNavigateView('speakers')}
+                  onClick={() => onNavigateView('speakers', undefined, undefined, 'dec18')}
                 >
-                  Speaker Slides &amp; Repos
+                  Dec 18 Mentors &amp; Setup
                 </button>
                 <button
                   type="button"
@@ -74,16 +90,16 @@ export function SiteFooter({ onNavigateView }: SiteFooterProps) {
                 <button
                   type="button"
                   className="inline-text-action"
-                  onClick={() => onNavigateView('schedule')}
+                  onClick={() => onNavigateView('guide')}
                 >
-                  Dec 5 Schedule Archive
+                  Setup Guide &amp; Badges
                 </button>
                 <button
                   type="button"
                   className="inline-text-action"
-                  onClick={() => onNavigateView('guide')}
+                  onClick={() => onNavigateView('credits')}
                 >
-                  Guide, Video &amp; Badges
+                  Cloud Credits Archive
                 </button>
               </nav>
             </div>

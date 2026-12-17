@@ -9,6 +9,7 @@ import {
   VIBE_CODE_PICK,
 } from '../data/codelabs';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
+import type { EventDayId } from '../data/types';
 
 export type CodelabZoneFilter = 'all' | 'LT-04' | 'LT-05' | 'SR-07';
 type AudienceFilter = 'all' | 'builder' | 'developer';
@@ -26,7 +27,8 @@ interface CodelabsViewProps {
   onNavigateView: (
     view: ViewId,
     subTab?: CodelabsSubTab,
-    zoneFilter?: CodelabZoneFilter
+    zoneFilter?: CodelabZoneFilter,
+    day?: EventDayId
   ) => void;
 }
 
@@ -203,14 +205,14 @@ export function CodelabsView({
 
               <div className="codelabs-inline-callout">
                 <span>
-                  Need Google Cloud credits for these labs? Claim today&apos;s <strong className="tabular">$5</strong> link before <span className="tabular">Dec 15</span>.
+                  Self-paced practice for <strong>Dec 18 &amp; 19</strong> and <strong>30 Days of Building (Jan 2027)</strong> — browser picks need zero installs.
                 </span>
                 <button
                   type="button"
                   className="inline-text-action"
-                  onClick={() => onNavigateView('credits')}
+                  onClick={() => onNavigateView('speakers', undefined, undefined, 'dec18')}
                 >
-                  Claim today&apos;s $5 credits →
+                  Check Dec 18 Workshop Setup →
                 </button>
               </div>
 
@@ -460,14 +462,14 @@ export function CodelabsView({
               {creditsOnly && (
                 <div className="codelabs-inline-callout">
                   <span>
-                    Showing Cloud Credits labs — claim your active <strong className="tabular">$5</strong> link (<span className="tabular">Dec 7–15</span>) before starting.
+                    Showing Cloud Credits labs — note that the Dec 7–15 $5 claim windows have concluded; most labs can still run on Cloud Starter Tier or local Gemma / AI Studio free tier.
                   </span>
                   <button
                     type="button"
                     className="inline-text-action"
                     onClick={() => onNavigateView('credits')}
                   >
-                    Open Daily $5 Credits →
+                    View Credits Archive →
                   </button>
                 </div>
               )}
@@ -588,7 +590,7 @@ export function CodelabsView({
               <div style={{ marginBottom: '1.75rem' }}>
                 <h2 className="sub-section-heading">6 Local Nepal &amp; Campus Starter Prompts</h2>
                 <p style={{ color: 'var(--text-light-secondary)', maxWidth: '64ch' }}>
-                  Copy any prompt directly into Google AI Studio or Antigravity to generate a working first demo as you prepare for Dec 15.
+                  Copy any prompt directly into Google AI Studio or Antigravity to generate a working first demo anytime or get a head start on 30 Days of Building (Jan 2027).
                 </p>
               </div>
 
@@ -676,9 +678,9 @@ export function CodelabsView({
                 <button
                   type="button"
                   className="inline-text-action"
-                  onClick={() => onNavigateView('speakers')}
+                  onClick={() => onNavigateView('speakers', undefined, undefined, 'dec5')}
                 >
-                  Open Speakers &amp; Resources →
+                  Open Dec 5 Speakers &amp; Resources →
                 </button>
               </div>
 

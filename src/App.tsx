@@ -8,23 +8,24 @@ import { ScheduleView } from './components/ScheduleView';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { SpeakersView } from './components/SpeakersView';
-import { CONFIRMED_SPEAKERS } from './data/eventData';
+import { ALL_SPEAKERS } from './data/eventData';
 import type { CodelabsSubTab, ViewId } from './data/nav';
-import type { ScheduleSession, Speaker } from './data/types';
+import type { EventDayId, ScheduleSession, Speaker } from './data/types';
 
 const PLAN_STORAGE_KEY = 'devfest-nepal-2026-plan';
 
 const VALID_VIEWS: ViewId[] = ['overview', 'schedule', 'speakers', 'codelabs', 'credits', 'guide'];
+const VALID_DAYS: EventDayId[] = ['dec18', 'dec19', 'dec5'];
 const VALID_SUB_TABS: CodelabsSubTab[] = ['start-here', 'all', 'prompts', 'recipes-decks'];
 const VALID_ZONES: CodelabZoneFilter[] = ['all', 'LT-04', 'LT-05', 'SR-07'];
 
 const VIEW_TITLES: Record<ViewId, string> = {
-  overview: 'DevFest Nepal 2026 · Agents of Change: Buildathon | GDG Kathmandu',
-  schedule: 'Dec 5 Schedule Archive · DevFest Nepal 2026 | GDG Kathmandu',
-  speakers: 'Speakers, Slides & Repos · DevFest Nepal 2026 | GDG Kathmandu',
+  overview: 'Doomsday Buildathon (Dec 18) · DevFest Nepal 2026 | GDG Kathmandu',
+  schedule: 'Dec 18 Doomsday Schedule · DevFest Nepal 2026 | GDG Kathmandu',
+  speakers: 'Dec 18 Mentors & Workshop Setup · DevFest Nepal 2026 | GDG Kathmandu',
   codelabs: 'Codelabs, Prompts & Decks · DevFest Nepal 2026 | GDG Kathmandu',
-  credits: 'Daily $5 Google Cloud Credits (Dec 7–15) · DevFest Nepal 2026',
-  guide: 'Setup Guide, Credits Video & Badges · DevFest Nepal 2026',
+  credits: 'Cloud Credits Archive (Dec 7–15) · DevFest Nepal 2026',
+  guide: 'Dec 18 Workshop Setup, Brochures & Badges · DevFest Nepal 2026',
 };
 
 const CODELAB_SUBTAB_TITLES: Record<CodelabsSubTab, string> = {
@@ -36,6 +37,7 @@ const CODELAB_SUBTAB_TITLES: Record<CodelabsSubTab, string> = {
 
 interface UrlNavState {
   view: ViewId;
+  day: EventDayId;
   subTab: CodelabsSubTab;
   zone: CodelabZoneFilter;
   speaker: Speaker | null;
@@ -45,6 +47,7 @@ function readUrlNavState(): UrlNavState {
   try {
     const params = new URLSearchParams(window.location.search);
     const rawView = params.get('view') as ViewId | null;
+    const rawDay = params.get('day') as EventDayId | null;
     const rawTab = params.get('tab') as CodelabsSubTab | null;
     const rawZone = params.get('zone') as CodelabZoneFilter | null;
     const rawSpeaker = params.get('speaker');
@@ -57,6 +60,8 @@ function readUrlNavState(): UrlNavState {
           ? 'guide'
           : 'overview';
 
+    const day: EventDayId = rawDay && VALID_DAYS.includes(rawDay) ? rawDay : 'dec18';
+
     const subTab: CodelabsSubTab =
       rawTab && VALID_SUB_TABS.includes(rawTab) ? rawTab : 'start-here';
 
@@ -64,12 +69,12 @@ function readUrlNavState(): UrlNavState {
       rawZone && VALID_ZONES.includes(rawZone) ? rawZone : 'all';
 
     const speaker = rawSpeaker
-      ? CONFIRMED_SPEAKERS.find((s) => s.id === rawSpeaker) ?? null
+      ? ALL_SPEAKERS.find((s) => s.id === rawSpeaker) ?? null
       : null;
 
-    return { view, subTab, zone, speaker };
+    return { view, day, subTab, zone, speaker };
   } catch {
-    return { view: 'overview', subTab: 'start-here', zone: 'all', speaker: null };
+    return { view: 'overview', day: 'dec18', subTab: 'start-here', zone: 'all', speaker: null };
   }
 }
 
@@ -97,6 +102,7 @@ function getInitialSavedIds(): string[] {
 
 function buildUrl(
   view: ViewId,
+  day: EventDayId,
   subTab: CodelabsSubTab,
   zone: CodelabZoneFilter,
   speakerId: string | null,
@@ -105,6 +111,12 @@ function buildUrl(
   const url = new URL(window.location.href);
   url.searchParams.delete('role');
   url.searchParams.set('view', view);
+
+  if (view === 'schedule' || view === 'speakers') {
+    url.searchParams.set('day', day);
+  } else {
+    url.searchParams.delete('day');
+  }
 
   if (view === 'codelabs') {
     url.searchParams.set('tab', subTab);
@@ -131,6 +143,7 @@ function buildUrl(
 export function App() {
   const [initialNav] = useState<UrlNavState>(readUrlNavState);
   const [activeView, setActiveView] = useState<ViewId>(initialNav.view);
+  const [activeDay, setActiveDay] = useState<EventDayId>(initialNav.day);
   const [codelabsSubTab, setCodelabsSubTab] = useState<CodelabsSubTab>(initialNav.subTab);
   const [codelabsZoneFilter, setCodelabsZoneFilter] = useState<CodelabZoneFilter>(initialNav.zone);
   const [savedIds, setSavedIds] = useState<string[]>(getInitialSavedIds);
@@ -161,6 +174,7 @@ export function App() {
     try {
       const normalizedUrl = buildUrl(
         initialNav.view,
+        initialNav.day,
         initialNav.subTab,
         initialNav.zone,
         initialNav.speaker?.id ?? null,
@@ -185,6 +199,7 @@ export function App() {
     const handlePopState = () => {
       const next = readUrlNavState();
       setActiveView(next.view);
+      setActiveDay(next.day);
       setCodelabsSubTab(next.subTab);
       setCodelabsZoneFilter(next.zone);
       setSelectedSpeaker(next.speaker);
@@ -212,13 +227,14 @@ export function App() {
   const pushHistory = useCallback(
     (
       view: ViewId,
+      day: EventDayId,
       subTab: CodelabsSubTab,
       zone: CodelabZoneFilter,
       speakerId: string | null,
       hash = ''
     ) => {
       try {
-        const nextUrl = buildUrl(view, subTab, zone, speakerId, hash);
+        const nextUrl = buildUrl(view, day, subTab, zone, speakerId, hash);
         if (nextUrl !== window.location.href) {
           window.history.pushState(null, '', nextUrl);
         }
@@ -230,42 +246,66 @@ export function App() {
   );
 
   const handleNavigateView = useCallback(
-    (view: ViewId, subTab?: CodelabsSubTab, zoneFilter?: CodelabZoneFilter) => {
+    (
+      view: ViewId,
+      subTab?: CodelabsSubTab,
+      zoneFilter?: CodelabZoneFilter,
+      day?: EventDayId
+    ) => {
       const nextSubTab = subTab ?? codelabsSubTab;
       const nextZone = zoneFilter !== undefined ? zoneFilter : codelabsZoneFilter;
+      const nextDay = day ?? activeDay;
       if (subTab) {
         setCodelabsSubTab(subTab);
       }
       if (zoneFilter !== undefined) {
         setCodelabsZoneFilter(zoneFilter);
       }
+      if (day) {
+        setActiveDay(day);
+      }
       setActiveView(view);
-      pushHistory(view, nextSubTab, nextZone, selectedSpeaker?.id ?? null);
+      pushHistory(view, nextDay, nextSubTab, nextZone, selectedSpeaker?.id ?? null);
       document.documentElement.scrollTop = 0;
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     },
-    [codelabsSubTab, codelabsZoneFilter, selectedSpeaker, pushHistory]
+    [activeDay, codelabsSubTab, codelabsZoneFilter, selectedSpeaker, pushHistory]
+  );
+
+  const handleChangeDay = useCallback(
+    (day: EventDayId) => {
+      setActiveDay(day);
+      pushHistory(activeView, day, codelabsSubTab, codelabsZoneFilter, selectedSpeaker?.id ?? null);
+    },
+    [activeView, codelabsSubTab, codelabsZoneFilter, selectedSpeaker, pushHistory]
   );
 
   const handleChangeSubTab = useCallback(
     (tab: CodelabsSubTab) => {
       setCodelabsSubTab(tab);
-      pushHistory('codelabs', tab, codelabsZoneFilter, selectedSpeaker?.id ?? null);
+      pushHistory('codelabs', activeDay, tab, codelabsZoneFilter, selectedSpeaker?.id ?? null);
     },
-    [codelabsZoneFilter, selectedSpeaker, pushHistory]
+    [activeDay, codelabsZoneFilter, selectedSpeaker, pushHistory]
   );
 
   const handleChangeZoneFilter = useCallback(
     (zone: CodelabZoneFilter) => {
       setCodelabsZoneFilter(zone);
-      pushHistory('codelabs', codelabsSubTab, zone, selectedSpeaker?.id ?? null);
+      pushHistory('codelabs', activeDay, codelabsSubTab, zone, selectedSpeaker?.id ?? null);
     },
-    [codelabsSubTab, selectedSpeaker, pushHistory]
+    [activeDay, codelabsSubTab, selectedSpeaker, pushHistory]
   );
 
   const handleOpenCreditsVideo = useCallback(() => {
     setActiveView('guide');
-    pushHistory('guide', codelabsSubTab, codelabsZoneFilter, selectedSpeaker?.id ?? null, '#cloud-credits-video');
+    pushHistory(
+      'guide',
+      activeDay,
+      codelabsSubTab,
+      codelabsZoneFilter,
+      selectedSpeaker?.id ?? null,
+      '#cloud-credits-video'
+    );
     window.setTimeout(() => {
       const target = document.getElementById('cloud-credits-video');
       if (target) {
@@ -273,7 +313,7 @@ export function App() {
         target.focus({ preventScroll: true });
       }
     }, 60);
-  }, [codelabsSubTab, codelabsZoneFilter, selectedSpeaker, pushHistory]);
+  }, [activeDay, codelabsSubTab, codelabsZoneFilter, selectedSpeaker, pushHistory]);
 
   const handleToggleSave = useCallback(
     (id: string, title: string) => {
@@ -316,15 +356,15 @@ export function App() {
   const handleSelectSpeaker = useCallback(
     (speaker: Speaker) => {
       setSelectedSpeaker(speaker);
-      pushHistory(activeView, codelabsSubTab, codelabsZoneFilter, speaker.id);
+      pushHistory(activeView, activeDay, codelabsSubTab, codelabsZoneFilter, speaker.id);
     },
-    [activeView, codelabsSubTab, codelabsZoneFilter, pushHistory]
+    [activeView, activeDay, codelabsSubTab, codelabsZoneFilter, pushHistory]
   );
 
   const handleCloseSpeaker = useCallback(() => {
     setSelectedSpeaker(null);
-    pushHistory(activeView, codelabsSubTab, codelabsZoneFilter, null);
-  }, [activeView, codelabsSubTab, codelabsZoneFilter, pushHistory]);
+    pushHistory(activeView, activeDay, codelabsSubTab, codelabsZoneFilter, null);
+  }, [activeView, activeDay, codelabsSubTab, codelabsZoneFilter, pushHistory]);
 
   const handleOpenSession = useCallback((session: ScheduleSession, slotTime: string) => {
     setSelectedSession({ session, slotTime });
@@ -343,25 +383,17 @@ export function App() {
         onSelectView={handleNavigateView}
         savedCount={savedIds.length}
         onOpenPlan={handleOpenPlan}
-        onOpenCreditsTab={handleOpenCreditsTab}
-        onOpenCreditsVideo={handleOpenCreditsVideo}
-        nowMs={nowMs}
       />
 
       <main id="main-content" tabIndex={-1}>
         {activeView === 'overview' && (
-          <OverviewView
-            onNavigateView={handleNavigateView}
-            savedIds={savedIds}
-            onToggleSave={handleToggleSave}
-            copiedKey={copiedKey}
-            onCopy={handleCopy}
-            nowMs={nowMs}
-          />
+          <OverviewView onNavigateView={handleNavigateView} />
         )}
 
         {activeView === 'schedule' && (
           <ScheduleView
+            activeDay={activeDay}
+            onChangeDay={handleChangeDay}
             savedIds={savedIds}
             onToggleSave={handleToggleSave}
             onOpenSession={handleOpenSession}
@@ -371,6 +403,8 @@ export function App() {
 
         {activeView === 'speakers' && (
           <SpeakersView
+            activeDay={activeDay}
+            onChangeDay={handleChangeDay}
             onSelectSpeaker={handleSelectSpeaker}
             savedIds={savedIds}
             onToggleSave={handleToggleSave}
