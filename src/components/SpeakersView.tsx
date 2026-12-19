@@ -105,7 +105,7 @@ export function SpeakersView({
       : activeDay === 'dec19'
         ? {
             title: 'Today: DevFest Nepal 2026 Speakers',
-            subtitle: 'Main-stage talks in Kumari Hall (11:30 AM – 4:00 PM NPT).',
+            subtitle: 'Main-stage talks in Kumari Hall (11:30 AM – 3:30 PM NPT).',
             regUrl: VENUE_INFO.dec19RegistrationUrl,
             regLabel: 'Register (Dec 19)',
             brochureUrl: VENUE_INFO.dec19SpeakersBrochurePath,
@@ -141,7 +141,7 @@ export function SpeakersView({
           </h1>
           <p className="view-subtitle">
             {activeDay === 'dec19'
-              ? 'Six talks on the main stage in Kumari Hall, 11:30 AM to 4:00 PM NPT'
+              ? 'Five talks on the main stage in Kumari Hall, 11:30 AM to 3:30 PM NPT'
               : heroMeta.subtitle}
           </p>
           {activeDay !== 'dec19' && (

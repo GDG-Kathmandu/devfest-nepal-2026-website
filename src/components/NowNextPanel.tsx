@@ -54,7 +54,7 @@ export function describeNowNext(nowMs: number): NowNextText {
       nowLabel: 'Now',
       nowText: slotLabel(current),
       nextLabel: 'Next',
-      nextText: next ? `${formatSlotStart(next)} · ${slotLabel(next)}` : 'Event ends at 4:30 PM',
+      nextText: next ? `${formatSlotStart(next)} · ${slotLabel(next)}` : 'Event ends at 4:00 PM',
       clock,
       currentId: current.id,
     };

@@ -124,6 +124,9 @@ function migrateLegacyPlanId(id: string): string {
   return id;
 }
 
+/** Sessions taken off the programme; drop them from plans saved before the change. */
+const REMOVED_PLAN_IDS = new Set(['d19-senthil']);
+
 function getInitialSavedIds(): string[] {
   try {
     const raw = window.localStorage.getItem(PLAN_STORAGE_KEY);
@@ -132,7 +135,8 @@ function getInitialSavedIds(): string[] {
     if (!Array.isArray(parsed)) return [];
     const migrated = parsed
       .filter((x): x is string => typeof x === 'string')
-      .map(migrateLegacyPlanId);
+      .map(migrateLegacyPlanId)
+      .filter((id) => !REMOVED_PLAN_IDS.has(id));
     return Array.from(new Set(migrated));
   } catch {
     return [];

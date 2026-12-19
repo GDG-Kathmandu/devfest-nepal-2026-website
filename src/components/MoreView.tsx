@@ -1,5 +1,5 @@
-import { Bookmark, ChevronRight, Download, ExternalLink } from 'lucide-react';
-import { DEC19_BADGE_LINKS, EVENT_ARC, PUBLIC_ORGANIZERS, VENUE_INFO } from '../data/eventData';
+import { Bookmark, ChevronRight, ExternalLink } from 'lucide-react';
+import { DEC19_BADGE_LINKS, EVENT_ARC, PUBLIC_ORGANIZERS } from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
 import type { EventDayId } from '../data/types';
 import type { CodelabZoneFilter } from './CodelabsView';
@@ -64,24 +64,6 @@ export function MoreView({ savedCount, onOpenPlan, onNavigateView }: MoreViewPro
             Take home
           </h2>
           <ul className="link-list">
-            <li>
-              <a href={VENUE_INFO.dec19ScheduleBrochurePath} download="DevFest_Nepal_2026_Schedule_Brochure.png">
-                <Download size={18} aria-hidden="true" />
-                <span className="link-list-text">
-                  <span className="link-list-title">Dec 19 schedule image</span>
-                  <span className="link-list-note">PNG to save on your phone</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a href={VENUE_INFO.dec19SpeakersBrochurePath} download="DevFest_Nepal_2026_Speakers_Brochure.png">
-                <Download size={18} aria-hidden="true" />
-                <span className="link-list-text">
-                  <span className="link-list-title">Dec 19 speakers image</span>
-                  <span className="link-list-note">PNG to save on your phone</span>
-                </span>
-              </a>
-            </li>
             {DEC19_BADGE_LINKS.map((b) => (
               <li key={b.url}>
                 <a href={b.url} target="_blank" rel="noopener noreferrer">

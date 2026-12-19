@@ -167,7 +167,7 @@ export function ScheduleView({
       : activeDay === 'dec19'
         ? {
             title: 'Today: DevFest Nepal 2026 — Conference Day',
-            subtitle: 'Sat, Dec 19, 2026 · 10:00 AM – 4:30 PM NPT · Kumari Hall, Islington College, Kathmandu',
+            subtitle: 'Sat, Dec 19, 2026 · 10:00 AM – 4:00 PM NPT · Kumari Hall, Islington College, Kathmandu',
             regUrl: VENUE_INFO.dec19RegistrationUrl,
             regLabel: 'Register (Dec 19)',
             brochureUrl: VENUE_INFO.dec19ScheduleBrochurePath,
@@ -547,17 +547,6 @@ export function ScheduleView({
                 );
               })}
             </div>
-
-            {activeDay === 'dec19' && (
-              <a
-                className="fest-text-btn schedule-download"
-                href={VENUE_INFO.dec19ScheduleBrochurePath}
-                download="DevFest_Nepal_2026_Schedule_Brochure.png"
-              >
-                <Download size={16} aria-hidden="true" />
-                <span>Save the schedule as an image</span>
-              </a>
-            )}
 
             {activeDay === 'dec5' && (
               <aside className="brit-rail" aria-label="Brit Cafe Builder Zone details">

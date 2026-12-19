@@ -362,36 +362,11 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
     ],
   },
   {
-    id: 'd19-slot-senthil',
+    id: 'd19-slot-kshitiz',
     time: '3:00 – 3:30 PM',
     start: '15:00',
     end: '15:30',
     title: 'Main Stage Talk #5',
-    subtitle: 'Kumari Hall · Main Conference Track',
-    room: 'Kumari Hall',
-    kind: 'talk',
-    britCafeActive: false,
-    sessions: [
-      {
-        id: 'd19-senthil',
-        eventDay: 'dec19',
-        room: 'Kumari Hall',
-        zoneName: 'Main Stage · Applied Google AI',
-        speaker: 'Senthil Kumar',
-        affiliation: 'Kairos Fellow | Entrepreneur | Speaker | Technology Explorer | Mentor',
-        title: 'From "Waaah" to "Why": How I Built a Baby Cry Translator with Google AI',
-        audienceTag: 'All Participants',
-        summary:
-          'Story, multimodal audio dataset learnings, and practical engineering behind translating infant cries into actionable signals using Google AI.',
-      },
-    ],
-  },
-  {
-    id: 'd19-slot-kshitiz',
-    time: '3:30 – 4:00 PM',
-    start: '15:30',
-    end: '16:00',
-    title: 'Main Stage Talk #6',
     subtitle: 'Kumari Hall · Main Conference Track',
     room: 'Kumari Hall',
     kind: 'talk',
@@ -413,9 +388,9 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   },
   {
     id: 'd19-slot-closing',
-    time: '4:00 – 4:30 PM',
-    start: '16:00',
-    end: '16:30',
+    time: '3:30 – 4:00 PM',
+    start: '15:30',
+    end: '16:00',
     title: 'Closing Remarks & a Surprise',
     subtitle:
       'Closing remarks, giveaways, and a special community surprise.',
@@ -807,33 +782,14 @@ export const DEC19_SPEAKERS: Speaker[] = [
     prerequisites: 'Main Conference Stage (Kumari Hall) — no prior setup required.',
   },
   {
-    id: 'senthil-kumar',
-    eventDay: 'dec19',
-    sessionId: 'd19-senthil',
-    name: 'Senthil Kumar',
-    affiliation: 'Kairos Fellow | Entrepreneur | Speaker | Technology Explorer | Mentor',
-    linkedinUrl: 'https://in.linkedin.com/in/senthilkumar-murugesan',
-    block: '3:00 – 3:30 PM NPT',
-    slotTime: '3:00 – 3:30 PM NPT',
-    room: 'Kumari Hall',
-    zoneName: 'Main Stage · Applied Google AI',
-    topic: 'From "Waaah" to "Why": How I Built a Baby Cry Translator with Google AI',
-    audienceFit: 'Builder-friendly + Developer',
-    plainEnglishSummary:
-      'An inspiring build story showing how real-world audio signals, empathy, and Google AI come together to solve a human problem for parents.',
-    developerTakeaway:
-      'Covers multimodal audio feature extraction, labeling real-world datasets, confidence thresholds, and shipping practical consumer AI interfaces.',
-    prerequisites: 'Main Conference Stage (Kumari Hall) — welcoming to both Builders & Developers.',
-  },
-  {
     id: 'kshitiz-rimal',
     eventDay: 'dec19',
     sessionId: 'd19-kshitiz',
     name: 'Kshitiz Rimal',
     affiliation: 'AI Strategist & Policy Advisor. GDE in AI/ML. Founder @ Next AI',
     linkedinUrl: 'https://www.linkedin.com/in/kshitiz-rimal/',
-    block: '3:30 – 4:00 PM NPT',
-    slotTime: '3:30 – 4:00 PM NPT',
+    block: '3:00 – 3:30 PM NPT',
+    slotTime: '3:00 – 3:30 PM NPT',
     room: 'Kumari Hall',
     zoneName: 'Main Stage · Sub-Agent Swarms',
     topic: 'Living Code, Living Knowledge: Sub-Agent Swarms with Antigravity SDK & Gemini',
@@ -1156,7 +1112,7 @@ export const SUBMISSION_MILESTONES = [
   { date: 'Dec 15 · Closed', activity: 'GDG Kathmandu 10-day project submission window & daily $5 Cloud credit links (Dec 7–15) concluded.' },
   { date: 'Dec 17 · Completed', activity: 'Five Doomsday Buildathon Demo Space finalists shortlisted and notified.' },
   { date: 'Dec 18 · Completed', activity: 'Doomsday Buildathon wrapped at Islington College. Thank you to the finalist teams and mentors.' },
-  { date: 'Dec 19 · Today', activity: 'DevFest Nepal 2026 Conference Day at Islington College (10:00 AM – 4:30 PM NPT).' },
+  { date: 'Dec 19 · Today', activity: 'DevFest Nepal 2026 Conference Day at Islington College (10:00 AM – 4:00 PM NPT).' },
 ];
 
 export const OFFICIAL_BADGES = [
@@ -1265,12 +1221,12 @@ export const EVENT_ARC: EventMilestone[] = [
   {
     step: 5,
     date: 'Sat, Dec 19, 2026',
-    time: 'Today · 10:00 AM–4:30 PM NPT',
+    time: 'Today · 10:00 AM–4:00 PM NPT',
     title: 'DevFest Nepal 2026 — Conference Day',
     venue: 'Kumari Hall, Islington College, Kathmandu',
     scale: '350 participants · 1 main track',
     scope:
-      'Keynote, featured partner session, six talks, and closing for Builders and Developers. Registration is separate from Dec 18.',
+      'Keynote, featured partner session, five talks, and closing for Builders and Developers. Registration is separate from Dec 18.',
     isCurrentFocus: true,
     links: [
       {

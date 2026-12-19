@@ -81,3 +81,6 @@ Owner: add the Veel logo (find the official one) and make every logo equally big
 
 ## Round 4: owner reply (relayed)
 The owner asked to change "Main Festival" to "Conference Day". The rename covers all visible text: hero, page and tab titles, meta, OG and Twitter tags, the schedule title, credits, the plan drawer, event data and README. URLs and query params are unchanged. The slideshow and handbook in the other repo are not touched.
+
+## Round 5: owner reply (relayed)
+Owner: reschedule the afternoon. Kshitiz Rimal's talk moves to 3:00–3:30 PM and Closing to 3:30–4:00 PM, so the day ends at 4:00 PM. Senthil Kumar is removed silently from the schedule and speakers, with no cancellation text. Counts change from six talks to five. The Dec 19 schedule and speaker PNG downloads are hidden because those images still show the old afternoon. Saved plans drop the removed session id.

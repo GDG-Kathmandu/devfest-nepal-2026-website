@@ -27,15 +27,15 @@ const DAY_PARTS = [
   {
     id: 'talks',
     tone: 'gold',
-    time: '11:30 AM – 4:00 PM',
-    title: 'Six talks',
-    detail: 'Three talks before lunch, group photo at 1:00 PM sharp, lunch until 2:30, then three more talks.',
+    time: '11:30 AM – 3:30 PM',
+    title: 'Five talks',
+    detail: 'Three talks before lunch, group photo at 1:00 PM sharp, lunch until 2:30, then two more talks.',
     view: 'speakers' as const,
   },
   {
     id: 'closing',
     tone: 'green',
-    time: '4:00 – 4:30 PM',
+    time: '3:30 – 4:00 PM',
     title: 'Closing remarks and a surprise',
     detail: 'Closing remarks, giveaways and a special community surprise in Kumari Hall.',
     view: 'schedule' as const,
@@ -150,7 +150,7 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
             <div className="hero-copy">
               <p className="hero-context-line tabular">
                 <span className="hero-date-chip">Sat, Dec 19</span>
-                <span>10:00 AM to 4:30 PM NPT</span>
+                <span>10:00 AM to 4:00 PM NPT</span>
               </p>
 
               <h1 id="hero-heading" className="hero-title">
@@ -160,7 +160,7 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
               <span className="google-bar hero-google-bar" aria-hidden="true" />
 
               <p className="hero-lead">
-                A keynote, a Niural AI partner session and six talks in Kumari Hall, Islington College, for{' '}
+                A keynote, a Niural AI partner session and five talks in Kumari Hall, Islington College, for{' '}
                 <strong className="audience-builders">Builders</strong> and{' '}
                 <strong className="audience-developers">Developers</strong>.
               </p>
