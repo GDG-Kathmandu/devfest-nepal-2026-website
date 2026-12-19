@@ -952,3 +952,8 @@ body {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* One divider between the page title and the first schedule row, not two. */
+.view-hero-band.is-compact {
+  border-bottom: 0;
+}
