@@ -10,6 +10,8 @@ Owner round 5 (relayed): the Dec 19 afternoon changed. Kshitiz Rimal's talk is n
 
 Owner round 6 (relayed): there is a new top-level Credits tab, so the nav has 5 items: Today, Schedule, Speakers, Credits, More. It shows only today's claim links (Dec 19, from EVENT_BENEFIT_LINKS added in commit 78f7fce), 3 how-to steps, and guides: the video walkthrough (labelled as from the Dec 5 Buildathon), g.dev/ai/usecloudcredits and the video download. Checks: links, Copy, no tap target under 44px, bottom tabs 75 px each at 375 with labels fitting at 320, no overflow and no errors. Lighthouse on Credits is 93/100/100/100 (3 runs) and on Today 98/100/100/100.
 
+Owner round 7 (relayed): Kshitiz Rimal and Jitendra Gupta swap slots. Kshitiz is now at 12:30–1:00 PM and Jitendra at 3:00–3:30 PM. Checks: at 12:10 Next is Kshitiz at 12:30; at 12:35 Now is Kshitiz; at 15:05 Now is Jitendra with Closing next at 3:30. Schedule rows and speaker cards are in the new order, the Jitendra speaker deep link shows 3:00–3:30 PM, and there are no errors.
+
 Open questions: none
 Next step: The owner reviews the local preview (http://localhost:4719, rebuilt with the latest commit), then pushes the branch and opens a PR into main (or merges to main) so the Pages workflow publishes it. Pushing is the owner's call.
 Live change: yes. It takes effect on the first deploy, with no manual steps. GitHub Pages can cache the old page for up to about 10 minutes, and a reload fixes that.

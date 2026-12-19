@@ -91,3 +91,6 @@ Owner: add a Credits section to the top navigation with today's credit links and
 - The nav grows to 5 items (Today, Schedule, Speakers, Credits, More). On phones each bottom tab is 75 px wide at 375 and the labels fit at 320.
 - The Credits page has three sections: today's claim links (each with a Claim button and a Copy button), 3 how-to steps from the existing rules (personal @gmail.com account, Google Developer Profile, open a link), and guides (the 74 s video walkthrough labelled as from the Dec 5 Buildathon, the g.dev/ai/usecloudcredits guide, and the video download).
 - The Dec 7–15 window archive is gone from this page. The Dec 18 links are still on the Guide archive page.
+
+## Round 7: owner reply (relayed)
+Kshitiz Rimal and Jitendra Gupta swap places. Kshitiz is now at 12:30–1:00 PM (Talk #3) and Jitendra at 3:00–3:30 PM (Talk #5). Titles and bios move with each speaker. The schedule order, speaker card order and Now/Next follow from the data. The slides are handled by another session.
