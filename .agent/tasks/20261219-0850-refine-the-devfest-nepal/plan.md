@@ -84,3 +84,10 @@ The owner asked to change "Main Festival" to "Conference Day". The rename covers
 
 ## Round 5: owner reply (relayed)
 Owner: reschedule the afternoon. Kshitiz Rimal's talk moves to 3:00–3:30 PM and Closing to 3:30–4:00 PM, so the day ends at 4:00 PM. Senthil Kumar is removed silently from the schedule and speakers, with no cancellation text. Counts change from six talks to five. The Dec 19 schedule and speaker PNG downloads are hidden because those images still show the old afternoon. Saved plans drop the removed session id.
+
+## Round 6: owner reply (relayed)
+Owner: add a Credits section to the top navigation with today's credit links and guides on how to claim them ("It was already there in the website in previous version").
+- The links come from EVENT_BENEFIT_LINKS group 'dec19-benefits', which was added in commit 78f7fce and is still in eventData.ts: Claim Link 1 and 2 (me.developers.google.com/benefits/claim/gdg-kathmandu-devfest-nepal-2026 and -2). Dec 18 and Dec 5 links are not shown.
+- The nav grows to 5 items (Today, Schedule, Speakers, Credits, More). On phones each bottom tab is 75 px wide at 375 and the labels fit at 320.
+- The Credits page has three sections: today's claim links (each with a Claim button and a Copy button), 3 how-to steps from the existing rules (personal @gmail.com account, Google Developer Profile, open a link), and guides (the 74 s video walkthrough labelled as from the Dec 5 Buildathon, the g.dev/ai/usecloudcredits guide, and the video download).
+- The Dec 7–15 window archive is gone from this page. The Dec 18 links are still on the Guide archive page.

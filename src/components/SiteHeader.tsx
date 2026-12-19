@@ -1,4 +1,4 @@
-import { CalendarDays, ExternalLink, House, LayoutGrid, Mic } from 'lucide-react';
+import { CalendarDays, ExternalLink, Gift, House, LayoutGrid, Mic } from 'lucide-react';
 import devfestLogoDark from '../assets/svg/devfest-nepal-logo.svg';
 import spectrumRibbon from '../assets/svg/scalloped-rainbow-ribbon.svg';
 import { VENUE_INFO } from '../data/eventData';
@@ -17,6 +17,7 @@ const NAV_ICONS: Record<NavSectionId, typeof House> = {
   overview: House,
   schedule: CalendarDays,
   speakers: Mic,
+  credits: Gift,
   more: LayoutGrid,
 };
 

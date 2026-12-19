@@ -53,7 +53,7 @@ const VIEW_TITLES: Record<ViewId, string> = {
   speakers: 'Dec 19 Speakers · DevFest Nepal 2026 | GDG Kathmandu',
   more: 'Venue, Community & Past Events · DevFest Nepal 2026 | GDG Kathmandu',
   codelabs: 'Codelabs, Prompts & Decks (Past Events) · DevFest Nepal 2026',
-  credits: 'Cloud Credits Archive (Dec 7–15) · DevFest Nepal 2026',
+  credits: 'Dec 19 Cloud Credits · DevFest Nepal 2026 | GDG Kathmandu',
   guide: 'Guide, Brochures & Badges (Past Events) · DevFest Nepal 2026',
 };
 
@@ -64,7 +64,6 @@ const ARCHIVE_TITLES: Record<string, string> = {
   'speakers-dec5': 'Dec 5 Buildathon speakers',
   codelabs: 'Codelabs and starter prompts',
   guide: 'Setup guide and cloud benefits',
-  credits: 'Cloud credits (Dec 7 to 15)',
 };
 
 const CODELAB_SUBTAB_TITLES: Record<CodelabsSubTab, string> = {
@@ -360,25 +359,6 @@ export function App() {
     [activeDay, codelabsSubTab, selectedSpeaker, pushHistory]
   );
 
-  const handleOpenCreditsVideo = useCallback(() => {
-    setActiveView('guide');
-    pushHistory(
-      'guide',
-      activeDay,
-      codelabsSubTab,
-      codelabsZoneFilter,
-      selectedSpeaker?.id ?? null,
-      '#cloud-credits-video'
-    );
-    window.setTimeout(() => {
-      const target = document.getElementById('cloud-credits-video');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        target.focus({ preventScroll: true });
-      }
-    }, 60);
-  }, [activeDay, codelabsSubTab, codelabsZoneFilter, selectedSpeaker, pushHistory]);
-
   const handleToggleSave = useCallback(
     (id: string, title: string) => {
       const exists = savedIds.includes(id);
@@ -510,8 +490,6 @@ export function App() {
             <CreditsView
               copiedKey={copiedKey}
               onCopy={handleCopy}
-              onOpenCreditsVideo={handleOpenCreditsVideo}
-              nowMs={nowMs}
             />
           )}
 

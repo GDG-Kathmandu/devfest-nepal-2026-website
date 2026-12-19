@@ -172,7 +172,7 @@ body {
   bottom: 0;
   z-index: 70;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: #0a0d12;
@@ -1486,5 +1486,195 @@ html {
   .partner-tile:hover {
     transform: translateY(-2px);
     border-color: var(--border-light-strong);
+  }
+}
+
+/* --------------------------------------------------------- Credits page */
+.claim-grid {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 700px) {
+  .claim-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.claim-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.85rem;
+  row-gap: 0.25rem;
+  padding: 1.1rem;
+  border-radius: 16px;
+  border: 1px solid var(--surface-dark-border-strong);
+  border-top: 3px solid var(--tone, #fbbc04);
+  background: var(--surface-dark-well);
+}
+
+.claim-card:nth-child(2) {
+  --tone: #34a853;
+}
+
+.claim-card-icon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #0b0f17;
+  background: var(--tone, #fbbc04);
+}
+
+.claim-card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-dark-primary);
+}
+
+.claim-card-slug {
+  font-size: 0.8125rem;
+  color: var(--text-dark-secondary);
+  overflow-wrap: anywhere;
+}
+
+.claim-card-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.claim-open {
+  flex: 1 1 auto;
+  min-height: 48px;
+  justify-content: center;
+}
+
+.claim-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  min-width: 88px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--surface-dark-border-strong);
+  background: transparent;
+  color: var(--text-dark-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.claim-copy:focus-visible,
+.claim-open:focus-visible {
+  outline: 2px solid var(--google-blue-bright);
+  outline-offset: 2px;
+}
+
+.claim-steps {
+  list-style: none;
+  counter-reset: claim;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .claim-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.claim-steps li {
+  counter-increment: claim;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1rem 1rem 3.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--surface-dark-border-strong);
+}
+
+.claim-steps li::before {
+  content: counter(claim);
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #4285f4;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.claim-steps li:nth-child(2)::before {
+  background: #c5221f;
+}
+
+.claim-steps li:nth-child(3)::before {
+  background: #188038;
+}
+
+.claim-step-title {
+  font-weight: 700;
+  color: var(--text-dark-primary);
+}
+
+.claim-step-copy {
+  color: var(--text-dark-secondary);
+}
+
+.claim-guides {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .claim-guides {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .claim-guides .link-list {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+  }
+}
+
+.claim-video {
+  margin: 0;
+}
+
+.claim-video video {
+  height: auto;
+  border: 1px solid var(--surface-dark-border-strong);
+}
+
+.claim-video figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-dark-secondary);
+}
+
+/* Five tabs on small phones: keep labels on one line. */
+@media (max-width: 360px) {
+  .bottom-nav-item {
+    font-size: 0.75rem;
   }
 }

@@ -36,7 +36,6 @@ const ARCHIVE_ENTRIES: ArchiveEntry[] = [
   { title: 'Dec 5 · Speakers, slides and repos', note: 'Session decks and starter repos', view: 'speakers', day: 'dec5' },
   { title: 'Codelabs and starter prompts', note: '51 codelabs, local starter prompts, facilitator decks', view: 'codelabs', subTab: 'start-here' },
   { title: 'Setup guide, brochures and cloud benefits', note: 'Handbooks, badges and Google Cloud benefits', view: 'guide' },
-  { title: 'Cloud credits (Dec 7 to 15)', note: 'Closed. Kept for reference.', view: 'credits' },
 ];
 
 const ROAD_TO_DEVFEST = EVENT_ARC.filter((m) => m.venue === 'Online');

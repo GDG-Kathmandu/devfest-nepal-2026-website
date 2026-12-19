@@ -49,4 +49,8 @@ Owner round 3 (relayed reply): Veel logo added from Veel's official site (https:
 
 Owner round 4 (relayed): "Main Festival" is renamed to "Conference Day" in all site text: hero, document title, meta/OG/Twitter, schedule, credits, plan drawer, event data and README (12 places). Links and deep links are unchanged. The build has no "Main Festival" left. Checks rerun: Now/Next, deep links, tap targets and console all pass. CLAUDE.md still says "Main Festival" because it is project documentation, so it is left for the owner.
 
+Owner round 5 (relayed): the Dec 19 afternoon changed. Kshitiz Rimal's talk is now 3:00–3:30 PM and Closing is 3:30–4:00 PM, so the day ends at 4:00 PM NPT. Senthil Kumar's talk and speaker card were removed silently, with no cancellation text. Talk counts went from six to five across Today, Speakers, meta and README. The Dec 19 schedule and speaker PNG downloads are hidden because those images still show the old afternoon. Plans saved before the change no longer count the removed session. Now/Next checks: 15:05 shows Kshitiz with Closing next at 3:30; 15:35 shows Closing with "Event ends at 4:00 PM"; 16:05 shows the event as ended.
+
+Owner round 6 (relayed): there is a new top-level Credits tab, so the nav has 5 items: Today, Schedule, Speakers, Credits, More. It shows only today's claim links (Dec 19, from EVENT_BENEFIT_LINKS added in commit 78f7fce), 3 how-to steps, and guides: the video walkthrough (labelled as from the Dec 5 Buildathon), g.dev/ai/usecloudcredits and the video download. Checks: links, Copy, no tap target under 44px, bottom tabs 75 px each at 375 with labels fitting at 320, no overflow and no errors. Lighthouse on Credits is 93/100/100/100 (3 runs) and on Today 98/100/100/100.
+
 Open questions: none
