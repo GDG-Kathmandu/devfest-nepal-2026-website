@@ -81,12 +81,12 @@ export function SiteHeader({
         <div className="header-actions">
           <a
             className="plan-trigger-btn header-submit-link"
-            href={VENUE_INFO.dec18RegistrationUrl}
+            href={VENUE_INFO.dec19RegistrationUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Register for Doomsday Buildathon on Fri, Dec 18"
+            aria-label="Register for DevFest Nepal 2026 on Sat, Dec 19"
           >
-            Register (Dec 18)
+            Register (Dec 19)
           </a>
 
           <button
@@ -139,13 +139,13 @@ export function SiteHeader({
 
           <div className="mobile-nav-actions">
             <a
-              href={VENUE_INFO.dec18RegistrationUrl}
+              href={VENUE_INFO.dec19RegistrationUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary-amber"
               onClick={() => setMobileMenuOpen(false)}
             >
-              <span>Register (Dec 18)</span>
+              <span>Register (Dec 19)</span>
               <ExternalLink size={15} aria-hidden="true" />
             </a>
 
@@ -153,9 +153,9 @@ export function SiteHeader({
               <button
                 type="button"
                 className="btn-subtle-dark"
-                onClick={() => handleNavClick('schedule', 'dec18')}
+                onClick={() => handleNavClick('schedule', 'dec19')}
               >
-                Dec 18 Schedule
+                Dec 19 Schedule
               </button>
 
               <button

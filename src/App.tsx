@@ -20,12 +20,12 @@ const VALID_SUB_TABS: CodelabsSubTab[] = ['start-here', 'all', 'prompts', 'recip
 const VALID_ZONES: CodelabZoneFilter[] = ['all', 'LT-04', 'LT-05', 'SR-07'];
 
 const VIEW_TITLES: Record<ViewId, string> = {
-  overview: 'Doomsday Buildathon (Dec 18) · DevFest Nepal 2026 | GDG Kathmandu',
-  schedule: 'Dec 18 Doomsday Schedule · DevFest Nepal 2026 | GDG Kathmandu',
-  speakers: 'Dec 18 Mentors & Workshop Setup · DevFest Nepal 2026 | GDG Kathmandu',
+  overview: 'Today: DevFest Nepal 2026 Main Festival (Dec 19) | GDG Kathmandu',
+  schedule: 'Dec 19 Schedule · DevFest Nepal 2026 | GDG Kathmandu',
+  speakers: 'Dec 19 Speakers · DevFest Nepal 2026 | GDG Kathmandu',
   codelabs: 'Codelabs, Prompts & Decks · DevFest Nepal 2026 | GDG Kathmandu',
   credits: 'Cloud Credits Archive (Dec 7–15) · DevFest Nepal 2026',
-  guide: 'Dec 18 Workshop Setup, Brochures & Badges · DevFest Nepal 2026',
+  guide: 'Guide, Brochures & Badges · DevFest Nepal 2026',
 };
 
 const CODELAB_SUBTAB_TITLES: Record<CodelabsSubTab, string> = {
@@ -60,7 +60,7 @@ function readUrlNavState(): UrlNavState {
           ? 'guide'
           : 'overview';
 
-    const day: EventDayId = rawDay && VALID_DAYS.includes(rawDay) ? rawDay : 'dec18';
+    const day: EventDayId = rawDay && VALID_DAYS.includes(rawDay) ? rawDay : 'dec19';
 
     const subTab: CodelabsSubTab =
       rawTab && VALID_SUB_TABS.includes(rawTab) ? rawTab : 'start-here';
@@ -74,7 +74,7 @@ function readUrlNavState(): UrlNavState {
 
     return { view, day, subTab, zone, speaker };
   } catch {
-    return { view: 'overview', day: 'dec18', subTab: 'start-here', zone: 'all', speaker: null };
+    return { view: 'overview', day: 'dec19', subTab: 'start-here', zone: 'all', speaker: null };
   }
 }
 

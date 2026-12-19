@@ -121,17 +121,17 @@ export function CreditsView({
                 Event Cloud Benefits &amp; Credits
               </h1>
               <p className="view-subtitle">
-                Claim your Dec 18 Doomsday Buildathon and Dec 19 DevFest Nepal 2026 Google Developer benefits using a personal <span className="mono" translate="no">@gmail.com</span> Chrome profile.
+                Claim your DevFest Nepal 2026 Google Developer benefits using a personal <span className="mono" translate="no">@gmail.com</span> Chrome profile.
               </p>
             </div>
             <div className="guide-hero-actions">
               <a
-                href={VENUE_INFO.dec18RegistrationUrl}
+                href={VENUE_INFO.dec19RegistrationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-subtle-dark"
               >
-                <span>Register: Dec 18 Doomsday</span>
+                <span>Register: Dec 19 Main Festival</span>
                 <ExternalLink size={14} aria-hidden="true" />
               </a>
               <button

@@ -1,0 +1,14 @@
+== 2026-12-18T10:00:00+05:45
+ | | | Starts | | Sat, Dec 19 at 10:00 AM NPT | | | | First up | | Registration &amp; Check-In | | | Fri, Dec 18, 10:00 AM NPT | | 
+== 2026-12-19T09:00:00+05:45
+ | | | Starts | | at 10:00 AM NPT | | | | First up | | Registration &amp; Check-In | | | Sat, Dec 19, 9:00 AM NPT | | 
+== 2026-12-19T10:20:00+05:45
+ | | | Now | | Registration &amp; Check-In | | | | Next | | Keynote &amp; GDG Kathmandu Introduction at 10:45 AM | | | Sat, Dec 19, 10:20 AM NPT | | 
+== 2026-12-19T11:40:00+05:45
+ | | | Now | | Main Stage Talk #1 | | | | Next | | Main Stage Talk #2 at 12:00 PM | | | Sat, Dec 19, 11:40 AM NPT | | 
+== 2026-12-19T13:20:00+05:45
+ | | | Now | | Community Group Photo &amp; Lunch Break | | | | Next | | Main Stage Talk #4 at 2:30 PM | | | Sat, Dec 19, 1:20 PM NPT | | 
+== 2026-12-19T16:40:00+05:45
+ | | | Status | | Event ended | | | | Next | | Thank you for joining. 30 Days of Building follows in Jan 2027. | | | Sat, Dec 19, 4:40 PM NPT | | 
+== 2026-12-20T10:00:00+05:45
+ | | | Status | | Event ended | | | | Next | | Thank you for joining. 30 Days of Building follows in Jan 2027. | | | Sun, Dec 20, 10:00 AM NPT | | 

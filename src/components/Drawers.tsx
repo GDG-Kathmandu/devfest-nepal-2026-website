@@ -186,7 +186,6 @@ export function PlanDrawer({
       }
       lines.push('');
     }
-    lines.push(`Dec 18 Registration: ${VENUE_INFO.dec18RegistrationUrl}`);
     lines.push(`Dec 19 Registration: ${VENUE_INFO.dec19RegistrationUrl}`);
     return lines.join('\n');
   };
@@ -233,7 +232,7 @@ export function PlanDrawer({
           {savedIds.length === 0 ? (
             <div className="drawer-section">
               <p className="drawer-copy" style={{ marginBottom: '1.25rem' }}>
-                Nothing saved yet. Tap <strong>Save</strong> on any Fri, Dec 18 workshop, Sat, Dec 19 main-stage talk, or self-paced codelab to build your Doomsday Buildathon &amp; DevFest itinerary.
+                Nothing saved yet. Tap <strong>Save</strong> on any Sat, Dec 19 Main Festival talk or self-paced codelab to build your DevFest itinerary.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <button
@@ -241,28 +240,28 @@ export function PlanDrawer({
                   className="btn-primary-amber"
                   onClick={() => {
                     onClose();
-                    onNavigateView('schedule', undefined, undefined, 'dec18');
+                    onNavigateView('schedule', undefined, undefined, 'dec19');
                   }}
                 >
-                  Explore Dec 18 Schedule
+                  Explore Dec 19 Schedule
                 </button>
                 <button
                   type="button"
                   className="btn-ghost-light"
                   onClick={() => {
                     onClose();
-                    onNavigateView('speakers', undefined, undefined, 'dec18');
+                    onNavigateView('speakers', undefined, undefined, 'dec19');
                   }}
                 >
-                  6 Mentors &amp; Setup
+                  6 Speakers
                 </button>
                 <a
-                  href={VENUE_INFO.dec18RegistrationUrl}
+                  href={VENUE_INFO.dec19RegistrationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost-light"
                 >
-                  <span>Register (Dec 18)</span>
+                  <span>Register (Dec 19)</span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </div>
@@ -375,15 +374,6 @@ export function PlanDrawer({
                     </>
                   )}
                 </button>
-                <a
-                  href={VENUE_INFO.dec18RegistrationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ghost-light"
-                >
-                  <span>Register (Dec 18)</span>
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
                 <a
                   href={VENUE_INFO.dec19RegistrationUrl}
                   target="_blank"

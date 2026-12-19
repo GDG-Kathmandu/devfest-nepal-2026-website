@@ -71,7 +71,7 @@ export const DEC18_SCHEDULE: ScheduleSlot[] = [
     time: '1:30 – 2:30 PM',
     title: 'Lunch Break & Community Group Photo',
     subtitle:
-      'Refuel and gather in Kumari Hall for the official Doomsday Buildathon community group photo before afternoon mentor tracks.',
+      'Refuel and gather in Kumari Hall for the official Doomsday Buildathon community group photo before the afternoon mentor tracks.',
     room: 'Kumari Hall',
     kind: 'lunch',
     britCafeActive: false,
@@ -195,6 +195,8 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-reg',
     time: '10:00 – 10:45 AM',
+    start: '10:00',
+    end: '10:45',
     title: 'Registration & Check-In',
     subtitle:
       'Doors open at Kumari Hall, Islington College. Complete attendee check-in and grab seats before the opening keynote.',
@@ -205,6 +207,8 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-keynote',
     time: '10:45 – 11:00 AM',
+    start: '10:45',
+    end: '11:00',
     title: 'Keynote & GDG Kathmandu Introduction',
     subtitle:
       'Welcome address, GDG Kathmandu 2026 recap, and kickoff for Main Conference Day.',
@@ -215,6 +219,8 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-niural',
     time: '11:00 – 11:30 AM',
+    start: '11:00',
+    end: '11:30',
     title: 'Niural AI — Roshan Lama',
     subtitle: 'Featured Partner Session (30 mins) on stage in Kumari Hall.',
     room: 'Kumari Hall',
@@ -224,6 +230,8 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-damian',
     time: '11:30 AM – 12:00 PM',
+    start: '11:30',
+    end: '12:00',
     title: 'Main Stage Talk #1',
     subtitle: 'Kumari Hall · Main Conference Track',
     room: 'Kumari Hall',
@@ -247,6 +255,8 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-arindam',
     time: '12:00 – 12:30 PM',
+    start: '12:00',
+    end: '12:30',
     title: 'Main Stage Talk #2',
     subtitle: 'Kumari Hall · Main Conference Track',
     room: 'Kumari Hall',
@@ -270,6 +280,8 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-jitendra',
     time: '12:30 – 1:00 PM',
+    start: '12:30',
+    end: '13:00',
     title: 'Main Stage Talk #3',
     subtitle: 'Kumari Hall · Main Conference Track',
     room: 'Kumari Hall',
@@ -293,6 +305,8 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-lunch',
     time: '1:00 – 2:30 PM',
+    start: '13:00',
+    end: '14:30',
     title: 'Community Group Photo & Lunch Break',
     subtitle:
       'Official DevFest Nepal 2026 Photo Session at 1:00 PM sharp, followed by Lunch Break & hall networking until 2:30 PM.',
@@ -303,6 +317,8 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-abhishek',
     time: '2:30 – 3:00 PM',
+    start: '14:30',
+    end: '15:00',
     title: 'Main Stage Talk #4',
     subtitle: 'Kumari Hall · Main Conference Track',
     room: 'Kumari Hall',
@@ -327,6 +343,8 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-senthil',
     time: '3:00 – 3:30 PM',
+    start: '15:00',
+    end: '15:30',
     title: 'Main Stage Talk #5',
     subtitle: 'Kumari Hall · Main Conference Track',
     room: 'Kumari Hall',
@@ -350,6 +368,8 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-kshitiz',
     time: '3:30 – 4:00 PM',
+    start: '15:30',
+    end: '16:00',
     title: 'Main Stage Talk #6',
     subtitle: 'Kumari Hall · Main Conference Track',
     room: 'Kumari Hall',
@@ -373,6 +393,8 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-closing',
     time: '4:00 – 4:30 PM',
+    start: '16:00',
+    end: '16:30',
     title: 'Closing Remarks & a Surprise',
     subtitle:
       'Closing remarks, a special community surprise, and introduction to 30 Days of Building (Jan 2027).',
@@ -1112,8 +1134,9 @@ export const SUBMISSION_MILESTONES = [
   { date: 'Dec 5 · Closed', activity: 'MLH Hack Day same-day submission window closed via MLH OrganizerHQ.' },
   { date: 'Dec 15 · Closed', activity: 'GDG Kathmandu 10-day project submission window & daily $5 Cloud credit links (Dec 7–15) concluded.' },
   { date: 'Dec 17 · Completed', activity: 'Five Doomsday Buildathon Demo Space finalists shortlisted and notified.' },
-  { date: 'Dec 18 · Up Next', activity: 'Doomsday Buildathon live project demos (5 shortlisted teams), 6 mentor sessions & closing pizza party.' },
-  { date: 'Dec 19 · Main Day', activity: 'DevFest Nepal 2026 main conference day at Kumari Hall (10:00 AM – 4:30 PM NPT).' },
+  { date: 'Dec 18 · Completed', activity: 'Doomsday Buildathon wrapped at Islington College. Thank you to the finalist teams and mentors.' },
+  { date: 'Dec 19 · Today', activity: 'DevFest Nepal 2026 Main Festival at Islington College (10:00 AM – 4:30 PM NPT).' },
+  { date: 'Jan 2027 · Next', activity: '30 Days of Building, introduced at the Dec 19 closing session.' },
 ];
 
 export const OFFICIAL_BADGES = [
@@ -1205,18 +1228,14 @@ export const EVENT_ARC: EventMilestone[] = [
   {
     step: 4,
     date: 'Fri, Dec 18, 2026',
-    time: '11:30 AM–5:00 PM NPT',
+    time: 'Completed',
     title: 'Doomsday Buildathon: DevFest Nepal 2026',
     venue: 'Islington College, Kathmandu',
     scale: '151 participants · Kumari Hall + LT-04, LT-05, LT-06',
     scope:
-      'Buildathon results, 5 shortlisted Demo Space live pitches, Niural AI space, 6 mentor workshops & pizza party.',
-    isCurrentFocus: true,
+      'Finalist demos, mentor workshops, and a closing pizza party. Thank you to every finalist team and mentor.',
+    isCurrentFocus: false,
     links: [
-      {
-        label: 'Dec 18 Registration Form',
-        url: VENUE_INFO.dec18RegistrationUrl,
-      },
       {
         label: 'Official Event Page',
         url: VENUE_INFO.dec18EventUrl,
@@ -1226,13 +1245,13 @@ export const EVENT_ARC: EventMilestone[] = [
   {
     step: 5,
     date: 'Sat, Dec 19, 2026',
-    time: '10:00 AM–4:30 PM NPT',
-    title: 'DevFest Nepal 2026 — Main Conference Day',
+    time: 'Today · 10:00 AM–4:30 PM NPT',
+    title: 'DevFest Nepal 2026 — Main Festival',
     venue: 'Kumari Hall, Islington College, Kathmandu',
     scale: '350 participants · 1 main track',
     scope:
-      'Single-track main conference at Kumari Hall for Builders & Developers (separate registration required).',
-    isCurrentFocus: false,
+      'Keynote, featured partner session, six talks, and closing for Builders and Developers. Registration is separate from Dec 18.',
+    isCurrentFocus: true,
     links: [
       {
         label: 'Dec 19 Registration Form',
@@ -1250,7 +1269,7 @@ export const EVENT_ARC: EventMilestone[] = [
     title: '30 Days of Building / Learning',
     venue: 'Islington College / Online Discord',
     scale: 'Community Series',
-    scope: 'Weekly project sprints with Google Skills, biweekly Discord sessions, and Builder Stories.',
+    scope: 'Up next: weekly project sprints with Google Skills, biweekly Discord sessions, and Builder Stories. Introduced at the Dec 19 closing session; dates to be announced.',
     links: [
       {
         label: 'GDG Kathmandu Chapter',
@@ -1355,6 +1374,18 @@ export const SPONSORS_AND_PARTNERS: SponsorTierGroup[] = [
         logoHeight: 236,
       },
     ],
+  },
+  {
+    id: 'creative-partner',
+    tierLabel: 'Creative Partner',
+    accent: 'red',
+    partners: [{ name: 'Veel' }],
+  },
+  {
+    id: 'stationery-partner',
+    tierLabel: 'Stationery Partner',
+    accent: 'green',
+    partners: [{ name: 'Om Stationery Center' }],
   },
 ];
 

@@ -5,6 +5,8 @@ import { DEC5_SCHEDULE, DEC18_SCHEDULE, DEC19_SCHEDULE, VENUE_INFO } from '../da
 import type { CodelabsSubTab, ViewId } from '../data/nav';
 import type { BuildZoneId, EventDayId, ScheduleSession, ScheduleSlot } from '../data/types';
 import type { CodelabZoneFilter } from './CodelabsView';
+import { NowNextPanel, useClockMs } from './NowNextPanel';
+import { getNowNext } from '../lib/nowNext';
 
 interface ScheduleViewProps {
   activeDay: EventDayId;
@@ -31,8 +33,8 @@ interface RoomGuideEntry {
 }
 
 const DAY_TABS: { id: EventDayId; label: string; badge: string }[] = [
-  { id: 'dec18', label: 'Dec 18 · Doomsday Buildathon', badge: '11:30–5:00' },
-  { id: 'dec19', label: 'Dec 19 · DevFest Nepal 2026', badge: '10:00–4:30' },
+  { id: 'dec19', label: 'Dec 19 · Main Festival', badge: 'Today' },
+  { id: 'dec18', label: 'Dec 18 · Doomsday Buildathon', badge: 'Completed' },
   { id: 'dec5', label: 'Dec 5 · Archive', badge: 'Wrapped' },
 ];
 
@@ -104,6 +106,8 @@ export function ScheduleView({
   onOpenSession,
   onNavigateView,
 }: ScheduleViewProps) {
+  const nowMs = useClockMs();
+  const liveSlotId = activeDay === 'dec19' ? getNowNext(nowMs).current?.id : undefined;
   const [dec18RoomFilter, setDec18RoomFilter] = useState<Dec18RoomFilter>('all');
   const [selectedDec5Room, setSelectedDec5Room] = useState<BuildZoneId>('LT-04');
   const roomTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -186,17 +190,17 @@ export function ScheduleView({
   const heroMeta =
     activeDay === 'dec18'
       ? {
-          title: 'Dec 18 · Doomsday Buildathon Schedule',
-          subtitle: 'Fri, Dec 18 · 11:30 AM – 5:00 PM NPT · Kumari Hall, LT-04, LT-05 & LT-06',
-          regUrl: VENUE_INFO.dec18RegistrationUrl,
-          regLabel: 'Register (Dec 18)',
+          title: 'Dec 18 · Doomsday Buildathon (Completed)',
+          subtitle: 'Fri, Dec 18 · Wrapped. Thank you to every finalist team and mentor. Schedule kept below as an archive.',
+          regUrl: VENUE_INFO.dec18EventUrl,
+          regLabel: 'Dec 18 Event Page',
           brochureUrl: VENUE_INFO.dec18ScheduleBrochurePath,
           brochureName: 'Doomsday_Buildathon_Schedule_Brochure.png',
         }
       : activeDay === 'dec19'
         ? {
-            title: 'Dec 19 · DevFest Nepal 2026 Schedule',
-            subtitle: 'Sat, Dec 19 · 10:00 AM – 4:30 PM NPT · Kumari Hall (single main track)',
+            title: 'Today: DevFest Nepal 2026 — Main Festival',
+            subtitle: 'Sat, Dec 19, 2026 · 10:00 AM – 4:30 PM NPT · Kumari Hall, Islington College, Kathmandu',
             regUrl: VENUE_INFO.dec19RegistrationUrl,
             regLabel: 'Register (Dec 19)',
             brochureUrl: VENUE_INFO.dec19ScheduleBrochurePath,
@@ -266,7 +270,7 @@ export function ScheduleView({
                 onClick={() => onNavigateView('speakers', undefined, undefined, activeDay)}
               >
                 {activeDay === 'dec18'
-                  ? 'Mentors & Setup'
+                  ? 'Dec 18 Mentors'
                   : activeDay === 'dec19'
                     ? 'Dec 19 Speakers'
                     : 'Dec 5 Slides'}
@@ -292,6 +296,8 @@ export function ScheduleView({
         aria-label="Event schedule"
       >
         <div className="container">
+          {activeDay === 'dec19' && <NowNextPanel onDark />}
+
           {/* Clean inline room filter pills for Dec 18 */}
           {activeDay === 'dec18' && (
             <div className="speakers-filter-bar" role="group" aria-label="Filter Dec 18 schedule by room">
@@ -502,7 +508,8 @@ export function ScheduleView({
                 return (
                   <article
                     key={slot.id}
-                    className={`slot-row ${isOpsHuddle ? 'is-tucked-ops' : ''}`}
+                    className={`slot-row ${isOpsHuddle ? 'is-tucked-ops' : ''} ${slot.id === liveSlotId ? 'is-live' : ''}`}
+                    aria-current={slot.id === liveSlotId ? 'time' : undefined}
                   >
                     <div className="slot-row-head">
                       <div className="slot-time tabular">{slot.time}</div>

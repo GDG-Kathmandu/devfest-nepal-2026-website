@@ -18,44 +18,7 @@ interface GuideViewProps {
   nowMs: number;
 }
 
-const DEC18_WORKSHOP_SETUP = [
-  {
-    id: 'setup-dhiraj',
-    room: 'LT-04 · 3:45 – 4:45 PM',
-    speaker: 'Dhiraj Khanal',
-    topic: 'Building AI Agents When Every Cent Counts',
-    bullets: [
-      '8 GB RAM or more',
-      'Approximately 6 GB of free disk space',
-      'Python 3.9+, Ollama, and a web browser',
-      'Gemma 4 E2B (4.6 GB model download)',
-      'Offline replay option included for lower-spec laptops — no paid accounts or API keys required',
-    ],
-  },
-  {
-    id: 'setup-rupak',
-    room: 'LT-06 · 3:45 – 4:45 PM',
-    speaker: 'Rupak Raj Ghimire',
-    topic: 'Beyond the LLM Hype: Why and How to Build Your Own Embedding Models',
-    bullets: [
-      'Basic Python & Pandas familiarity',
-      'Laptop with a modern web browser',
-      'Personal Google account ready for Google Colab',
-    ],
-  },
-];
-
 const BROCHURE_FILES = [
-  {
-    title: 'Dec 18 · Schedule Brochure (PNG)',
-    url: VENUE_INFO.dec18ScheduleBrochurePath,
-    filename: 'Doomsday_Buildathon_Schedule_Brochure.png',
-  },
-  {
-    title: 'Dec 18 · Speakers Brochure (PNG)',
-    url: VENUE_INFO.dec18SpeakersBrochurePath,
-    filename: 'Doomsday_Buildathon_Speakers_Brochure.png',
-  },
   {
     title: 'Dec 19 · Schedule Brochure (PNG)',
     url: VENUE_INFO.dec19ScheduleBrochurePath,
@@ -65,6 +28,16 @@ const BROCHURE_FILES = [
     title: 'Dec 19 · Speakers Brochure (PNG)',
     url: VENUE_INFO.dec19SpeakersBrochurePath,
     filename: 'DevFest_Nepal_2026_Speakers_Brochure.png',
+  },
+  {
+    title: 'Dec 18 Archive · Schedule Brochure (PNG)',
+    url: VENUE_INFO.dec18ScheduleBrochurePath,
+    filename: 'Doomsday_Buildathon_Schedule_Brochure.png',
+  },
+  {
+    title: 'Dec 18 Archive · Speakers Brochure (PNG)',
+    url: VENUE_INFO.dec18SpeakersBrochurePath,
+    filename: 'Doomsday_Buildathon_Speakers_Brochure.png',
   },
 ];
 
@@ -97,17 +70,17 @@ export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProp
                 Setup, Brochures &amp; Badges
               </h1>
               <p className="view-subtitle">
-                Laptop setup for Dec 18 workshops, downloadable brochures, and Google Developer Profile badges.
+                Downloadable brochures, cloud benefits, and Google Developer Profile badges for DevFest Nepal 2026.
               </p>
             </div>
             <div className="guide-hero-actions">
               <a
-                href={VENUE_INFO.dec18RegistrationUrl}
+                href={VENUE_INFO.dec19RegistrationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary-amber"
               >
-                <span>Register (Dec 18)</span>
+                <span>Register (Dec 19)</span>
                 <ExternalLink size={14} aria-hidden="true" />
               </a>
             </div>
@@ -117,39 +90,11 @@ export function GuideView({ copiedKey, onCopy, onOpenCreditsTab }: GuideViewProp
 
       <section className="band-dark" aria-label="Setup, brochures, badges, and archive">
         <div className="container">
-          {/* 1. Dec 18 Hands-On Workshop Laptop Setup */}
-          <div className="guide-block">
-            <h2 className="guide-block-title">Dec 18 Workshop Laptop Setup</h2>
-            <p className="guide-block-lead">
-              Install and verify these prerequisites before Block 2 sessions begin.
-            </p>
-
-            <div className="setup-cards-grid">
-              {DEC18_WORKSHOP_SETUP.map((item) => (
-                <article key={item.id} className="handbook-download-card">
-                  <div style={{ width: '100%' }}>
-                    <p className="mono tabular" style={{ fontSize: '0.75rem', color: 'var(--builder-dark)' }}>
-                      {item.room} · {item.speaker}
-                    </p>
-                    <h3 className="handbook-download-title" style={{ marginTop: '0.35rem' }}>
-                      {item.topic}
-                    </h3>
-                    <ul className="speaker-prereq-list" style={{ marginTop: '0.75rem' }}>
-                      {item.bullets.map((pt) => (
-                        <li key={pt}>{pt}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          {/* 2. Event Cloud Benefits (Dec 18 & Dec 19) */}
+          {/* 2. Event Cloud Benefits */}
           <div className="guide-block">
             <div className="credits-section-head">
               <div>
-                <h2 className="guide-block-title">Event Cloud Benefits (Dec 18 &amp; Dec 19)</h2>
+                <h2 className="guide-block-title">Event Cloud Benefits</h2>
                 <p className="guide-block-lead" style={{ marginBottom: 0 }}>
                   Claim with a personal <span className="mono" translate="no">@gmail.com</span> Chrome profile and Google Developer Profile.
                 </p>

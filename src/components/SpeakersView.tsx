@@ -29,8 +29,8 @@ type Dec19Filter = 'all' | 'builder' | 'developer';
 type Dec5Filter = 'all' | 'LT-04' | 'LT-05' | 'SR-07' | 'builder';
 
 const DAY_TABS: { id: EventDayId; label: string; countLabel: string }[] = [
-  { id: 'dec18', label: 'Dec 18 · Doomsday Mentors', countLabel: '6' },
-  { id: 'dec19', label: 'Dec 19 · DevFest Speakers', countLabel: '6' },
+  { id: 'dec19', label: 'Dec 19 · Main Festival Speakers', countLabel: '6' },
+  { id: 'dec18', label: 'Dec 18 · Doomsday Mentors (Completed)', countLabel: '6' },
   { id: 'dec5', label: 'Dec 5 · Archive & Slides', countLabel: '6' },
 ];
 
@@ -120,17 +120,17 @@ export function SpeakersView({
   const heroMeta =
     activeDay === 'dec18'
       ? {
-          title: 'Dec 18 · Mentors & Workshop Setup',
-          subtitle: 'Parallel 60-min workshops (2:30–4:45 PM NPT) across LT-04, LT-05, and LT-06.',
-          regUrl: VENUE_INFO.dec18RegistrationUrl,
-          regLabel: 'Register (Dec 18)',
+          title: 'Dec 18 · Doomsday Mentors (Completed)',
+          subtitle: 'Thank you to every mentor who taught across LT-04, LT-05, and LT-06. Kept here as an archive.',
+          regUrl: VENUE_INFO.dec18EventUrl,
+          regLabel: 'Dec 18 Event Page',
           brochureUrl: VENUE_INFO.dec18SpeakersBrochurePath,
           brochureName: 'Doomsday_Buildathon_Speakers_Brochure.png',
           brochureLabel: 'Speakers PNG',
         }
       : activeDay === 'dec19'
         ? {
-            title: 'Dec 19 · DevFest Nepal 2026 Speakers',
+            title: 'Today: DevFest Nepal 2026 Speakers',
             subtitle: 'Main-stage talks in Kumari Hall (11:30 AM – 4:00 PM NPT).',
             regUrl: VENUE_INFO.dec19RegistrationUrl,
             regLabel: 'Register (Dec 19)',

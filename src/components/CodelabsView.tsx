@@ -205,14 +205,14 @@ export function CodelabsView({
 
               <div className="codelabs-inline-callout">
                 <span>
-                  Self-paced practice for <strong>Dec 18 &amp; 19</strong> and <strong>30 Days of Building (Jan 2027)</strong> — browser picks need zero installs.
+                  Self-paced practice for <strong>today (Dec 19)</strong> and <strong>30 Days of Building (Jan 2027)</strong> — browser picks need zero installs.
                 </span>
                 <button
                   type="button"
                   className="inline-text-action"
-                  onClick={() => onNavigateView('speakers', undefined, undefined, 'dec18')}
+                  onClick={() => onNavigateView('speakers', undefined, undefined, 'dec19')}
                 >
-                  Check Dec 18 Workshop Setup →
+                  Meet today's speakers →
                 </button>
               </div>
 

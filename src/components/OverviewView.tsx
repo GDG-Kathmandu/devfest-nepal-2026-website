@@ -5,6 +5,7 @@ import { EVENT_ARC, SPONSORS_AND_PARTNERS, VENUE_INFO } from '../data/eventData'
 import type { CodelabsSubTab, ViewId } from '../data/nav';
 import type { EventDayId } from '../data/types';
 import type { CodelabZoneFilter } from './CodelabsView';
+import { NowNextPanel } from './NowNextPanel';
 
 interface OverviewViewProps {
   onNavigateView: (
@@ -74,33 +75,35 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
           <div className="hero-grid">
             <div>
               <p className="hero-context-line tabular">
-                Fri, Dec 18, 2026 · 11:30 AM – 5:00 PM NPT · Islington College
+                Sat, Dec 19, 2026 · 10:00 AM – 4:30 PM NPT · Kumari Hall, Islington College, Kamal Margha, Kathmandu
               </p>
 
               <h1 id="hero-heading" className="hero-title">
-                Doomsday
-                <span className="hero-title-accent">Buildathon</span>
+                Today: DevFest Nepal 2026
+                <span className="hero-title-accent">— Main Festival</span>
               </h1>
 
               <p className="hero-lead">
-                Live Buildathon finalist demos, 6 hands-on mentor workshops, and closing pizza party for <strong>Builders</strong> and <strong>Developers</strong>.
+                Keynote, a featured partner session, six talks, and closing for <strong>Builders</strong> and <strong>Developers</strong>.
               </p>
+
+              <NowNextPanel onDark />
 
               <div className="hero-ctas">
                 <button
                   type="button"
                   className="btn-primary-amber"
-                  onClick={() => onNavigateView('schedule', undefined, undefined, 'dec18')}
+                  onClick={() => onNavigateView('schedule', undefined, undefined, 'dec19')}
                 >
                   View Schedule
                 </button>
                 <a
-                  href={VENUE_INFO.dec18RegistrationUrl}
+                  href={VENUE_INFO.dec19RegistrationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost-light"
                 >
-                  <span>Register (Dec 18)</span>
+                  <span>Register (Dec 19)</span>
                   <ExternalLink size={15} aria-hidden="true" />
                 </a>
               </div>
@@ -109,9 +112,9 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
                 <button
                   type="button"
                   className="hero-inline-link"
-                  onClick={() => onNavigateView('speakers', undefined, undefined, 'dec18')}
+                  onClick={() => onNavigateView('speakers', undefined, undefined, 'dec19')}
                 >
-                  Mentors &amp; Setup
+                  Speakers
                 </button>
                 <button
                   type="button"
@@ -121,7 +124,7 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
                   Cloud Benefits
                 </button>
                 <a
-                  href={VENUE_INFO.dec18ScheduleBrochurePath}
+                  href={VENUE_INFO.dec19ScheduleBrochurePath}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-link-dark"
@@ -130,7 +133,7 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
                   <ExternalLink size={13} aria-hidden="true" />
                 </a>
                 <a
-                  href={VENUE_INFO.dec18SpeakersBrochurePath}
+                  href={VENUE_INFO.dec19SpeakersBrochurePath}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-link-dark"
@@ -186,17 +189,17 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
           </div>
 
           <div className="hero-telemetry-bar tabular" aria-label="Event highlights">
-            <span>Kumari Hall + LT-04, LT-05, LT-06</span>
+            <span>Builders &amp; Developers</span>
             <span className="hero-telemetry-dot" aria-hidden="true">·</span>
-            <span>5 Finalist Demos</span>
+            <span>6 Speakers</span>
             <span className="hero-telemetry-dot" aria-hidden="true">·</span>
-            <span>6 Mentor Workshops</span>
+            <span>Build, Secure, Scale</span>
           </div>
         </div>
       </section>
 
       {/* Band 2: Three Parts of the Day */}
-      <section className="band-light surface-light" aria-labelledby="ways-heading">
+      <section className="band-dark" aria-labelledby="ways-heading">
         <div className="container">
           <div className="section-header-row">
             <div>
@@ -204,7 +207,7 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
                 Three parts of the day
               </h2>
               <p className="section-lead">
-                Kumari Hall plenary first, parallel workshops in the afternoon.
+                All times in NPT (UTC+5:45). Kumari Hall, doors open at 10:00 AM.
               </p>
             </div>
           </div>
@@ -212,16 +215,16 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
           <div className="ways-grid">
             <div className="way-col" data-path="1">
               <div className="way-step-row">
-                <span className="way-step tabular">01 · 11:30 AM – 1:30 PM</span>
+                <span className="way-step tabular">10:00 – 11:30 AM</span>
               </div>
-              <h3 className="way-title">Demos &amp; Results</h3>
+              <h3 className="way-title">Keynote &amp; Partner Session</h3>
               <p className="way-desc">
-                Check-in at Kumari Hall, Niural AI space, highlight reel, and 5 finalist live demos.
+                Registration, the keynote with a GDG Kathmandu intro, and a featured partner session from Niural AI.
               </p>
               <button
                 type="button"
                 className="way-select-btn"
-                onClick={() => onNavigateView('schedule', undefined, undefined, 'dec18')}
+                onClick={() => onNavigateView('schedule', undefined, undefined, 'dec19')}
               >
                 <span>View schedule</span>
                 <ArrowRight size={15} aria-hidden="true" style={{ marginLeft: '0.3rem' }} />
@@ -230,40 +233,44 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
 
             <div className="way-col" data-path="2">
               <div className="way-step-row">
-                <span className="way-step tabular">02 · 2:30 – 4:45 PM</span>
+                <span className="way-step tabular">11:30 AM – 4:00 PM</span>
               </div>
-              <h3 className="way-title">6 Mentor Workshops</h3>
+              <h3 className="way-title">Six Talks</h3>
               <p className="way-desc">
-                Two parallel blocks in <span className="mono">LT-04</span>, <span className="mono">LT-05</span>, and <span className="mono">LT-06</span> on WebMCP, ADK, Lyzr, local Gemma 4, Flutter &amp; embeddings.
+                Half-hour talks on AI game engines, agent harnesses, the agentic SDLC, Google Cloud, applied AI, and sub-agent swarms, with lunch and a group photo at 1:00 PM.
               </p>
               <button
                 type="button"
                 className="way-select-btn"
-                onClick={() => onNavigateView('speakers', undefined, undefined, 'dec18')}
+                onClick={() => onNavigateView('speakers', undefined, undefined, 'dec19')}
               >
-                <span>Mentors &amp; laptop setup</span>
+                <span>Meet the speakers</span>
                 <ArrowRight size={15} aria-hidden="true" style={{ marginLeft: '0.3rem' }} />
               </button>
             </div>
 
             <div className="way-col" data-path="3">
               <div className="way-step-row">
-                <span className="way-step tabular">03 · 4:45 – 5:00 PM</span>
+                <span className="way-step tabular">4:00 – 4:30 PM</span>
               </div>
-              <h3 className="way-title">Townhall &amp; Pizza Party</h3>
+              <h3 className="way-title">Closing</h3>
               <p className="way-desc">
-                Community wrap-up, games, and celebration ahead of Sat, Dec 19 DevFest.
+                Closing remarks, giveaways, and the kickoff of 30 Days of Building in Jan 2027.
               </p>
               <button
                 type="button"
                 className="way-select-btn"
                 onClick={() => onNavigateView('schedule', undefined, undefined, 'dec19')}
               >
-                <span>Preview Sat, Dec 19</span>
+                <span>See the full run of show</span>
                 <ArrowRight size={15} aria-hidden="true" style={{ marginLeft: '0.3rem' }} />
               </button>
             </div>
           </div>
+
+          <p className="section-lead" style={{ marginTop: '2rem' }}>
+            Dec 18 update: the Doomsday Buildathon is complete. Thank you to every finalist team and mentor who built, demoed, and taught with us.
+          </p>
         </div>
       </section>
 
@@ -271,7 +278,7 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
       <section className="band-alabaster surface-light" aria-labelledby="dual-audience-heading">
         <div className="container">
           <h2 id="dual-audience-heading" className="sr-only">
-            Builders and Developers at Doomsday Buildathon
+            Builders and Developers at DevFest Nepal 2026
           </h2>
 
           <div className="audience-split">
@@ -280,40 +287,32 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
                 Builders · No Coding Required
               </span>
               <h3 className="audience-heading">
-                Live demos &amp; visual AI workflows
+                Stories and ideas you can act on today
               </h3>
               <p className="audience-copy">
-                Watch 5 finalist pitches in Kumari Hall, join Lyzr Studio in <span className="mono">LT-06</span>, or explore browser-only starter prompts.
+                Hear how a baby cry translator was built with Google AI, see an AI-powered game engine for the web, and meet the speakers after each talk.
               </p>
               <button
                 type="button"
                 className="inline-text-action"
-                onClick={() => onNavigateView('codelabs', 'start-here')}
+                onClick={() => onNavigateView('speakers', undefined, undefined, 'dec19')}
               >
-                <span>Start Here Labs</span>
+                <span>See the speakers</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </button>
             </div>
 
             <div className="audience-col">
               <span className="audience-tag-text audience-tag-developer">
-                Developers · Hands-On Tracks
+                Developers · Hands-On Depth
               </span>
               <h3 className="audience-heading">
-                WebMCP, ADK, local Gemma 4 &amp; Flutter
+                Agents, MCP, Antigravity CLI &amp; Google Cloud
               </h3>
               <p className="audience-copy">
-                Check Dhiraj Khanal&apos;s Gemma 4 E2B + Ollama setup and Rupak Raj Ghimire&apos;s Colab setup before Block 2.
+                Self-improving agent harnesses, the agentic SDLC with specs, skills and MCP, and a self-service platform on Google Cloud.
               </p>
               <div className="audience-actions-row">
-                <button
-                  type="button"
-                  className="inline-text-action"
-                  onClick={() => onNavigateView('guide')}
-                >
-                  <span>Workshop Setup</span>
-                  <ArrowRight size={15} aria-hidden="true" />
-                </button>
                 <button
                   type="button"
                   className="inline-text-action"
@@ -480,25 +479,25 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
       <section className="band-dark closing-cta-band" aria-labelledby="closing-cta-heading">
         <div className="container closing-cta-inner">
           <div>
-            <p className="closing-cta-kicker tabular">Fri, Dec 18 · 11:30 AM – 5:00 PM NPT</p>
+            <p className="closing-cta-kicker tabular">Sat, Dec 19 · 10:00 AM – 4:30 PM NPT</p>
             <h2 id="closing-cta-heading" className="closing-cta-title">
               See you at Islington College
             </h2>
           </div>
           <div className="closing-cta-actions">
             <a
-              href={VENUE_INFO.dec18RegistrationUrl}
+              href={VENUE_INFO.dec19RegistrationUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary-amber"
             >
-              <span>Register (Dec 18)</span>
+              <span>Register (Dec 19)</span>
               <ExternalLink size={15} aria-hidden="true" />
             </a>
             <button
               type="button"
               className="btn-ghost-light"
-              onClick={() => onNavigateView('schedule', undefined, undefined, 'dec18')}
+              onClick={() => onNavigateView('schedule', undefined, undefined, 'dec19')}
             >
               View Schedule
             </button>

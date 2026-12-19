@@ -21,6 +21,9 @@ export interface ScheduleSession {
 export interface ScheduleSlot {
   id: string;
   time: string;
+  /** 24h NPT HH:MM; when set the slot drives the live Now / Next display. */
+  start?: string;
+  end?: string;
   title: string;
   subtitle: string;
   room?: BuildZoneId;

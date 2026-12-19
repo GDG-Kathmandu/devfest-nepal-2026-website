@@ -22,7 +22,7 @@ export function SiteFooter({ onNavigateView }: SiteFooterProps) {
             <div>
               <h2 className="footer-venue-title">{VENUE_INFO.name}</h2>
               <p className="footer-venue-address">
-                {VENUE_INFO.address} · Hosts Dec 5 Buildathon, Dec 18 Doomsday Buildathon, and Dec 19 Main Festival.
+                {VENUE_INFO.address} · Hosted the Dec 5 Buildathon and the Dec 18 Doomsday Buildathon. Today, Dec 19: Main Festival.
               </p>
 
               <div className="footer-venue-links">
@@ -45,12 +45,12 @@ export function SiteFooter({ onNavigateView }: SiteFooterProps) {
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
                 <a
-                  href={VENUE_INFO.dec18RegistrationUrl}
+                  href="https://discord.gg/QgmVbeUSJE"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-link-light"
                 >
-                  <span>Register: Dec 18 Doomsday</span>
+                  <span>GDG Kathmandu Discord</span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
                 <a
@@ -59,7 +59,7 @@ export function SiteFooter({ onNavigateView }: SiteFooterProps) {
                   rel="noopener noreferrer"
                   className="text-link-light"
                 >
-                  <span>Register: Dec 19 DevFest</span>
+                  <span>Register: Dec 19 Main Festival</span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </div>
@@ -69,16 +69,16 @@ export function SiteFooter({ onNavigateView }: SiteFooterProps) {
                 <button
                   type="button"
                   className="inline-text-action"
-                  onClick={() => onNavigateView('schedule', undefined, undefined, 'dec18')}
+                  onClick={() => onNavigateView('schedule', undefined, undefined, 'dec19')}
                 >
-                  Dec 18 Schedule
+                  Dec 19 Schedule
                 </button>
                 <button
                   type="button"
                   className="inline-text-action"
-                  onClick={() => onNavigateView('speakers', undefined, undefined, 'dec18')}
+                  onClick={() => onNavigateView('speakers', undefined, undefined, 'dec19')}
                 >
-                  Dec 18 Mentors &amp; Setup
+                  Dec 19 Speakers
                 </button>
                 <button
                   type="button"
