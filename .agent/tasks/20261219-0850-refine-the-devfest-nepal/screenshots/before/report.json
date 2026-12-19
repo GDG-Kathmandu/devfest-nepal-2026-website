@@ -1,0 +1,128 @@
+[
+  {
+    "view": "overview",
+    "w": 375,
+    "overflow": 0,
+    "height": 8835,
+    "errors": []
+  },
+  {
+    "view": "overview",
+    "w": 768,
+    "overflow": 0,
+    "height": 6438,
+    "errors": []
+  },
+  {
+    "view": "overview",
+    "w": 1440,
+    "overflow": 0,
+    "height": 5372,
+    "errors": []
+  },
+  {
+    "view": "schedule",
+    "w": 375,
+    "overflow": 0,
+    "height": 5319,
+    "errors": []
+  },
+  {
+    "view": "schedule",
+    "w": 768,
+    "overflow": 0,
+    "height": 3907,
+    "errors": []
+  },
+  {
+    "view": "schedule",
+    "w": 1440,
+    "overflow": 0,
+    "height": 3245,
+    "errors": []
+  },
+  {
+    "view": "speakers",
+    "w": 375,
+    "overflow": 0,
+    "height": 5518,
+    "errors": []
+  },
+  {
+    "view": "speakers",
+    "w": 768,
+    "overflow": 0,
+    "height": 3870,
+    "errors": []
+  },
+  {
+    "view": "speakers",
+    "w": 1440,
+    "overflow": 0,
+    "height": 2858,
+    "errors": []
+  },
+  {
+    "view": "codelabs",
+    "w": 375,
+    "overflow": 0,
+    "height": 3499,
+    "errors": []
+  },
+  {
+    "view": "codelabs",
+    "w": 768,
+    "overflow": 0,
+    "height": 2606,
+    "errors": []
+  },
+  {
+    "view": "codelabs",
+    "w": 1440,
+    "overflow": 0,
+    "height": 2279,
+    "errors": []
+  },
+  {
+    "view": "guide",
+    "w": 375,
+    "overflow": 0,
+    "height": 5642,
+    "errors": []
+  },
+  {
+    "view": "guide",
+    "w": 768,
+    "overflow": 0,
+    "height": 3996,
+    "errors": []
+  },
+  {
+    "view": "guide",
+    "w": 1440,
+    "overflow": 0,
+    "height": 3723,
+    "errors": []
+  },
+  {
+    "view": "credits",
+    "w": 375,
+    "overflow": 0,
+    "height": 3290,
+    "errors": []
+  },
+  {
+    "view": "credits",
+    "w": 768,
+    "overflow": 0,
+    "height": 2338,
+    "errors": []
+  },
+  {
+    "view": "credits",
+    "w": 1440,
+    "overflow": 0,
+    "height": 1984,
+    "errors": []
+  }
+]

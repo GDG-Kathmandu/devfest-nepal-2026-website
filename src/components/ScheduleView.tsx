@@ -1,16 +1,14 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Bookmark, Check, Download, ExternalLink } from 'lucide-react';
-import { CODELABS } from '../data/codelabs';
 import { DEC5_SCHEDULE, DEC18_SCHEDULE, DEC19_SCHEDULE, VENUE_INFO } from '../data/eventData';
 import type { CodelabsSubTab, ViewId } from '../data/nav';
 import type { BuildZoneId, EventDayId, ScheduleSession, ScheduleSlot } from '../data/types';
 import type { CodelabZoneFilter } from './CodelabsView';
-import { NowNextPanel, useClockMs } from './NowNextPanel';
+import { useClockMs } from './NowNextPanel';
 import { getNowNext } from '../lib/nowNext';
 
 interface ScheduleViewProps {
   activeDay: EventDayId;
-  onChangeDay: (day: EventDayId) => void;
   savedIds: string[];
   onToggleSave: (id: string, title: string) => void;
   onOpenSession: (session: ScheduleSession, slotTime: string) => void;
@@ -31,12 +29,6 @@ interface RoomGuideEntry {
   codelabZone?: 'LT-04' | 'LT-05' | 'SR-07';
   highlights?: { time: string; detail: string }[];
 }
-
-const DAY_TABS: { id: EventDayId; label: string; badge: string }[] = [
-  { id: 'dec19', label: 'Dec 19 · Main Festival', badge: 'Today' },
-  { id: 'dec18', label: 'Dec 18 · Doomsday Buildathon', badge: 'Completed' },
-  { id: 'dec5', label: 'Dec 5 · Archive', badge: 'Wrapped' },
-];
 
 type Dec18RoomFilter = 'all' | 'Kumari Hall' | 'LT-04' | 'LT-05' | 'LT-06';
 
@@ -100,7 +92,6 @@ const DEC5_ROOMS: RoomGuideEntry[] = [
 
 export function ScheduleView({
   activeDay,
-  onChangeDay,
   savedIds,
   onToggleSave,
   onOpenSession,
@@ -111,15 +102,6 @@ export function ScheduleView({
   const [dec18RoomFilter, setDec18RoomFilter] = useState<Dec18RoomFilter>('all');
   const [selectedDec5Room, setSelectedDec5Room] = useState<BuildZoneId>('LT-04');
   const roomTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const dayTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  const zoneCounts = useMemo(() => {
-    return {
-      'LT-04': CODELABS.filter((l) => l.zone === 'LT-04').length,
-      'LT-05': CODELABS.filter((l) => l.zone === 'LT-05').length,
-      'SR-07': CODELABS.filter((l) => l.zone === 'SR-07').length,
-    };
-  }, []);
 
   const activeSchedule: ScheduleSlot[] =
     activeDay === 'dec18'
@@ -156,21 +138,6 @@ export function ScheduleView({
 
   const activeDec5RoomInfo =
     DEC5_ROOMS.find((r) => r.room === selectedDec5Room) ?? DEC5_ROOMS[0];
-
-  const handleDayKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const total = DAY_TABS.length;
-    let nextIndex: number | null = null;
-    if (e.key === 'ArrowRight') nextIndex = (index + 1) % total;
-    else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + total) % total;
-    else if (e.key === 'Home') nextIndex = 0;
-    else if (e.key === 'End') nextIndex = total - 1;
-
-    if (nextIndex !== null) {
-      e.preventDefault();
-      onChangeDay(DAY_TABS[nextIndex].id);
-      dayTabRefs.current[nextIndex]?.focus();
-    }
-  };
 
   const handleRoomTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const total = DEC5_ROOMS.length;
@@ -219,85 +186,49 @@ export function ScheduleView({
 
   return (
     <>
-      <section className="view-hero-band" aria-labelledby="schedule-heading">
+      <section className="view-hero-band is-compact" aria-labelledby="schedule-heading">
         <div className="container">
-          <div className="event-day-switcher" role="tablist" aria-label="Select DevFest event day">
-            {DAY_TABS.map((tab, index) => {
-              const isActive = activeDay === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  ref={(el) => {
-                    dayTabRefs.current[index] = el;
-                  }}
-                  id={`schedule-day-tab-${tab.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={`schedule-day-panel-${tab.id}`}
-                  tabIndex={isActive ? 0 : -1}
-                  className={`event-day-tab ${isActive ? 'is-active' : ''}`}
-                  onClick={() => onChangeDay(tab.id)}
-                  onKeyDown={(e) => handleDayKeyDown(e, index)}
-                >
-                  <span>{tab.label}</span>
-                  <span className="event-day-tab-badge tabular">{tab.badge}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="guide-hero-top" style={{ marginTop: '1.35rem' }}>
-            <div>
-              <h1 id="schedule-heading" className="view-title">
-                {heroMeta.title}
-              </h1>
-              <p className="view-subtitle">{heroMeta.subtitle}</p>
-            </div>
-            <div className="guide-hero-actions">
-              <a
-                href={heroMeta.regUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary-amber"
-              >
+          <h1 id="schedule-heading" className="view-title">
+            {activeDay === 'dec19' ? 'Schedule · Sat, Dec 19' : heroMeta.title}
+          </h1>
+          <p className="view-subtitle">
+            {activeDay === 'dec19'
+              ? 'Kumari Hall, Islington College · all times NPT'
+              : heroMeta.subtitle}
+          </p>
+          {activeDay === 'dec19' && liveSlotId && (
+            <a
+              className="fest-text-btn"
+              href={`#${liveSlotId}`}
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById(liveSlotId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
+              Jump to what is on now
+            </a>
+          )}
+          {activeDay !== 'dec19' && (
+            <div className="guide-hero-actions archive-hero-actions">
+              <a href={heroMeta.regUrl} target="_blank" rel="noopener noreferrer" className="btn-subtle-dark">
                 <span>{heroMeta.regLabel}</span>
                 <ExternalLink size={14} aria-hidden="true" />
               </a>
-              <button
-                type="button"
-                className="btn-subtle-dark"
-                onClick={() => onNavigateView('speakers', undefined, undefined, activeDay)}
-              >
-                {activeDay === 'dec18'
-                  ? 'Dec 18 Mentors'
-                  : activeDay === 'dec19'
-                    ? 'Dec 19 Speakers'
-                    : 'Dec 5 Slides'}
-              </button>
-              <a
-                href={heroMeta.brochureUrl}
-                download={heroMeta.brochureName}
-                className="btn-subtle-dark"
-              >
+              <a href={heroMeta.brochureUrl} download={heroMeta.brochureName} className="btn-subtle-dark">
                 <Download size={14} aria-hidden="true" />
                 <span>{activeDay === 'dec5' ? 'Handbook PDF' : 'Schedule PNG'}</span>
               </a>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
       <section
         id={`schedule-day-panel-${activeDay}`}
-        role="tabpanel"
-        aria-labelledby={`schedule-day-tab-${activeDay}`}
-        className="band-dark"
+        className="band-dark schedule-band"
         aria-label="Event schedule"
       >
         <div className="container">
-          {activeDay === 'dec19' && <NowNextPanel onDark />}
-
           {/* Clean inline room filter pills for Dec 18 */}
           {activeDay === 'dec18' && (
             <div className="speakers-filter-bar" role="group" aria-label="Filter Dec 18 schedule by room">
@@ -376,7 +307,7 @@ export function ScheduleView({
                           onNavigateView('codelabs', 'all', activeDec5RoomInfo.codelabZone)
                         }
                       >
-                        Browse {zoneCounts[activeDec5RoomInfo.codelabZone]} codelabs in{' '}
+                        Browse codelabs for{' '}
                         {activeDec5RoomInfo.codelabZone}
                       </button>
                     </div>
@@ -456,7 +387,12 @@ export function ScheduleView({
                 if (singleTalk) {
                   const isSaved = savedIds.includes(singleTalk.id);
                   return (
-                    <article key={slot.id} className="slot-row">
+                    <article
+                      key={slot.id}
+                      id={slot.id}
+                      className={`slot-row ${slot.id === liveSlotId ? 'is-live' : ''}`}
+                      aria-current={slot.id === liveSlotId ? 'time' : undefined}
+                    >
                       <div className="slot-row-head">
                         <div className="slot-time tabular">{slot.time}</div>
                         <div className="dec19-talk-row">
@@ -475,6 +411,7 @@ export function ScheduleView({
                             >
                               Details
                             </button>
+                            {activeDay !== 'dec19' && (
                             <button
                               type="button"
                               className={`btn-save-dark ${isSaved ? 'is-saved' : ''}`}
@@ -498,6 +435,7 @@ export function ScheduleView({
                                 </>
                               )}
                             </button>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -508,6 +446,7 @@ export function ScheduleView({
                 return (
                   <article
                     key={slot.id}
+                    id={slot.id}
                     className={`slot-row ${isOpsHuddle ? 'is-tucked-ops' : ''} ${slot.id === liveSlotId ? 'is-live' : ''}`}
                     aria-current={slot.id === liveSlotId ? 'time' : undefined}
                   >
@@ -573,6 +512,7 @@ export function ScheduleView({
                                 >
                                   Details
                                 </button>
+                                {activeDay !== 'dec19' && (
                                 <button
                                   type="button"
                                   className={`btn-save-dark ${isSaved ? 'is-saved' : ''}`}
@@ -596,6 +536,7 @@ export function ScheduleView({
                                     </>
                                   )}
                                 </button>
+                                )}
                               </div>
                             </div>
                           );
@@ -606,6 +547,17 @@ export function ScheduleView({
                 );
               })}
             </div>
+
+            {activeDay === 'dec19' && (
+              <a
+                className="fest-text-btn schedule-download"
+                href={VENUE_INFO.dec19ScheduleBrochurePath}
+                download="DevFest_Nepal_2026_Schedule_Brochure.png"
+              >
+                <Download size={16} aria-hidden="true" />
+                <span>Save the schedule as an image</span>
+              </a>
+            )}
 
             {activeDay === 'dec5' && (
               <aside className="brit-rail" aria-label="Brit Cafe Builder Zone details">

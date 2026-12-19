@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ScheduleSlot } from '../data/types';
-import { formatSlotStart, getClockMs, getNowNext } from '../lib/nowNext';
+import { formatSlotStart, getClockMs, getNowNext, type NowNextPhase } from '../lib/nowNext';
 
 function slotLabel(slot: ScheduleSlot): string {
   const talk = slot.sessions?.[0];
@@ -16,55 +16,105 @@ export function useClockMs(): number {
   return nowMs;
 }
 
-/** Live "Now / Next" strip for Dec 19, driven by Asia/Kathmandu (UTC+5:45) time. */
-export function NowNextPanel({ onDark = false }: { onDark?: boolean }) {
-  const nowMs = useClockMs();
+export interface NowNextText {
+  phase: NowNextPhase;
+  nowLabel: string;
+  nowText: string;
+  nextLabel: string;
+  nextText: string;
+  /** NPT clock, e.g. "12:10 PM NPT". */
+  clock: string;
+  /** Id of the slot in progress, if any. */
+  currentId?: string;
+}
 
+/** Plain-English Now / Next lines for Dec 19, in Nepal Time (UTC+5:45). */
+export function describeNowNext(nowMs: number): NowNextText {
   const { phase, current, next, nptLabel } = getNowNext(nowMs);
+  const clock = nptLabel.split(', ').slice(-1)[0] ?? nptLabel;
+  const isEventDay = nptLabel.includes('Dec 19');
 
-  let nowText: string;
-  let nextText: string | null = null;
   if (phase === 'before') {
-    nowText = next
-      ? next.start && nptLabel.includes('Dec 19')
-        ? `Starts at ${formatSlotStart(next)} NPT`
-        : `Starts Sat, Dec 19 at ${formatSlotStart(next)} NPT`
-      : 'Starts Sat, Dec 19';
-    nextText = next ? slotLabel(next) : null;
-  } else if (phase === 'live' && current) {
-    nowText = slotLabel(current);
-    nextText = next ? `${slotLabel(next)} at ${formatSlotStart(next)}` : 'Event wraps up after this';
-  } else if (phase === 'between' && next) {
-    nowText = 'Break between sessions';
-    nextText = `${slotLabel(next)} at ${formatSlotStart(next)}`;
-  } else {
-    nowText = 'Event ended';
-    nextText = 'Thank you for joining. 30 Days of Building follows in Jan 2027.';
+    return {
+      phase,
+      nowLabel: 'Starts',
+      nowText: next
+        ? isEventDay
+          ? `Today at ${formatSlotStart(next)} NPT, Kumari Hall`
+          : `Sat, Dec 19 at ${formatSlotStart(next)} NPT, Kumari Hall`
+        : 'Sat, Dec 19',
+      nextLabel: 'First',
+      nextText: next ? slotLabel(next) : 'Registration & Check-In',
+      clock: isEventDay ? clock : nptLabel,
+    };
   }
+  if (phase === 'live' && current) {
+    return {
+      phase,
+      nowLabel: 'Now',
+      nowText: slotLabel(current),
+      nextLabel: 'Next',
+      nextText: next ? `${formatSlotStart(next)} · ${slotLabel(next)}` : 'Event ends at 4:30 PM',
+      clock,
+      currentId: current.id,
+    };
+  }
+  if (phase === 'between' && next) {
+    return {
+      phase,
+      nowLabel: 'Now',
+      nowText: 'Short break',
+      nextLabel: 'Next',
+      nextText: `${formatSlotStart(next)} · ${slotLabel(next)}`,
+      clock,
+    };
+  }
+  return {
+    phase: 'ended',
+    nowLabel: 'Done',
+    nowText: 'DevFest Nepal 2026 has ended. Thank you for joining.',
+    nextLabel: 'Next',
+    nextText: '30 Days of Building, Jan 2027',
+    clock: isEventDay ? clock : nptLabel,
+  };
+}
 
-  const labelA = phase === 'before' ? 'Starts' : phase === 'ended' ? 'Status' : 'Now';
-  const labelB = phase === 'before' ? 'First up' : phase === 'ended' ? 'Next' : 'Next';
+interface NowNextStripProps {
+  /** Opens the schedule (or scrolls to the live slot when already there). */
+  onOpenSchedule: () => void;
+}
+
+/**
+ * Compact two-line Now / Next strip that sits inside the sticky header on the
+ * four top-level pages. Fixed height so the 30-second refresh never shifts layout.
+ */
+export function NowNextStrip({ onOpenSchedule }: NowNextStripProps) {
+  const nowMs = useClockMs();
+  const t = describeNowNext(nowMs);
 
   return (
-    <div
-      className={`now-next ${onDark ? 'is-dark' : ''}`}
-      role="status"
-      aria-live="polite"
-      data-phase={phase}
-    >
-      <div className="now-next-cell">
-        <span className="now-next-label">{labelA}</span>
-        <span className="now-next-value">
-          {phase === 'before' ? nowText.replace(/^Starts /, '') : nowText}
-        </span>
+    <div className="now-strip" data-phase={t.phase}>
+      <div className="container">
+        <a
+          className="now-strip-link"
+          href="?view=schedule&day=dec19"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenSchedule();
+          }}
+        >
+          <span className="now-strip-row">
+            <span className="now-strip-label">{t.nowLabel}</span>
+            <span className="now-strip-text">{t.nowText}</span>
+            <span className="now-strip-clock tabular">{t.clock}</span>
+          </span>
+          <span className="now-strip-row is-next">
+            <span className="now-strip-label">{t.nextLabel}</span>
+            <span className="now-strip-text">{t.nextText}</span>
+          </span>
+          <span className="sr-only">Open the full schedule</span>
+        </a>
       </div>
-      {nextText && (
-        <div className="now-next-cell">
-          <span className="now-next-label">{labelB}</span>
-          <span className="now-next-value">{nextText}</span>
-        </div>
-      )}
-      <span className="now-next-clock tabular">{nptLabel}</span>
     </div>
   );
 }

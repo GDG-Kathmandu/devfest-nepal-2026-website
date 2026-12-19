@@ -1,20 +1,48 @@
-import { useCallback, useEffect, useState } from 'react';
-import { CodelabsView, type CodelabZoneFilter } from './components/CodelabsView';
-import { CreditsView } from './components/CreditsView';
-import { PlanDrawer, SessionDrawer, SpeakerDrawer } from './components/Drawers';
-import { GuideView } from './components/GuideView';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import type { CodelabZoneFilter } from './components/CodelabsView';
+import { SessionDrawer, SpeakerDrawer } from './components/Drawers';
+import { ArchiveBanner } from './components/FestivalBlocks';
+import { MoreView } from './components/MoreView';
 import { OverviewView } from './components/OverviewView';
 import { ScheduleView } from './components/ScheduleView';
 import { SiteFooter } from './components/SiteFooter';
-import { SiteHeader } from './components/SiteHeader';
+import { BottomNav, SiteHeader } from './components/SiteHeader';
 import { SpeakersView } from './components/SpeakersView';
 import { ALL_SPEAKERS } from './data/eventData';
-import type { CodelabsSubTab, ViewId } from './data/nav';
+import {
+  isArchivePage,
+  navSectionFor,
+  type CodelabsSubTab,
+  type NavSectionId,
+  type ViewId,
+} from './data/nav';
 import type { EventDayId, ScheduleSession, Speaker } from './data/types';
+
+// Past events & resources: loaded on demand so today's pages stay light.
+const CodelabsView = lazy(() =>
+  import('./components/CodelabsView').then((m) => ({ default: m.CodelabsView }))
+);
+const CreditsView = lazy(() =>
+  import('./components/CreditsView').then((m) => ({ default: m.CreditsView }))
+);
+const GuideView = lazy(() =>
+  import('./components/GuideView').then((m) => ({ default: m.GuideView }))
+);
+const PlanDrawer = lazy(() =>
+  import('./components/PlanDrawer').then((m) => ({ default: m.PlanDrawer }))
+);
+
+function ArchiveLoading() {
+  return (
+    <div className="archive-loading" role="status">
+      Loading…
+    </div>
+  );
+}
 
 const PLAN_STORAGE_KEY = 'devfest-nepal-2026-plan';
 
-const VALID_VIEWS: ViewId[] = ['overview', 'schedule', 'speakers', 'codelabs', 'credits', 'guide'];
+const VALID_VIEWS: ViewId[] = ['overview', 'schedule', 'speakers', 'more', 'codelabs', 'credits', 'guide'];
 const VALID_DAYS: EventDayId[] = ['dec18', 'dec19', 'dec5'];
 const VALID_SUB_TABS: CodelabsSubTab[] = ['start-here', 'all', 'prompts', 'recipes-decks'];
 const VALID_ZONES: CodelabZoneFilter[] = ['all', 'LT-04', 'LT-05', 'SR-07'];
@@ -23,9 +51,20 @@ const VIEW_TITLES: Record<ViewId, string> = {
   overview: 'Today: DevFest Nepal 2026 Main Festival (Dec 19) | GDG Kathmandu',
   schedule: 'Dec 19 Schedule · DevFest Nepal 2026 | GDG Kathmandu',
   speakers: 'Dec 19 Speakers · DevFest Nepal 2026 | GDG Kathmandu',
-  codelabs: 'Codelabs, Prompts & Decks · DevFest Nepal 2026 | GDG Kathmandu',
+  more: 'Venue, Community & Past Events · DevFest Nepal 2026 | GDG Kathmandu',
+  codelabs: 'Codelabs, Prompts & Decks (Past Events) · DevFest Nepal 2026',
   credits: 'Cloud Credits Archive (Dec 7–15) · DevFest Nepal 2026',
-  guide: 'Guide, Brochures & Badges · DevFest Nepal 2026',
+  guide: 'Guide, Brochures & Badges (Past Events) · DevFest Nepal 2026',
+};
+
+const ARCHIVE_TITLES: Record<string, string> = {
+  'schedule-dec18': 'Dec 18 Doomsday Buildathon schedule',
+  'schedule-dec5': 'Dec 5 Buildathon schedule',
+  'speakers-dec18': 'Dec 18 Doomsday Buildathon mentors',
+  'speakers-dec5': 'Dec 5 Buildathon speakers',
+  codelabs: 'Codelabs and starter prompts',
+  guide: 'Setup guide and cloud benefits',
+  credits: 'Cloud credits (Dec 7 to 15)',
 };
 
 const CODELAB_SUBTAB_TITLES: Record<CodelabsSubTab, string> = {
@@ -167,8 +206,12 @@ export function App() {
 
   useEffect(() => {
     document.title =
-      activeView === 'codelabs' ? CODELAB_SUBTAB_TITLES[codelabsSubTab] : VIEW_TITLES[activeView];
-  }, [activeView, codelabsSubTab]);
+      activeView === 'codelabs'
+        ? CODELAB_SUBTAB_TITLES[codelabsSubTab]
+        : (activeView === 'schedule' || activeView === 'speakers') && activeDay !== 'dec19'
+          ? `${ARCHIVE_TITLES[`${activeView}-${activeDay}`]} (Past Events) · DevFest Nepal 2026`
+          : VIEW_TITLES[activeView];
+  }, [activeView, activeDay, codelabsSubTab]);
 
   useEffect(() => {
     try {
@@ -272,13 +315,30 @@ export function App() {
     [activeDay, codelabsSubTab, codelabsZoneFilter, selectedSpeaker, pushHistory]
   );
 
-  const handleChangeDay = useCallback(
-    (day: EventDayId) => {
-      setActiveDay(day);
-      pushHistory(activeView, day, codelabsSubTab, codelabsZoneFilter, selectedSpeaker?.id ?? null);
+  const handleSelectSection = useCallback(
+    (section: NavSectionId) => {
+      handleNavigateView(
+        section,
+        undefined,
+        undefined,
+        section === 'schedule' || section === 'speakers' ? 'dec19' : undefined
+      );
     },
-    [activeView, codelabsSubTab, codelabsZoneFilter, selectedSpeaker, pushHistory]
+    [handleNavigateView]
   );
+
+  const handleOpenSchedule = useCallback(() => {
+    if (activeView === 'schedule' && activeDay === 'dec19') {
+      const live = document.querySelector<HTMLElement>('.slot-row.is-live');
+      if (live) {
+        live.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    handleNavigateView('schedule', undefined, undefined, 'dec19');
+  }, [activeView, activeDay, handleNavigateView]);
+
+  const handleBackToMore = useCallback(() => handleNavigateView('more'), [handleNavigateView]);
 
   const handleChangeSubTab = useCallback(
     (tab: CodelabsSubTab) => {
@@ -372,6 +432,13 @@ export function App() {
 
   const handleCloseSession = useCallback(() => setSelectedSession(null), []);
 
+  const activeSection = navSectionFor(activeView, activeDay);
+  const onArchivePage = isArchivePage(activeView, activeDay);
+  const archiveTitle =
+    ARCHIVE_TITLES[
+      activeView === 'schedule' || activeView === 'speakers' ? `${activeView}-${activeDay}` : activeView
+    ];
+
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -379,21 +446,22 @@ export function App() {
       </a>
 
       <SiteHeader
-        activeView={activeView}
-        onSelectView={handleNavigateView}
-        savedCount={savedIds.length}
-        onOpenPlan={handleOpenPlan}
+        activeSection={activeSection}
+        onSelectSection={handleSelectSection}
+        showNowNext={!onArchivePage}
+        onOpenSchedule={handleOpenSchedule}
       />
 
-      <main id="main-content" tabIndex={-1}>
-        {activeView === 'overview' && (
-          <OverviewView onNavigateView={handleNavigateView} />
+      <main id="main-content" tabIndex={-1} className={onArchivePage ? 'is-archive' : undefined}>
+        {onArchivePage && archiveTitle && (
+          <ArchiveBanner title={archiveTitle} onBack={handleBackToMore} />
         )}
+
+        {activeView === 'overview' && <OverviewView onNavigateView={handleNavigateView} />}
 
         {activeView === 'schedule' && (
           <ScheduleView
             activeDay={activeDay}
-            onChangeDay={handleChangeDay}
             savedIds={savedIds}
             onToggleSave={handleToggleSave}
             onOpenSession={handleOpenSession}
@@ -404,7 +472,6 @@ export function App() {
         {activeView === 'speakers' && (
           <SpeakersView
             activeDay={activeDay}
-            onChangeDay={handleChangeDay}
             onSelectSpeaker={handleSelectSpeaker}
             savedIds={savedIds}
             onToggleSave={handleToggleSave}
@@ -412,51 +479,67 @@ export function App() {
           />
         )}
 
-        {activeView === 'codelabs' && (
-          <CodelabsView
-            subTab={codelabsSubTab}
-            onChangeSubTab={handleChangeSubTab}
-            zoneFilter={codelabsZoneFilter}
-            onChangeZoneFilter={handleChangeZoneFilter}
-            savedIds={savedIds}
-            onToggleSave={handleToggleSave}
-            copiedKey={copiedKey}
-            onCopy={handleCopy}
+        {activeView === 'more' && (
+          <MoreView
+            savedCount={savedIds.length}
+            onOpenPlan={handleOpenPlan}
             onNavigateView={handleNavigateView}
           />
         )}
 
-        {activeView === 'credits' && (
-          <CreditsView
-            copiedKey={copiedKey}
-            onCopy={handleCopy}
-            onOpenCreditsVideo={handleOpenCreditsVideo}
-            nowMs={nowMs}
-          />
-        )}
+        <Suspense fallback={<ArchiveLoading />}>
+          {activeView === 'codelabs' && (
+            <CodelabsView
+              subTab={codelabsSubTab}
+              onChangeSubTab={handleChangeSubTab}
+              zoneFilter={codelabsZoneFilter}
+              onChangeZoneFilter={handleChangeZoneFilter}
+              savedIds={savedIds}
+              onToggleSave={handleToggleSave}
+              copiedKey={copiedKey}
+              onCopy={handleCopy}
+              onNavigateView={handleNavigateView}
+            />
+          )}
 
-        {activeView === 'guide' && (
-          <GuideView
-            copiedKey={copiedKey}
-            onCopy={handleCopy}
-            onOpenCreditsTab={handleOpenCreditsTab}
-            nowMs={nowMs}
-          />
-        )}
+          {activeView === 'credits' && (
+            <CreditsView
+              copiedKey={copiedKey}
+              onCopy={handleCopy}
+              onOpenCreditsVideo={handleOpenCreditsVideo}
+              nowMs={nowMs}
+            />
+          )}
+
+          {activeView === 'guide' && (
+            <GuideView
+              copiedKey={copiedKey}
+              onCopy={handleCopy}
+              onOpenCreditsTab={handleOpenCreditsTab}
+              nowMs={nowMs}
+            />
+          )}
+        </Suspense>
       </main>
 
-      <SiteFooter onNavigateView={handleNavigateView} />
+      <SiteFooter />
 
-      <PlanDrawer
-        open={planDrawerOpen}
-        onClose={handleClosePlan}
-        savedIds={savedIds}
-        onToggleSave={handleToggleSave}
-        onClearPlan={handleClearPlan}
-        onNavigateView={handleNavigateView}
-        copiedKey={copiedKey}
-        onCopy={handleCopy}
-      />
+      <BottomNav activeSection={activeSection} onSelectSection={handleSelectSection} />
+
+      {planDrawerOpen && (
+        <Suspense fallback={null}>
+          <PlanDrawer
+            open={planDrawerOpen}
+            onClose={handleClosePlan}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            onClearPlan={handleClearPlan}
+            onNavigateView={handleNavigateView}
+            copiedKey={copiedKey}
+            onCopy={handleCopy}
+          />
+        </Suspense>
+      )}
 
       <SpeakerDrawer
         speaker={selectedSpeaker}

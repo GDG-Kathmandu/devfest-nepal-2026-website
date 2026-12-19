@@ -191,6 +191,27 @@ export const DEC18_SCHEDULE: ScheduleSlot[] = [
   },
 ];
 
+/**
+ * Community links from the Dec 19 stage slideshow ("Where to Find Us").
+ * Discord and GDG Community URLs are exact; Instagram, LinkedIn, Facebook and X
+ * URLs are built from the handles printed on the slide.
+ */
+export const COMMUNITY_LINKS: { id: string; label: string; handle: string; url: string }[] = [
+  { id: 'gdg', label: 'GDG Community', handle: 'gdg.community.dev/gdg-kathmandu', url: VENUE_INFO.gdgChapterUrl },
+  { id: 'discord', label: 'Discord', handle: 'discord.gg/QgmVbeUSJE', url: 'https://discord.gg/QgmVbeUSJE' },
+  { id: 'instagram', label: 'Instagram', handle: '@gdg.kathmandu', url: 'https://www.instagram.com/gdg.kathmandu/' },
+  { id: 'linkedin', label: 'LinkedIn', handle: 'company/gdg-kathmandu', url: 'https://www.linkedin.com/company/gdg-kathmandu/' },
+  { id: 'facebook', label: 'Facebook', handle: 'fb.com/gdg.kathmandu', url: 'https://www.facebook.com/gdg.kathmandu' },
+  { id: 'x', label: 'X (Twitter)', handle: '@gdgkathmandu', url: 'https://x.com/gdgkathmandu' },
+];
+
+/** Badge and handbook links from the slideshow "Scan, Claim Badges" slide. */
+export const DEC19_BADGE_LINKS: { label: string; note: string; url: string }[] = [
+  { label: 'DevFest 2026 Attendee Badge', note: 'goo.gle/devfest26-attendee', url: 'https://goo.gle/devfest26-attendee' },
+  { label: 'Builder Member Badge (#AIBuilders)', note: 'goo.gle/builders', url: 'https://goo.gle/builders' },
+  { label: 'Vibe Coding Handbook', note: 'g.dev/ai/vibecode-np', url: 'https://g.dev/ai/vibecode-np' },
+];
+
 export const DEC19_SCHEDULE: ScheduleSlot[] = [
   {
     id: 'd19-slot-reg',

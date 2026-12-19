@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useState } from 'react';
 import { Bookmark, Check, Download, ExternalLink, FileText } from 'lucide-react';
 import {
   CONFIRMED_SPEAKERS,
@@ -12,7 +12,6 @@ import type { CodelabZoneFilter } from './CodelabsView';
 
 interface SpeakersViewProps {
   activeDay: EventDayId;
-  onChangeDay: (day: EventDayId) => void;
   onSelectSpeaker: (speaker: Speaker) => void;
   savedIds: string[];
   onToggleSave: (id: string, title: string) => void;
@@ -25,14 +24,7 @@ interface SpeakersViewProps {
 }
 
 type Dec18Filter = 'all' | 'LT-04' | 'LT-05' | 'LT-06' | 'setup';
-type Dec19Filter = 'all' | 'builder' | 'developer';
 type Dec5Filter = 'all' | 'LT-04' | 'LT-05' | 'SR-07' | 'builder';
-
-const DAY_TABS: { id: EventDayId; label: string; countLabel: string }[] = [
-  { id: 'dec19', label: 'Dec 19 · Main Festival Speakers', countLabel: '6' },
-  { id: 'dec18', label: 'Dec 18 · Doomsday Mentors (Completed)', countLabel: '6' },
-  { id: 'dec5', label: 'Dec 5 · Archive & Slides', countLabel: '6' },
-];
 
 const DEC18_COLUMNS: { room: 'LT-04' | 'LT-05' | 'LT-06'; title: string }[] = [
   { room: 'LT-04', title: 'Agentic Web & Local Gemma' },
@@ -91,31 +83,13 @@ function getInitials(name: string): string {
 
 export function SpeakersView({
   activeDay,
-  onChangeDay,
   onSelectSpeaker,
   savedIds,
   onToggleSave,
   onNavigateView,
 }: SpeakersViewProps) {
   const [dec18Filter, setDec18Filter] = useState<Dec18Filter>('all');
-  const [dec19Filter, setDec19Filter] = useState<Dec19Filter>('all');
   const [dec5Filter, setDec5Filter] = useState<Dec5Filter>('all');
-  const dayTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  const handleDayKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const total = DAY_TABS.length;
-    let nextIndex: number | null = null;
-    if (e.key === 'ArrowRight') nextIndex = (index + 1) % total;
-    else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + total) % total;
-    else if (e.key === 'Home') nextIndex = 0;
-    else if (e.key === 'End') nextIndex = total - 1;
-
-    if (nextIndex !== null) {
-      e.preventDefault();
-      onChangeDay(DAY_TABS[nextIndex].id);
-      dayTabRefs.current[nextIndex]?.focus();
-    }
-  };
 
   const heroMeta =
     activeDay === 'dec18'
@@ -158,56 +132,21 @@ export function SpeakersView({
       ? DEC5_COLUMNS.filter((c) => c.room === dec5Filter)
       : DEC5_COLUMNS;
 
-  const filteredDec19Speakers = DEC19_SPEAKERS.filter((s) => {
-    if (dec19Filter === 'all') return true;
-    if (dec19Filter === 'builder') return s.audienceFit === 'Builder-friendly + Developer';
-    return s.audienceFit === 'Developer-focused';
-  });
-
   return (
     <>
-      <section className="view-hero-band" aria-labelledby="speakers-heading">
+      <section className="view-hero-band is-compact" aria-labelledby="speakers-heading">
         <div className="container">
-          <div className="event-day-switcher" role="tablist" aria-label="Select speaker lineup day">
-            {DAY_TABS.map((tab, index) => {
-              const isActive = activeDay === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  ref={(el) => {
-                    dayTabRefs.current[index] = el;
-                  }}
-                  id={`speakers-day-tab-${tab.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={`speakers-day-panel-${tab.id}`}
-                  tabIndex={isActive ? 0 : -1}
-                  className={`event-day-tab ${isActive ? 'is-active' : ''}`}
-                  onClick={() => onChangeDay(tab.id)}
-                  onKeyDown={(e) => handleDayKeyDown(e, index)}
-                >
-                  <span>{tab.label}</span>
-                  <span className="event-day-tab-badge tabular">{tab.countLabel}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="guide-hero-top" style={{ marginTop: '1.5rem' }}>
-            <div>
-              <h1 id="speakers-heading" className="view-title">
-                {heroMeta.title}
-              </h1>
-              <p className="view-subtitle">{heroMeta.subtitle}</p>
-            </div>
-            <div className="guide-hero-actions">
-              <a
-                href={heroMeta.regUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary-amber"
-              >
+          <h1 id="speakers-heading" className="view-title">
+            {activeDay === 'dec19' ? 'Speakers · Sat, Dec 19' : heroMeta.title}
+          </h1>
+          <p className="view-subtitle">
+            {activeDay === 'dec19'
+              ? 'Six talks on the main stage in Kumari Hall, 11:30 AM to 4:00 PM NPT'
+              : heroMeta.subtitle}
+          </p>
+          {activeDay !== 'dec19' && (
+            <div className="guide-hero-actions archive-hero-actions">
+              <a href={heroMeta.regUrl} target="_blank" rel="noopener noreferrer" className="btn-subtle-dark">
                 {activeDay === 'dec5' && <FileText size={15} aria-hidden="true" />}
                 <span>{heroMeta.regLabel}</span>
                 <ExternalLink size={14} aria-hidden="true" />
@@ -220,36 +159,25 @@ export function SpeakersView({
                 View Day Schedule
               </button>
               {activeDay !== 'dec5' ? (
-                <a
-                  href={heroMeta.brochureUrl}
-                  download={heroMeta.brochureName}
-                  className="btn-subtle-dark"
-                >
+                <a href={heroMeta.brochureUrl} download={heroMeta.brochureName} className="btn-subtle-dark">
                   <Download size={14} aria-hidden="true" />
                   <span>{heroMeta.brochureLabel}</span>
                 </a>
               ) : (
-                <a
-                  href={heroMeta.brochureUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-subtle-dark"
-                >
+                <a href={heroMeta.brochureUrl} target="_blank" rel="noopener noreferrer" className="btn-subtle-dark">
                   <span>{heroMeta.brochureLabel}</span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
               )}
             </div>
-          </div>
+          )}
         </div>
       </section>
 
       <section
         id={`speakers-day-panel-${activeDay}`}
-        role="tabpanel"
-        aria-labelledby={`speakers-day-tab-${activeDay}`}
-        className="band-dark"
-        aria-label="Speakers and technical workshops"
+        className="band-dark schedule-band"
+        aria-label="Speakers and sessions"
       >
         <div className="container">
           {/* DEC 18 DOOMSDAY BUILDATHON MENTORS */}
@@ -441,43 +369,14 @@ export function SpeakersView({
             <>
               <div className="partner-spotlight-strip">
                 <div>
-                  <span className="slot-partner-badge">Partner Session · 11:00 – 11:30 AM NPT</span>
-                  <h2 className="speaker-block-title" style={{ marginTop: '0.35rem' }}>
-                    Niural AI — Roshan Lama
-                  </h2>
+                  <span className="slot-partner-badge">Partner session · 11:00 – 11:30 AM NPT</span>
+                  <h2 className="speaker-block-title partner-spotlight-title">Niural AI: Roshan Lama</h2>
                 </div>
-                <span className="mono tabular" style={{ color: '#fdba74', fontSize: '0.875rem', fontWeight: 600 }}>
-                  Kumari Hall · 30 min
-                </span>
-              </div>
-
-              <div className="speakers-filter-bar" role="group" aria-label="Filter Dec 19 speakers">
-                {(
-                  [
-                    { id: 'all', label: 'All Speakers (6)' },
-                    { id: 'builder', label: 'Builder-friendly + Developer' },
-                    { id: 'developer', label: 'Developer-focused' },
-                  ] as { id: Dec19Filter; label: string }[]
-                ).map((opt) => {
-                  const isActive = dec19Filter === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      className={`dark-toggle-pill ${isActive ? 'is-active' : ''}`}
-                      aria-pressed={isActive}
-                      onClick={() => setDec19Filter(opt.id)}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
+                <span className="mono tabular partner-spotlight-meta">Kumari Hall · 30 min</span>
               </div>
 
               <div className="speakers-matrix-row is-cols-2">
-                {filteredDec19Speakers.map((speaker) => {
-                  const isSaved = savedIds.includes(speaker.sessionId);
-
+                {DEC19_SPEAKERS.map((speaker) => {
                   return (
                     <article
                       key={speaker.id}
@@ -489,20 +388,7 @@ export function SpeakersView({
                           {getInitials(speaker.name)}
                         </div>
                         <div>
-                          <div className="speaker-name-row">
-                            <h3 className="speaker-name">{speaker.name}</h3>
-                            <a
-                              href={speaker.linkedinUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-link-dark"
-                              style={{ fontSize: '0.8125rem' }}
-                              aria-label={`${speaker.name} on LinkedIn`}
-                            >
-                              <span>LinkedIn</span>
-                              <ExternalLink size={12} aria-hidden="true" />
-                            </a>
-                          </div>
+                          <h3 className="speaker-name">{speaker.name}</h3>
                           {speaker.affiliation && (
                             <p className="speaker-affiliation">{speaker.affiliation}</p>
                           )}
@@ -520,38 +406,23 @@ export function SpeakersView({
 
                       <p className="speaker-summary">{speaker.plainEnglishSummary}</p>
 
-                      <div className="speaker-footer-actions" style={{ marginTop: 'auto' }}>
+                      <div className="speaker-footer-actions speaker-actions-dec19">
                         <button
                           type="button"
                           className="btn-subtle-dark"
                           onClick={() => onSelectSpeaker(speaker)}
                         >
-                          Session Details
+                          Session details
                         </button>
-
-                        <button
-                          type="button"
-                          className={`btn-save-dark ${isSaved ? 'is-saved' : ''}`}
-                          aria-pressed={isSaved}
-                          aria-label={
-                            isSaved
-                              ? `Remove ${speaker.topic} from My Plan`
-                              : `Save ${speaker.topic} to My Plan`
-                          }
-                          onClick={() => onToggleSave(speaker.sessionId, speaker.topic)}
+                        <a
+                          href={speaker.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-subtle-dark"
                         >
-                          {isSaved ? (
-                            <>
-                              <Check size={15} aria-hidden="true" />
-                              <span>Saved</span>
-                            </>
-                          ) : (
-                            <>
-                              <Bookmark size={15} aria-hidden="true" />
-                              <span>Save</span>
-                            </>
-                          )}
-                        </button>
+                          <span>LinkedIn</span>
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
                       </div>
                     </article>
                   );

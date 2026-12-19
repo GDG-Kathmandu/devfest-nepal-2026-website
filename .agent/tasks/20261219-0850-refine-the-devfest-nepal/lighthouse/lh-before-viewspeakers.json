@@ -1,0 +1,24 @@
+{
+  "scores": {
+    "performance": 99,
+    "accessibility": 97,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": [
+    "first-contentful-paint=1.6 s",
+    "largest-contentful-paint=1.6 s",
+    "total-blocking-time=0 ms",
+    "cumulative-layout-shift=0.001",
+    "speed-index=1.6 s"
+  ],
+  "failing": [
+    "color-contrast: 0",
+    "label-content-name-mismatch: 0",
+    "unused-javascript: Est savings of 54 KiB",
+    "cache-insight: Est savings of 209 KiB",
+    "image-delivery-insight: Est savings of 97 KiB",
+    "network-dependency-tree-insight: 0",
+    "render-blocking-insight: Est savings of 890 ms"
+  ]
+}
