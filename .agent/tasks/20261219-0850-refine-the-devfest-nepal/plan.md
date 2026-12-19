@@ -78,3 +78,6 @@ Owner: remove 30 Days of Building; the left-aligned sponsors section leaves the 
 Owner: add the Veel logo (find the official one) and make every logo equally big.
 - Veel's official logo is from veelapp.com, the site that ships it: https://cdn.veelapp.com/REVAMP/Icons/veel_logo.svg (light-surface version, 6 KB, no scripts). It is saved as public/assets/partners/veel.svg under the existing Creative Partner tier.
 - Partners become one uniform grid of identical white tiles, with the tier name as a caption. Every logo is sized to the same visual area (6,400 px², capped at 168×84). Islington's crest gets a small boost for its built-in whitespace. Om Stationery Center has no logo in any source, so it stays a wordmark.
+
+## Round 4: owner reply (relayed)
+The owner asked to change "Main Festival" to "Conference Day". The rename covers all visible text: hero, page and tab titles, meta, OG and Twitter tags, the schedule title, credits, the plan drawer, event data and README. URLs and query params are unchanged. The slideshow and handbook in the other repo are not touched.

@@ -1,6 +1,6 @@
 # DevFest Nepal 2026 — Official Event Website (GDG Kathmandu)
 
-Static React + TypeScript + Vite web application for **DevFest Nepal 2026** (*"Build, Secure, Scale"*), focused today on **Sat, Dec 19, 2026 (`Main Festival`)**, 10:00 AM–4:30 PM NPT in Kumari Hall at **Islington College, Kamal Margha, Kathmandu**, for **Builders and Developers**. The **Dec 18 Doomsday Buildathon** and **Dec 5 Agents of Change: Buildathon** are completed and kept as archive; **Jan 2027 (`30 Days of Building`)** comes next.
+Static React + TypeScript + Vite web application for **DevFest Nepal 2026** (*"Build, Secure, Scale"*), focused today on **Sat, Dec 19, 2026 (`Conference Day`)**, 10:00 AM–4:30 PM NPT in Kumari Hall at **Islington College, Kamal Margha, Kathmandu**, for **Builders and Developers**. The **Dec 18 Doomsday Buildathon** and **Dec 5 Agents of Change: Buildathon** are completed and kept as archive; **Jan 2027 (`30 Days of Building`)** comes next.
 
 ## Features
 

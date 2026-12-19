@@ -131,7 +131,7 @@ export function CreditsView({
                 rel="noopener noreferrer"
                 className="btn-subtle-dark"
               >
-                <span>Register: Dec 19 Main Festival</span>
+                <span>Register: Dec 19 Conference Day</span>
                 <ExternalLink size={14} aria-hidden="true" />
               </a>
               <button

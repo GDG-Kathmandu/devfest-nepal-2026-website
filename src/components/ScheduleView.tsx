@@ -166,7 +166,7 @@ export function ScheduleView({
         }
       : activeDay === 'dec19'
         ? {
-            title: 'Today: DevFest Nepal 2026 — Main Festival',
+            title: 'Today: DevFest Nepal 2026 — Conference Day',
             subtitle: 'Sat, Dec 19, 2026 · 10:00 AM – 4:30 PM NPT · Kumari Hall, Islington College, Kathmandu',
             regUrl: VENUE_INFO.dec19RegistrationUrl,
             regLabel: 'Register (Dec 19)',

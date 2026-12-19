@@ -1156,7 +1156,7 @@ export const SUBMISSION_MILESTONES = [
   { date: 'Dec 15 · Closed', activity: 'GDG Kathmandu 10-day project submission window & daily $5 Cloud credit links (Dec 7–15) concluded.' },
   { date: 'Dec 17 · Completed', activity: 'Five Doomsday Buildathon Demo Space finalists shortlisted and notified.' },
   { date: 'Dec 18 · Completed', activity: 'Doomsday Buildathon wrapped at Islington College. Thank you to the finalist teams and mentors.' },
-  { date: 'Dec 19 · Today', activity: 'DevFest Nepal 2026 Main Festival at Islington College (10:00 AM – 4:30 PM NPT).' },
+  { date: 'Dec 19 · Today', activity: 'DevFest Nepal 2026 Conference Day at Islington College (10:00 AM – 4:30 PM NPT).' },
 ];
 
 export const OFFICIAL_BADGES = [
@@ -1266,7 +1266,7 @@ export const EVENT_ARC: EventMilestone[] = [
     step: 5,
     date: 'Sat, Dec 19, 2026',
     time: 'Today · 10:00 AM–4:30 PM NPT',
-    title: 'DevFest Nepal 2026 — Main Festival',
+    title: 'DevFest Nepal 2026 — Conference Day',
     venue: 'Kumari Hall, Islington College, Kathmandu',
     scale: '350 participants · 1 main track',
     scope:

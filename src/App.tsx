@@ -48,7 +48,7 @@ const VALID_SUB_TABS: CodelabsSubTab[] = ['start-here', 'all', 'prompts', 'recip
 const VALID_ZONES: CodelabZoneFilter[] = ['all', 'LT-04', 'LT-05', 'SR-07'];
 
 const VIEW_TITLES: Record<ViewId, string> = {
-  overview: 'Today: DevFest Nepal 2026 Main Festival (Dec 19) | GDG Kathmandu',
+  overview: 'Today: DevFest Nepal 2026 Conference Day (Dec 19) | GDG Kathmandu',
   schedule: 'Dec 19 Schedule · DevFest Nepal 2026 | GDG Kathmandu',
   speakers: 'Dec 19 Speakers · DevFest Nepal 2026 | GDG Kathmandu',
   more: 'Venue, Community & Past Events · DevFest Nepal 2026 | GDG Kathmandu',

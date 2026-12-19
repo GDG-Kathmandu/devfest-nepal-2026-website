@@ -47,4 +47,6 @@ CLAUDE.md still describes Jan 2027 as "30 Days of Building". I left it because i
 
 Owner round 3 (relayed reply): Veel logo added from Veel's official site (https://cdn.veelapp.com/REVAMP/Icons/veel_logo.svg, found on https://veelapp.com; Veel is the US AI creator-marketing platform with a Kathmandu office). Partners are now a uniform grid with equal-area logo sizing (OverviewView.tsx logoBox, festival.css .partner-grid). The verifier's round-2 defects ("In Association with" left-aligned at 375, Islington logo tiny) are fixed by this grid. The footer logo is lazy and loads on scroll (checked). This round I ran the checks myself (both verify-fix rounds were already used): build, the clock, deep links, saved plan, images, tap targets, above-the-fold and Lighthouse all pass. The after screenshots were regenerated with scrolling so the logos appear.
 
+Owner round 4 (relayed): "Main Festival" is renamed to "Conference Day" in all site text: hero, document title, meta/OG/Twitter, schedule, credits, plan drawer, event data and README (12 places). Links and deep links are unchanged. The build has no "Main Festival" left. Checks rerun: Now/Next, deep links, tap targets and console all pass. CLAUDE.md still says "Main Festival" because it is project documentation, so it is left for the owner.
+
 Open questions: none

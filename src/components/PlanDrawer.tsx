@@ -157,7 +157,7 @@ export function PlanDrawer({
           {savedIds.length === 0 ? (
             <div className="drawer-section">
               <p className="drawer-copy" style={{ marginBottom: '1.25rem' }}>
-                Nothing saved yet. Tap <strong>Save</strong> on any Sat, Dec 19 Main Festival talk or self-paced codelab to build your DevFest itinerary.
+                Nothing saved yet. Tap <strong>Save</strong> on any Sat, Dec 19 Conference Day talk or self-paced codelab to build your DevFest itinerary.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <button

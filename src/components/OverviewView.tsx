@@ -155,7 +155,7 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
 
               <h1 id="hero-heading" className="hero-title">
                 DevFest Nepal 2026
-                <span className="hero-title-accent">Main Festival</span>
+                <span className="hero-title-accent">Conference Day</span>
               </h1>
               <span className="google-bar hero-google-bar" aria-hidden="true" />
 
