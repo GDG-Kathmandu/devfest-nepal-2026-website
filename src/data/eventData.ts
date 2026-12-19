@@ -418,7 +418,7 @@ export const DEC19_SCHEDULE: ScheduleSlot[] = [
     end: '16:30',
     title: 'Closing Remarks & a Surprise',
     subtitle:
-      'Closing remarks, a special community surprise, and introduction to 30 Days of Building (Jan 2027).',
+      'Closing remarks, giveaways, and a special community surprise.',
     room: 'Kumari Hall',
     kind: 'wrap',
     britCafeActive: false,
@@ -1157,7 +1157,6 @@ export const SUBMISSION_MILESTONES = [
   { date: 'Dec 17 · Completed', activity: 'Five Doomsday Buildathon Demo Space finalists shortlisted and notified.' },
   { date: 'Dec 18 · Completed', activity: 'Doomsday Buildathon wrapped at Islington College. Thank you to the finalist teams and mentors.' },
   { date: 'Dec 19 · Today', activity: 'DevFest Nepal 2026 Main Festival at Islington College (10:00 AM – 4:30 PM NPT).' },
-  { date: 'Jan 2027 · Next', activity: '30 Days of Building, introduced at the Dec 19 closing session.' },
 ];
 
 export const OFFICIAL_BADGES = [
@@ -1281,20 +1280,6 @@ export const EVENT_ARC: EventMilestone[] = [
       {
         label: 'Conference Page',
         url: VENUE_INFO.dec19EventUrl,
-      },
-    ],
-  },
-  {
-    step: 6,
-    date: 'Jan 2027',
-    title: '30 Days of Building / Learning',
-    venue: 'Islington College / Online Discord',
-    scale: 'Community Series',
-    scope: 'Up next: weekly project sprints with Google Skills, biweekly Discord sessions, and Builder Stories. Introduced at the Dec 19 closing session; dates to be announced.',
-    links: [
-      {
-        label: 'GDG Kathmandu Chapter',
-        url: VENUE_INFO.gdgChapterUrl,
       },
     ],
   },

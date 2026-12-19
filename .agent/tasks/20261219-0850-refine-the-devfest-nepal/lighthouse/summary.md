@@ -10,3 +10,12 @@ Local run, Lighthouse default mobile throttling, dist served with gzip, median o
 
 Before, the failing accessibility audits were color-contrast and label-content-name-mismatch. Both pass after. CLS is 0 on every page. Performance varies by a few points between runs (one Schedule "after" run scored 87 while another Chrome was busy). The single-run JSON baselines are in lh-before-*.json.
 Main JS: 414 KB to 340 KB (gzip 115 KB to 100 KB). Codelabs, Guide, Credits and the Plan drawer now load on demand.
+
+## After owner round 2 (visual layer, 30 Days removed), median of 3
+| Page | Score |
+| --- | --- |
+| Today | 98 / 100 / 100 / 100 |
+| Schedule | 98 / 100 / 100 / 100 |
+| Speakers | 98 / 100 / 100 / 100 |
+| More | 98 / 100 / 100 / 100 |
+CLS 0 on every run. Main JS is 346 KB (102 KB gzip).

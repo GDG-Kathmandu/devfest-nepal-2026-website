@@ -3,7 +3,7 @@ import { DEC19_BADGE_LINKS, EVENT_ARC, PUBLIC_ORGANIZERS, VENUE_INFO } from '../
 import type { CodelabsSubTab, ViewId } from '../data/nav';
 import type { EventDayId } from '../data/types';
 import type { CodelabZoneFilter } from './CodelabsView';
-import { CommunityLinks, VenueCheckIn, WhatComesNext } from './FestivalBlocks';
+import { CommunityLinks, VenueCheckIn } from './FestivalBlocks';
 
 interface MoreViewProps {
   savedCount: number;
@@ -58,7 +58,6 @@ export function MoreView({ savedCount, onOpenPlan, onNavigateView }: MoreViewPro
 
         <VenueCheckIn headingId="more-venue-heading" />
         <CommunityLinks headingId="more-community-heading" />
-        <WhatComesNext headingId="more-next-heading" />
 
         <section className="fest-section" aria-labelledby="more-takehome-heading">
           <h2 id="more-takehome-heading" className="fest-h2">

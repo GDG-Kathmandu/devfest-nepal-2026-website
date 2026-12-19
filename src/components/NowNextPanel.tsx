@@ -74,7 +74,7 @@ export function describeNowNext(nowMs: number): NowNextText {
     nowLabel: 'Done',
     nowText: 'DevFest Nepal 2026 has ended. Thank you for joining.',
     nextLabel: 'Next',
-    nextText: '30 Days of Building, Jan 2027',
+    nextText: 'Stay in touch with GDG Kathmandu on Discord and #DevFestNepal',
     clock: isEventDay ? clock : nptLabel,
   };
 }

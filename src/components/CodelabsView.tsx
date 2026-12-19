@@ -205,7 +205,7 @@ export function CodelabsView({
 
               <div className="codelabs-inline-callout">
                 <span>
-                  Self-paced practice for <strong>today (Dec 19)</strong> and <strong>30 Days of Building (Jan 2027)</strong> — browser picks need zero installs.
+                  Self-paced practice for <strong>today (Dec 19)</strong> and beyond. Browser picks need zero installs.
                 </span>
                 <button
                   type="button"
@@ -590,7 +590,7 @@ export function CodelabsView({
               <div style={{ marginBottom: '1.75rem' }}>
                 <h2 className="sub-section-heading">6 Local Nepal &amp; Campus Starter Prompts</h2>
                 <p style={{ color: 'var(--text-light-secondary)', maxWidth: '64ch' }}>
-                  Copy any prompt directly into Google AI Studio or Antigravity to generate a working first demo anytime or get a head start on 30 Days of Building (Jan 2027).
+                  Copy any prompt directly into Google AI Studio or Antigravity to generate a working first demo anytime.
                 </p>
               </div>
 

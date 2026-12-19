@@ -1,5 +1,6 @@
 import { CalendarDays, ExternalLink, House, LayoutGrid, Mic } from 'lucide-react';
 import devfestLogoDark from '../assets/svg/devfest-nepal-logo.svg';
+import spectrumRibbon from '../assets/svg/scalloped-rainbow-ribbon.svg';
 import { VENUE_INFO } from '../data/eventData';
 import { NAV_VIEWS, type NavSectionId } from '../data/nav';
 import { NowNextStrip } from './NowNextPanel';
@@ -27,6 +28,7 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   return (
     <header className="site-header">
+      <img className="site-ribbon" src={spectrumRibbon} alt="" aria-hidden="true" width={1700} height={76} />
       <div className="container header-inner">
         <a
           className="brand-btn"

@@ -55,3 +55,21 @@ Non-blocking:
 - R1-9 accepted: Suspense fallback reads "Loading…" in a reserved-height box; lazy chunks tested with `vite preview` on the built `base: './'` output.
 - R1-10 partly accepted: work is committed in stages (1 nav + strip + Today/More + contrast; 2 Schedule/Speakers/drawers; 3 partners/footer/polish), with build + screenshots after stage 1 and full checks at the end. Partners and footer simplification stay in scope (cheap and on the Today page the brief asks to simplify). PNG files confirmed in public/brochures/ before linking.
 - R1-11 accepted: tokens --text-dark-primary/secondary/muted exist in tokens.css; the strip is a link to Schedule (not a CTA); Register appears only in the header and hero.
+
+## Round 2: owner reply (relayed)
+Owner: remove 30 Days of Building; the left-aligned sponsors section leaves the right half empty, so fix it; make the site "a little fancy" with the best design skills. The DevFest design system stays (not Proshore).
+1. Remove 30 Days of Building from every page: the Today and More "What comes next" blocks, the Now/Next "ended" text, the closing-slot copy (DEC19_SCHEDULE subtitle and the Today day-at-a-glance), EVENT_ARC step 6, the SUBMISSION_MILESTONES Jan 2027 row, and the CodelabsView copy. The closing slot becomes "Closing remarks, giveaways and a community surprise" (hosting script wording).
+2. Sponsors: a full-width light band (design.md pillar 5, white partner surfaces) with a centred heading and centred tier groups, so no half-empty row.
+3. Visual interest, all within design.md and with motion off under prefers-reduced-motion:
+   - Scalloped spectrum ribbon at the top edge (asset already in the repo).
+   - A faint starfield and Kathmandu horizon line behind the hero only.
+   - Mascot in the amber notched frame on desktop.
+   - Staggered fade-up of the hero on load.
+   - A Google 4-colour accent bar on section headings (not gradient text).
+   - Day at a glance as a timeline with spectrum nodes.
+   - Venue block with a map tile.
+   - Community tiles with colour-coded icons and a hover lift.
+   - Speaker avatars with a spectrum ring.
+   - A static (not pulsing) live dot in the strip.
+   - The ribbon repeated as the footer cap.
+4. Re-run the build, the checks (clock, deep links, tap targets, images), Lighthouse and the screenshots, then the verifier in diff mode.
