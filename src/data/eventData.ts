@@ -184,7 +184,7 @@ export const DEC18_SCHEDULE: ScheduleSlot[] = [
     time: '4:45 – 5:00 PM',
     title: 'Townhall, Games & Closing Pizza Party',
     subtitle:
-      'Gather back in Kumari Hall for community townhall, games, winners wrap-up, and the closing pizza party.',
+      'Gather back in Kumari Hall for the community townhall, games, and the closing pizza party.',
     room: 'Kumari Hall',
     kind: 'wrap',
     britCafeActive: false,
