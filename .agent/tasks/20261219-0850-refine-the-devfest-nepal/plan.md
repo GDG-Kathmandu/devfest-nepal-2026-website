@@ -94,3 +94,6 @@ Owner: add a Credits section to the top navigation with today's credit links and
 
 ## Round 7: owner reply (relayed)
 Kshitiz Rimal and Jitendra Gupta swap places. Kshitiz is now at 12:30–1:00 PM (Talk #3) and Jitendra at 3:00–3:30 PM (Talk #5). Titles and bios move with each speaker. The schedule order, speaker card order and Now/Next follow from the data. The slides are handled by another session.
+
+## Round 8: owner reply (relayed)
+Add the Strategic Partner: Islington College Research & Development. A search of islington.edu.np found no official R&D logo file, so the logo was cropped from the white card on the owner's poster (.agent/inbox/strategic-partner-islington-rnd-2026-12-19.png, crop box 295,789 to 785,1015, no poster background) into public/assets/partners/islington-college-rnd.png at 491×227. It is a new 'Strategic Partner' tier after "In Association with", using the same equal-area tile, with a 1.3× optical boost for its two-line wordmark.

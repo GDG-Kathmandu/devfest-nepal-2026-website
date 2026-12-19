@@ -1317,6 +1317,20 @@ export const SPONSORS_AND_PARTNERS: SponsorTierGroup[] = [
     ],
   },
   {
+    id: 'strategic-partner',
+    tierLabel: 'Strategic Partner',
+    accent: 'green',
+    partners: [
+      {
+        name: 'Islington College Research & Development',
+        // Cropped from the owner's Strategic Partner poster (Dec 19, 2026); no official file found on islington.edu.np
+        logoSrc: './assets/partners/islington-college-rnd.png',
+        logoWidth: 491,
+        logoHeight: 227,
+      },
+    ],
+  },
+  {
     id: 'venue-partner',
     tierLabel: 'Venue Partners',
     accent: 'blue',

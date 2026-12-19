@@ -52,7 +52,10 @@ const LOGO_AREA = 6400;
 const LOGO_MAX_W = 168;
 const LOGO_MAX_H = 84;
 /** Logos with built-in whitespace get a small boost to match the others optically. */
-const OPTICAL_BOOST: Record<string, number> = { 'Islington College': 1.18 };
+const OPTICAL_BOOST: Record<string, number> = {
+  'Islington College': 1.18,
+  'Islington College Research & Development': 1.3,
+};
 
 function logoBox(name: string, w?: number, h?: number): { width: number; height: number } {
   const ratio = w && h ? w / h : 3;

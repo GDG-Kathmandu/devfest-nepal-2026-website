@@ -12,6 +12,8 @@ Owner round 6 (relayed): there is a new top-level Credits tab, so the nav has 5 
 
 Owner round 7 (relayed): Kshitiz Rimal and Jitendra Gupta swap slots. Kshitiz is now at 12:30–1:00 PM and Jitendra at 3:00–3:30 PM. Checks: at 12:10 Next is Kshitiz at 12:30; at 12:35 Now is Kshitiz; at 15:05 Now is Jitendra with Closing next at 3:30. Schedule rows and speaker cards are in the new order, the Jitendra speaker deep link shows 3:00–3:30 PM, and there are no errors.
 
+Owner round 8 (relayed): Islington College Research & Development is added as Strategic Partner. islington.edu.np has no official logo file for it, so the logo is cropped cleanly from the owner's poster white card (public/assets/partners/islington-college-rnd.png). The partner grid now has 8 tiles: 4×2 on desktop and 2 per row on phones. Build passes, the logo loads at 375 and 1440, and there are no errors.
+
 Open questions: none
 Next step: The owner reviews the local preview (http://localhost:4719, rebuilt with the latest commit), then pushes the branch and opens a PR into main (or merges to main) so the Pages workflow publishes it. Pushing is the owner's call.
 Live change: yes. It takes effect on the first deploy, with no manual steps. GitHub Pages can cache the old page for up to about 10 minutes, and a reload fixes that.
