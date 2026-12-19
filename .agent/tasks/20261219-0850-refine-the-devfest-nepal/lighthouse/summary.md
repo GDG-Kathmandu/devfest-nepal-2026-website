@@ -19,3 +19,6 @@ Main JS: 414 KB to 340 KB (gzip 115 KB to 100 KB). Codelabs, Guide, Credits and 
 | Speakers | 98 / 100 / 100 / 100 |
 | More | 98 / 100 / 100 / 100 |
 CLS 0 on every run. Main JS is 346 KB (102 KB gzip).
+
+## Final (after Veel logo and the uniform partner grid)
+Today: median of 5 runs is 98 / 100 / 100 / 100 (runs: 71, 93, 98, 98, 98; the first run was an outlier, with TBT 0–20 ms on the rest). Schedule: median of 3 is 98 / 100 / 100 / 100. CLS 0 on every run.

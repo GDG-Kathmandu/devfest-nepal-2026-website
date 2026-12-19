@@ -1,13 +1,31 @@
 # Task result
 Status: done
-Summary: The site is now four tabs (Today, Schedule, Speakers, More) with a sticky Now/Next strip, a short Today page and a More page that holds all past events and resources, all in the existing DevFest design. Old URLs still work, and Lighthouse Accessibility is now 100 on every page.
-Evidence: `npm run build` passes. Verifier (diff mode) reported Blocking: 0: the 5-task walkthrough takes ≤1 tap from home at 375×667, there are 0 console errors, Now/Next is correct from 09:30 to 16:45 (also with the browser in America/New_York), and ?view=codelabs and ?view=guide land on their content. Lighthouse mobile median before→after (Perf/A11y/BP/SEO): Today 97/96/100/100 → 99/100/100/100, Schedule 100/97/100/100 → 99/100/100/100, Speakers 99/97/100/100 → 100/100/100/100.
-Files changed: src/App.tsx, src/main.tsx, src/data/nav.ts, src/data/eventData.ts (adds COMMUNITY_LINKS and DEC19_BADGE_LINKS), src/components/{SiteHeader,NowNextPanel,OverviewView,ScheduleView,SpeakersView,Drawers,SiteFooter}.tsx, new src/components/{MoreView,FestivalBlocks,PlanDrawer}.tsx, new src/styles/festival.css, task files in .agent/tasks/20261219-0850-refine-the-devfest-nepal/
+Summary: The site is now four tabs (Today, Schedule, Speakers, More) with a sticky Now/Next strip, a short Today page and a More page that holds all past events. Following the owner's replies, 30 Days of Building is gone, partners (now including Veel's official logo) sit in a centred grid of equal-size tiles, and a DevFest visual layer adds the ribbon, hero sky, timeline and colour accents. Accessibility stays at 100.
+Evidence: `npm run build` passes. Verifier (diff mode) reported Blocking: 0: the 5-task walkthrough takes ≤1 tap from home at 375×667, there are 0 console errors, Now/Next is correct from 09:30 to 16:45 (also with the browser in America/New_York), and ?view=codelabs and ?view=guide land on their content. Lighthouse mobile median (Perf/A11y/BP/SEO): before, Today 97/96/100/100, Schedule 100/97/100/100, Speakers 99/97/100/100; final, 98/100/100/100 on Today, Schedule, Speakers and More, CLS 0.
+Files changed: public/assets/partners/veel.svg (new, official Veel logo), src/App.tsx, src/main.tsx, src/data/nav.ts, src/data/eventData.ts (adds COMMUNITY_LINKS and DEC19_BADGE_LINKS; removes the 30 Days of Building entries), src/components/CodelabsView.tsx (copy only), src/components/{SiteHeader,NowNextPanel,OverviewView,ScheduleView,SpeakersView,Drawers,SiteFooter}.tsx, new src/components/{MoreView,FestivalBlocks,PlanDrawer}.tsx, new src/styles/festival.css, task files in .agent/tasks/20261219-0850-refine-the-devfest-nepal/
 Branch: feature/simplify-festival-day-site
 Open questions: none
-Next step: The owner reviews the change, then pushes the branch and opens a PR into main (or merges to main) so the Pages workflow publishes it. Pushing is the owner's call.
+Next step: The owner reviews the local preview (http://localhost:4719, rebuilt with the latest commit), then pushes the branch and opens a PR into main (or merges to main) so the Pages workflow publishes it. Pushing is the owner's call.
 Live change: yes. It takes effect on the first deploy, with no manual steps. GitHub Pages can cache the old page for up to about 10 minutes, and a reload fixes that.
 Lesson candidate: On event-day sites, put Now/Next inside the sticky header with a fixed height and route old views under a "Past events" hub instead of deleting them; deep links keep working and the change stays small.
+
+## Owner round 2 (relayed reply)
+- 30 Days of Building removed everywhere: the Today and More "What comes next" blocks, the Now/Next strip after the event (it now says "Stay in touch with GDG Kathmandu on Discord and #DevFestNepal"), the closing slot copy ("Closing remarks, giveaways, and a special community surprise", hosting script wording), the EVENT_ARC Jan 2027 entry, the guide's milestone row and two codelab sentences.
+- Partners: a full-width light band with a centred heading and one uniform grid of identical white tiles (4 across on desktop, 2 on phones, last row centred), each captioned with its tier. Only Dec 19 partners are shown.
+- Veel logo (owner round 3): the official asset from Veel's own site, https://veelapp.com, file https://cdn.veelapp.com/REVAMP/Icons/veel_logo.svg (checked: plain SVG, no scripts or external references). It is shown under Creative Partner.
+- Equal logos: every logo is sized to the same visual area, so wide marks (Red Bull, UBA) and square ones (Islington, ING) look equally big. Om Stationery Center has no logo in any source, so it stays a wordmark.
+- Visual layer, inside design.md:
+  - Scalloped spectrum ribbon at the top and the footer.
+  - Hero: starfield and Kathmandu horizon line, colour glows, the mascot in the amber notched frame on desktop, a date chip, and Builders/Developers in their audience colours.
+  - Motion: staggered hero entrance and a gentle mascot float, both off under prefers-reduced-motion.
+  - Google 4-colour bars on section headings.
+  - "Day at a glance" as a timeline with coloured nodes.
+  - Venue map tile.
+  - Colour-coded community tiles with a hover lift.
+  - Speaker avatars with a spectrum ring and coloured card tops.
+  - A static green live dot in the strip.
+  - Geometric accent in the desktop footer.
+- Sections now use the full container width on desktop (no empty right half). More's link lists are 2 columns on desktop.
 
 ## What changed for participants
 Simplified:

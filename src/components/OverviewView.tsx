@@ -43,9 +43,32 @@ const DAY_PARTS = [
 ];
 
 /** Dec 19 partners only: MLH and Google Gemini are scoped to the Dec 5 Buildathon. */
-const DEC19_PARTNER_TIERS = SPONSORS_AND_PARTNERS.filter((tier) => !tier.scopeNote);
-const LEAD_TIER = DEC19_PARTNER_TIERS.find((tier) => tier.id === 'powered-by');
-const OTHER_TIERS = DEC19_PARTNER_TIERS.filter((tier) => tier !== LEAD_TIER);
+const DEC19_PARTNERS = SPONSORS_AND_PARTNERS.filter((tier) => !tier.scopeNote).flatMap((tier) =>
+  tier.partners.map((partner) => ({ ...partner, tierLabel: tier.tierLabel }))
+);
+
+/** Same visual area for every logo, so wide and square marks look equally big. */
+const LOGO_AREA = 6400;
+const LOGO_MAX_W = 168;
+const LOGO_MAX_H = 84;
+/** Logos with built-in whitespace get a small boost to match the others optically. */
+const OPTICAL_BOOST: Record<string, number> = { 'Islington College': 1.18 };
+
+function logoBox(name: string, w?: number, h?: number): { width: number; height: number } {
+  const ratio = w && h ? w / h : 3;
+  const boost = OPTICAL_BOOST[name] ?? 1;
+  let width = Math.sqrt(LOGO_AREA * ratio) * boost;
+  let height = width / ratio;
+  if (width > LOGO_MAX_W) {
+    width = LOGO_MAX_W;
+    height = width / ratio;
+  }
+  if (height > LOGO_MAX_H) {
+    height = LOGO_MAX_H;
+    width = height * ratio;
+  }
+  return { width: Math.round(width), height: Math.round(height) };
+}
 
 function HeroSky() {
   return (
@@ -218,57 +241,32 @@ export function OverviewView({ onNavigateView }: OverviewViewProps) {
           </h2>
           <p className="partners-lead">DevFest Nepal 2026 is made possible by</p>
 
-          {LEAD_TIER && (
-            <div className="partner-tier is-lead">
-              <p className="partner-tier-label">{LEAD_TIER.tierLabel}</p>
-              <ul className="partner-row">
-                {LEAD_TIER.partners.map((partner) => (
-                  <li key={partner.name} className="partner-item">
+          <ul className="partner-grid">
+            {DEC19_PARTNERS.map((partner) => {
+              const box = logoBox(partner.name, partner.logoWidth, partner.logoHeight);
+              return (
+                <li key={partner.name} className="partner-tile">
+                  <span className="partner-logo-box">
                     {partner.logoSrc ? (
                       <img
                         src={partner.logoSrc}
                         alt={partner.name}
-                        width={partner.logoWidth}
-                        height={partner.logoHeight}
+                        width={box.width}
+                        height={box.height}
                         loading="lazy"
                         decoding="async"
                         className="partner-logo"
+                        style={{ width: box.width, height: box.height }}
                       />
                     ) : (
                       <span className="partner-wordmark">{partner.name}</span>
                     )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div className="partner-tier-grid">
-            {OTHER_TIERS.map((tier) => (
-              <div key={tier.id} className="partner-tier">
-                <p className="partner-tier-label">{tier.tierLabel}</p>
-                <ul className="partner-row">
-                  {tier.partners.map((partner) => (
-                    <li key={partner.name} className="partner-item">
-                      {partner.logoSrc ? (
-                        <img
-                          src={partner.logoSrc}
-                          alt={partner.name}
-                          width={partner.logoWidth}
-                          height={partner.logoHeight}
-                          loading="lazy"
-                          decoding="async"
-                          className="partner-logo"
-                        />
-                      ) : (
-                        <span className="partner-wordmark">{partner.name}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+                  </span>
+                  <span className="partner-tile-label">{partner.tierLabel}</span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
     </>

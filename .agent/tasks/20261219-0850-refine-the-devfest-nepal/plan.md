@@ -73,3 +73,8 @@ Owner: remove 30 Days of Building; the left-aligned sponsors section leaves the 
    - A static (not pulsing) live dot in the strip.
    - The ribbon repeated as the footer cap.
 4. Re-run the build, the checks (clock, deep links, tap targets, images), Lighthouse and the screenshots, then the verifier in diff mode.
+
+## Round 3: owner reply (relayed)
+Owner: add the Veel logo (find the official one) and make every logo equally big.
+- Veel's official logo is from veelapp.com, the site that ships it: https://cdn.veelapp.com/REVAMP/Icons/veel_logo.svg (light-surface version, 6 KB, no scripts). It is saved as public/assets/partners/veel.svg under the existing Creative Partner tier.
+- Partners become one uniform grid of identical white tiles, with the tier name as a caption. Every logo is sized to the same visual area (6,400 px², capped at 168×84). Islington's crest gets a small boost for its built-in whitespace. Om Stationery Center has no logo in any source, so it stays a wordmark.

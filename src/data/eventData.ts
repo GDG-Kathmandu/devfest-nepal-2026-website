@@ -1385,7 +1385,16 @@ export const SPONSORS_AND_PARTNERS: SponsorTierGroup[] = [
     id: 'creative-partner',
     tierLabel: 'Creative Partner',
     accent: 'red',
-    partners: [{ name: 'Veel' }],
+    partners: [
+      {
+        name: 'Veel',
+        // Official logo from https://veelapp.com (cdn.veelapp.com/REVAMP/Icons/veel_logo.svg)
+        logoSrc: './assets/partners/veel.svg',
+        logoWidth: 1052,
+        logoHeight: 400,
+        url: 'https://veelapp.com/',
+      },
+    ],
   },
   {
     id: 'stationery-partner',
